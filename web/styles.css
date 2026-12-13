@@ -27,11 +27,11 @@
 
 /* Type scale and spacing (mobile first; values from the Flutter theme) */
 :root {
-  --display: 86px; --headline: 30px; --title: 21px; --body: 15px; --label: 11px;
-  --pad-x: 24px; --hobby: 132px; --gap: 32px;
+  --headline: 30px; --title: 21px; --body: 15px; --label: 11px;
+  --pad-x: 24px; --gap: 32px;
 }
 @media (min-width: 600px) {
-  :root { --display: 112px; --headline: 38px; --title: 25px; --body: 17px; --label: 13px; --pad-x: 64px; --hobby: 156px; }
+  :root { --headline: 38px; --title: 25px; --body: 17px; --label: 13px; --pad-x: 64px; }
 }
 @media (min-width: 1150px) {
   :root { --pad-x: max(100px, calc((100vw - 1080px) / 2)); }
@@ -56,7 +56,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Navigation */
 .nav {
   position: sticky; top: 0; z-index: 5; height: 42px; display: flex; align-items: stretch;
-  background: var(--bg); border-bottom: 1px solid var(--fg);
+  background: var(--panel);
 }
 .logo {
   display: flex; align-items: center; justify-content: center; min-width: 50px; padding: 0 14px;
@@ -102,9 +102,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Page sections */
 main { padding: 0 var(--pad-x); }
 .content > h2 {
-  padding: 56px 0 8px; border-bottom: 1px solid var(--muted); text-align: center;
-  font: 700 var(--display)/1.1 "Bebas Neue", Impact, sans-serif; text-transform: uppercase;
+  padding: 56px 0 0; font: 400 clamp(44px, 12vw, 72px)/1 "Bebas Neue", Impact, sans-serif; text-transform: uppercase;
 }
+.content > h2::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 12px; background: var(--accent); }
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: min(300px, 100%);
   padding: 14px 24px; border: 0; border-radius: 4px; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none;
@@ -114,36 +114,24 @@ main { padding: 0 var(--pad-x); }
 .button:hover { filter: brightness(1.08); }
 
 .row { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 40px 0; }
-.row-title { font: 700 var(--headline)/1.1 "Bebas Neue", Impact, sans-serif; text-transform: uppercase; text-align: center; }
-@media (min-width: 600px) {
-  .row { grid-template-columns: 1fr 4fr; gap: var(--gap); }
-  .row-title { text-align: left; }
-}
+.row-title { font: 400 var(--headline)/1.1 "Bebas Neue", Impact, sans-serif; text-transform: uppercase; }
+@media (min-width: 600px) { .row { grid-template-columns: 1fr 4fr; gap: var(--gap); } }
+.quiet { color: var(--muted); }
 .birthday-line {
   margin-top: 16px; padding: 10px 18px; border: 1.5px solid var(--mark); border-radius: 12px; background: none; color: var(--mark);
 }
 
 /* Chips */
-.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-@media (min-width: 600px) { .chips { justify-content: flex-start; } }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
   display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
-  border: 1.5px solid var(--fg); border-radius: 8px; font-size: var(--body);
+  background: var(--panel); border-radius: 4px; font-size: var(--body);
 }
 .chip .icon { color: var(--mark); }
-.emoji { font-size: 1em; }
-
-/* Hobbies */
-.hobbies { display: flex; flex-wrap: wrap; gap: 24px 28px; justify-content: center; }
-@media (min-width: 600px) { .hobbies { justify-content: flex-start; } }
-.hobbies li { width: var(--hobby); display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
-.ring { padding: 3px; border-radius: 50%; background: conic-gradient(var(--mark), var(--panel), var(--mark)); }
-.ring img { width: calc(var(--hobby) - 6px); height: calc(var(--hobby) - 6px); border-radius: 50%; object-fit: cover; border: 3px solid var(--bg); }
 
 /* Project cards */
-.cards { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
-@media (min-width: 600px) { .cards { justify-content: flex-start; } }
-.card { flex: 0 1 320px; padding: 16px; border: 1.5px solid var(--fg); border-radius: 12px; display: flex; flex-direction: column; gap: 8px; }
+.cards { display: flex; flex-wrap: wrap; gap: 16px; }
+.card { flex: 0 1 320px; padding: 16px; background: var(--panel); border-radius: 4px; display: flex; flex-direction: column; gap: 8px; }
 .card h4 { font-size: var(--title); font-weight: 600; line-height: 1.2; }
 .card-links { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: var(--label); }
 .card-foot { margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: var(--label); }
@@ -154,6 +142,7 @@ main { padding: 0 var(--pad-x); }
 /* Experience and education */
 .entries { padding: 32px 0 16px; }
 .entries .row-title.other { margin: 56px 0 8px; }
+.item + .item { border-top: 1px solid var(--panel); }
 .item { display: grid; grid-template-columns: 1fr; gap: 12px; padding: 24px 0; }
 @media (min-width: 600px) { .item { grid-template-columns: 1fr 4fr; gap: var(--gap); } }
 .when { font-size: var(--label); text-transform: uppercase; padding-top: 6px; }

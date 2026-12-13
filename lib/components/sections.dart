@@ -69,12 +69,8 @@ class SoftSkills extends _Section {
   Component render(Ctx c) {
     final labels = c.t['softSkills'] as Map;
     return sectionRow(c.sectionTitle('softSkills'), [
-      el('ul', classes: 'chips', children: [
-        for (final skill in c.profile['softSkills'] as List)
-          _chip(
-            el('span', classes: 'emoji', attrs: {'aria-hidden': 'true'}, children: [txt((skill as Map)['emoji'] as String)]),
-            labels[skill['id']] as String,
-          ),
+      el('p', classes: 'quiet', children: [
+        txt([for (final skill in c.profile['softSkills'] as List) labels[(skill as Map)['id']] as String].join(', ')),
       ]),
     ]);
   }
@@ -86,15 +82,10 @@ class Hobbies extends _Section {
   @override
   Component render(Ctx c) {
     final labels = c.t['hobbies'] as Map;
+    // The first four hobbies are the photo tiles under the hero.
     return sectionRow(c.sectionTitle('hobbies'), [
-      el('ul', classes: 'hobbies', children: [
-        for (final hobby in c.profile['hobbies'] as List)
-          el('li', children: [
-            el('div', classes: 'ring', children: [
-              image((hobby as Map)['image'] as String, '', 156),
-            ]),
-            el('span', children: [txt(labels[hobby['id']] as String)]),
-          ]),
+      el('p', classes: 'quiet', children: [
+        txt([for (final hobby in (c.profile['hobbies'] as List).skip(4)) labels[(hobby as Map)['id']] as String].join(', ')),
       ]),
     ]);
   }

@@ -34,11 +34,11 @@ technologies:
   - { name: SQL, icon: databricks }
 
 softSkills:
-  - { id: problemsolving, emoji: "✅" }
-  - { id: teamworking, emoji: "👥" }
-  - { id: publicspeaking, emoji: "🗣️" }
-  - { id: determination, emoji: "📌" }
-  - { id: creativity, emoji: "🎨" }
+  - { id: problemsolving }
+  - { id: teamworking }
+  - { id: publicspeaking }
+  - { id: determination }
+  - { id: creativity }
 
 hobbies:
   - { id: sea, image: /images/hobby_sea.webp }
