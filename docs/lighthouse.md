@@ -61,3 +61,14 @@ Not yet recorded.
 | `/it/` | mobile | 98 | 100 | 100 | 100 | 0.002 | 2.4 s |
 | `/` | desktop | 100 | 100 | 100 | 100 | 0.016 | 0.5 s |
 | `/it/` | desktop | 100 | 100 | 100 | 100 | 0 | 0.5 s |
+
+## After the interactive refactor (local, `npx serve`, Lighthouse 12.8.2)
+
+`web/motion.js` added (about 6 KB unminified, deferred); per-letter hero name, dive background, reveals.
+
+| Page | Form factor | Performance | Accessibility | Best Practices | SEO | CLS | LCP | TBT |
+|---|---|---|---|---|---|---|---|---|
+| `/` | mobile | 98 | 100 | 100 | 100 | 0 | 2.3 s | 0 ms |
+| `/it/` | mobile | 98 | 100 | 100 | 100 | 0 | 2.3 s | 0 ms |
+| `/` | desktop | 100 | 100 | 100 | 100 | 0 | 0.5 s | 0 ms |
+| `/it/` | desktop | 100 | 100 | 100 | 100 | 0 | 0.5 s | 0 ms |

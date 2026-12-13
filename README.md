@@ -8,10 +8,11 @@ The source of [spioc999.github.io](https://spioc999.github.io/): a static site b
 
 The build writes two finished HTML pages, `/` (English) and `/it/` (Italian), linked with `hreflang`. Each is a single page with `#about`, `#experience` and `#education` sections. The text is in the HTML, so it works without JavaScript and search engines can index both languages.
 
-JavaScript runs for three things only:
+JavaScript runs for four things only:
 
 *   an inline script in `<head>` that applies the saved theme before the first paint (it also reads the old Flutter app's `flutter.themeMode` key),
 *   `web/theme.js`, the light/dark toggle,
+*   `web/motion.js`, the motion layer: the hero name ripples under the cursor, the portrait tilts, the CV button follows the pointer, the background deepens while you scroll, and sections fade in once. It does nothing under `prefers-reduced-motion`, and the pointer effects only run with a mouse. Its maths is tested with `node --test test/`,
 *   the `Birthday` component (`lib/components/birthday.dart`), the only Jaspr `@client` component. It recomputes the age in the visitor's browser and, on 20 October, shows a line that starts CSS confetti.
 
 ## Run it
@@ -25,6 +26,7 @@ dart pub global activate jaspr_cli 0.23.5
 dart pub global run jaspr_cli:jaspr serve      # dev server with hot reload
 dart pub global run jaspr_cli:jaspr build      # static site in build/jaspr/
 dart test                                      # content and logic tests
+node --test test/                              # motion maths tests
 ```
 
 To add the `jaspr` command to your path, run `dart pub global activate jaspr_cli 0.23.5` and add `~/.pub-cache/bin` to `PATH`.
