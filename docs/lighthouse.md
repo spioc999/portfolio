@@ -72,3 +72,14 @@ Not yet recorded.
 | `/it/` | mobile | 98 | 100 | 100 | 100 | 0 | 2.3 s | 0 ms |
 | `/` | desktop | 100 | 100 | 100 | 100 | 0 | 0.5 s | 0 ms |
 | `/it/` | desktop | 100 | 100 | 100 | 100 | 0 | 0.5 s | 0 ms |
+
+## After the cobalt and Manrope restyle (local, `npx serve`, Lighthouse 12.8.2)
+
+One variable Manrope WOFF2 (24 KB, Latin) replaces Bebas Neue and the three Fira Sans files.
+
+| Page | Form factor | Performance | Accessibility | Best Practices | SEO | CLS | LCP | TBT |
+|---|---|---|---|---|---|---|---|---|
+| `/` | mobile | 99 | 100 | 100 | 100 | 0 | 2.0 s | 0 ms |
+| `/it/` | mobile | 99 | 100 | 100 | 100 | 0 | 2.0 s | 0 ms |
+| `/` | desktop | 100 | 100 | 100 | 100 | 0 | 0.5 s | 0 ms |
+| `/it/` | desktop | 100 | 100 | 100 | 100 | 0 | 0.5 s | 0 ms |

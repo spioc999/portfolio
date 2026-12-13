@@ -50,7 +50,7 @@ class PortfolioLayout extends PageLayoutBase {
     yield meta(attributes: {'property': 'og:type'}, content: 'website');
     yield meta(attributes: {'property': 'og:locale'}, content: lang == 'it' ? 'it_IT' : 'en_US');
 
-    yield meta(name: 'theme-color', content: '#0c2b3b');
+    yield meta(name: 'theme-color', content: '#0e1220');
     yield link(rel: 'manifest', href: '/manifest.json');
     yield link(rel: 'icon', type: 'image/png', href: '/favicon.png');
     for (final size in [16, 32, 96]) {
@@ -61,7 +61,7 @@ class PortfolioLayout extends PageLayoutBase {
     }
     yield Component.element(tag: 'link', attributes: {
       'rel': 'preload',
-      'href': '/fonts/BebasNeue-Regular.woff2',
+      'href': '/fonts/Manrope-Variable.woff2',
       'as': 'font',
       'type': 'font/woff2',
       'crossorigin': '',

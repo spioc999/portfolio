@@ -41,6 +41,8 @@ void main() {
     ('mark', 'bg'),
     ('mark', 'panel'),
     ('on-accent', 'accent'),
+    ('on-mark', 'mark'),
+    ('fg', 'panel'),
     ('fg', 'deep'),
     ('muted', 'deep'),
     ('mark', 'deep'),
