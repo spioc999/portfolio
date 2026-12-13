@@ -1,16 +1,1 @@
 include: package:lints/recommended.yaml
-
-analyzer:
-  exclude:
-    # Flutter code, deleted in Phase 3 of docs/designs/flutter_to_jaspr_migration.md
-    - lib/app/**
-    - lib/constants/**
-    - lib/core/**
-    - lib/interactors/**
-    - lib/l10n/**
-    - lib/models/**
-    - lib/modules/**
-    - lib/ui/**
-    - lib/utils/**
-    - lib/views/**
-    - lib/main.dart

@@ -1,7 +1,7 @@
 ---
 title: "Simone Pio Caronia | Mobile & AI Engineer"
 description: "Portfolio di Simone Pio Caronia, Mobile & AI Engineer: esperienza, formazione, tecnologie e progetti personali."
-image: /images/me_smiling.webp
+image: https://spioc999.github.io/images/og.jpg
 lang: it
 alternate: /
 layout: portfolio
@@ -9,8 +9,8 @@ layout: portfolio
 
 <h2 id="about">Chi sono</h2>
 
-<Intro/>
 <CvLink/>
+<Intro/>
 <TechStack/>
 <SoftSkills/>
 <Hobbies/>

@@ -15,7 +15,7 @@ ui:
   repoLink: repo link
   otherExperiences: Other experiences
   themeTooltip: Switch theme
-  languageLabel: Italiano
+  languageLabel: IT
   languageTooltip: "Switch language: Italian"
   footerBefore: "Created with "
   footerAfter: " & 💚 by me"

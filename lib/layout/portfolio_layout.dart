@@ -1,0 +1,139 @@
+import 'package:jaspr/dom.dart';
+import 'package:jaspr/jaspr.dart';
+import 'package:jaspr_content/jaspr_content.dart';
+
+import '../components/data.dart';
+
+const siteUrl = 'https://spioc999.github.io';
+
+/// Runs in `<head>` before the first paint so the saved theme shows with no
+/// flash. Order: `theme` (this site), `flutter.themeMode` (the old Flutter app,
+/// so returning visitors keep their choice), then the system setting.
+const _themeScript = '''
+(function(){try{var t=localStorage.getItem('theme');
+if(t!=='dark'&&t!=='light'){try{t=JSON.parse(localStorage.getItem('flutter.themeMode'))}catch(e){t=null}}
+if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+document.documentElement.dataset.theme=t}catch(e){}})();''';
+
+/// The `hreflang` URL of a page path (`/` or `/it`): absolute, with a trailing slash.
+String _absolute(String path) => '$siteUrl${path.endsWith('/') ? path : '$path/'}';
+
+class PortfolioLayout extends PageLayoutBase {
+  const PortfolioLayout();
+
+  @override
+  Pattern get name => 'portfolio';
+
+  @override
+  Iterable<Component> buildHead(Page page) sync* {
+    yield Component.element(tag: 'script', children: [RawText(_themeScript)]);
+    yield* super.buildHead(page);
+
+    final lang = page.data.page['lang'] as String;
+    final self = _absolute(page.url);
+    yield link(rel: 'canonical', href: self);
+    yield link(rel: 'alternate', attributes: {'hreflang': 'en'}, href: '$siteUrl/');
+    yield link(rel: 'alternate', attributes: {'hreflang': 'it'}, href: '$siteUrl/it/');
+    yield link(rel: 'alternate', attributes: {'hreflang': 'x-default'}, href: '$siteUrl/');
+    yield meta(attributes: {'property': 'og:url'}, content: self);
+    yield meta(attributes: {'property': 'og:type'}, content: 'website');
+    yield meta(attributes: {'property': 'og:locale'}, content: lang == 'it' ? 'it_IT' : 'en_US');
+
+    yield meta(name: 'theme-color', content: '#141218');
+    yield link(rel: 'manifest', href: '/manifest.json');
+    yield link(rel: 'icon', type: 'image/png', href: '/favicon.png');
+    for (final size in [16, 32, 96]) {
+      yield link(rel: 'icon', type: 'image/png', attributes: {'sizes': '${size}x$size'}, href: '/icons/favicon-${size}x$size.png');
+    }
+    for (final size in [57, 60, 72, 76, 114, 120, 144, 152, 180]) {
+      yield link(rel: 'apple-touch-icon', attributes: {'sizes': '${size}x$size'}, href: '/icons/apple-icon-${size}x$size.png');
+    }
+    yield Component.element(tag: 'link', attributes: {
+      'rel': 'preload',
+      'href': '/fonts/BebasNeue-Regular.woff2',
+      'as': 'font',
+      'type': 'font/woff2',
+      'crossorigin': '',
+    });
+    yield link(rel: 'stylesheet', href: '/styles.css');
+    yield Component.element(tag: 'script', attributes: {'src': '/theme.js', 'defer': ''});
+  }
+
+  @override
+  Component buildBody(Page page, Component child) {
+    final alternate = page.data.page['alternate'] as String;
+    final lang = page.data.page['lang'] as String;
+    final profile = page.data['profile'] as Map;
+    final t = page.data[lang] as Map;
+    final ui = t['ui'] as Map;
+    final sections = ui['sections'] as Map;
+    final builtWith = profile['builtWith'] as Map;
+
+    return Component.fragment([
+      el('header', classes: 'nav', attrs: {'id': 'top'}, children: [
+        el('a', classes: 'logo', attrs: {'href': '#top', 'aria-label': profile['initials'] as String}, children: [txt(profile['initials'] as String)]),
+        el('nav', classes: 'links', attrs: {'aria-label': 'Sections'}, children: [
+          el('a', attrs: {'href': '#about'}, children: [txt(sections['about'] as String)]),
+          el('a', attrs: {'href': '#experience'}, children: [txt(sections['experience'] as String)]),
+          el('a', attrs: {'href': '#education'}, children: [txt(sections['education'] as String)]),
+        ]),
+        el('div', classes: 'tools', children: [
+          el('a', classes: 'lang', attrs: {
+            'href': alternate,
+            'hreflang': lang == 'it' ? 'en' : 'it',
+            'title': ui['languageTooltip'] as String,
+            'aria-label': ui['languageTooltip'] as String,
+          }, children: [txt(ui['languageLabel'] as String)]),
+          el('button', classes: 'theme', attrs: {
+            'id': 'theme-toggle',
+            'type': 'button',
+            'title': ui['themeTooltip'] as String,
+            'aria-label': ui['themeTooltip'] as String,
+          }, children: [
+            el('span', classes: 'icon-dark', children: [icon('dark_mode')]),
+            el('span', classes: 'icon-light', children: [icon('light_mode')]),
+          ]),
+        ]),
+      ]),
+      el('section', classes: 'hero', children: [
+        el('div', classes: 'avatar', children: [
+          el('div', classes: 'photos', children: [
+            for (var i = 0; i < (profile['photos'] as List).length; i++)
+              image(
+                (profile['photos'] as List)[i] as String,
+                i == 0 ? '${profile['firstName']} ${profile['lastName']}' : '',
+                264,
+                lazy: i != 0,
+                priority: i == 0 ? 'high' : 'low',
+              ),
+          ]),
+        ]),
+        el('h1', classes: 'name', children: [
+          el('span', children: [txt(profile['firstName'] as String)]),
+          el('span', children: [txt(profile['lastName'] as String)]),
+        ]),
+        el('p', classes: 'role', children: [txt(profile['role'] as String)]),
+        el('hr', classes: 'short'),
+        el('ul', classes: 'contacts', children: [
+          for (final contact in profile['contacts'] as List)
+            el('li', children: [
+              el('a', attrs: {
+                'href': (contact as Map)['url'] as String,
+                'target': '_blank',
+                'rel': 'me noopener',
+                'aria-label': contact['id'] as String,
+              }, children: [icon(contact['icon'] as String)]),
+            ]),
+        ]),
+      ]),
+      el('main', children: [child]),
+      el('footer', children: [
+        el('p', children: [
+          txt(ui['footerBefore'] as String),
+          el('a', attrs: {'href': builtWith['url'] as String, 'target': '_blank', 'rel': 'noopener'}, children: [txt(builtWith['name'] as String)]),
+          txt(ui['footerAfter'] as String),
+        ]),
+      ]),
+    ]);
+  }
+}

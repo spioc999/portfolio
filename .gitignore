@@ -133,3 +133,6 @@ test_driver/report.json
 # Jaspr
 .dart_tool/
 build/
+
+# Playwright scratch
+.playwright-mcp/
