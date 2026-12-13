@@ -6,13 +6,13 @@ The source of [spioc999.github.io](https://spioc999.github.io/): a static site b
 
 ## What it is
 
-The build writes two finished HTML pages, `/` (English) and `/it/` (Italian), linked with `hreflang`. Each is a single page with `#about`, `#experience` and `#education` sections. The text is in the HTML, so it works without JavaScript and search engines can index both languages.
+The build writes two finished HTML pages, `/` (English) and `/it/` (Italian), linked with `hreflang`. Each is a single page: a short hero, then `#experience`, `#projects`, `#skills`, `#education` and `#about` in that order. The theme is dark unless the visitor picks light with the toggle. The text is in the HTML, so it works without JavaScript and search engines can index both languages.
 
 JavaScript runs for four things only:
 
 *   an inline script in `<head>` that applies the saved theme before the first paint (it also reads the old Flutter app's `flutter.themeMode` key),
 *   `web/theme.js`, the light/dark toggle,
-*   `web/motion.js`, the motion layer: the hero name ripples under the cursor, the portrait tilts, the CV button follows the pointer, the background deepens while you scroll, and sections fade in once. It does nothing under `prefers-reduced-motion`, and the pointer effects only run with a mouse. Its maths is tested with `node --test test/`,
+*   `web/motion.js`, the motion layer: the hero name ripples under the cursor, the portrait tilts, the background deepens while you scroll, and sections fade in once. It does nothing under `prefers-reduced-motion`, and the pointer effects only run with a mouse. Its maths is tested with `node --test test/`,
 *   the `Birthday` component (`lib/components/birthday.dart`), the only Jaspr `@client` component. It recomputes the age in the visitor's browser and, on 20 October, shows a line that starts CSS confetti.
 
 ## Run it

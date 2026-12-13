@@ -149,7 +149,7 @@ main { padding: 0 var(--pad-x); }
 .cards { display: grid; grid-template-columns: 1fr; gap: 16px; }
 @media (min-width: 720px) { .cards { grid-template-columns: repeat(2, 1fr); } }
 .card { padding: 20px; background: var(--panel); border-radius: 8px; display: flex; flex-direction: column; gap: 8px; }
-.card h4 { font-size: var(--title); font-weight: 600; line-height: 1.2; }
+.card h3 { font-size: var(--title); font-weight: 600; line-height: 1.2; }
 .card-links { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: var(--label); }
 .card-foot { margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: var(--label); }
 .card-foot .icon { color: var(--mark); width: 1.5em; height: 1.5em; }

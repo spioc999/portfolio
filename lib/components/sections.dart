@@ -122,7 +122,7 @@ class Projects extends _Section {
   Component _projectCard(Ctx c, Map project, Map text) {
     final labels = text['links'] as Map;
     return el('article', classes: 'card', children: [
-      el('h4', children: [txt(project['title'] as String)]),
+      el('h3', children: [txt(project['title'] as String)]),
       el('p', classes: 'card-links', children: [
         for (final link in project['links'] as List)
           extLink((link as Map)['url'] as String, [txt(labels[link['id']] as String)]),
