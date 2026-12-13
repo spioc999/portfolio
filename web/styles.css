@@ -9,19 +9,19 @@
    --accent is a fill only (lemon); --mark is the text-safe accent. */
 :root {
   --bg: #f3ecdc; --panel: #e4d9bf; --fg: #0c2b3b; --muted: #35505e;
-  --accent: #f2c230; --on-accent: #0c2b3b; --mark: #1a627d;
+  --accent: #f2c230; --on-accent: #0c2b3b; --mark: #1a627d; --deep: #cfe3e6;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0c2b3b; --panel: #1d4a60; --fg: #f3ecdc; --muted: #c9d6dc;
-    --accent: #f2c230; --on-accent: #0c2b3b; --mark: #f2c230;
+    --accent: #f2c230; --on-accent: #0c2b3b; --mark: #f2c230; --deep: #07202d;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0c2b3b; --panel: #1d4a60; --fg: #f3ecdc; --muted: #c9d6dc;
-  --accent: #f2c230; --on-accent: #0c2b3b; --mark: #f2c230;
+  --accent: #f2c230; --on-accent: #0c2b3b; --mark: #f2c230; --deep: #07202d;
   color-scheme: dark;
 }
 
@@ -40,7 +40,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
-  margin: 0; background: var(--bg); color: var(--fg);
+  margin: 0; color: var(--fg);
+  /* --dive (0 to 1) is set by motion.js while scrolling; unset means no dive. */
+  background: color-mix(in srgb, var(--bg), var(--deep) calc(var(--dive, 0) * 100%));
   font: 400 var(--body)/1.45 "Fira Sans Condensed", system-ui, sans-serif;
   -webkit-text-size-adjust: 100%;
 }
@@ -168,6 +170,11 @@ main { padding: 0 var(--pad-x); }
 .desc li { position: relative; padding-left: 16px; }
 .desc li::before { content: "•"; position: absolute; left: 2px; }
 @media (max-width: 599px) { .what { flex-direction: column; } }
+
+/* Reveals: motion.js marks only sections that start below the fold, so without it nothing is hidden. */
+.pre { opacity: 0; transform: translateY(16px); }
+.pre.in { opacity: 1; transform: none; transition: opacity .5s, transform .5s cubic-bezier(.2, .8, .2, 1); }
+@media (hover: hover) { .item { transition: background .15s; } .item:hover { background: var(--panel); } }
 
 /* Footer */
 footer { margin-top: 64px; padding: 8px var(--pad-x); border-top: 1px solid var(--panel); text-align: center; font-size: var(--label); font-weight: 600; }

@@ -107,9 +107,30 @@
     }
   }
 
+  function enhanceScroll(doc) {
+    const root = doc.documentElement;
+    let queued = false;
+    function update() {
+      queued = false;
+      root.style.setProperty('--dive', dive(window.scrollY, root.scrollHeight - window.innerHeight).toFixed(3));
+    }
+    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+
+    // Fade up once, and only what starts below the fold: nothing already on screen is hidden.
+    const below = [...doc.querySelectorAll('.content > h2, .row')].filter((el) => el.getBoundingClientRect().top > window.innerHeight);
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    for (const el of below) { el.classList.add('pre'); io.observe(el); }
+  }
+
   if (typeof document !== 'undefined' && typeof matchMedia === 'function') {
     const calm = matchMedia('(prefers-reduced-motion: no-preference)').matches;
     const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (calm) enhanceScroll(document);
     if (calm && fine) enhanceHero(document);
   }
 
