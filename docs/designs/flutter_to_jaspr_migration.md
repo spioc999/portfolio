@@ -93,10 +93,14 @@ whole site on each run.
     happen in one sitting, following a written runbook that includes the steps
     to undo it.
 *   **G9. Learn Jaspr in a real component.** The birthday behaviour is a Jaspr
-    `@client` component. It is the only Jaspr browser code on the site, and
-    its JS must stay within a budget of 40 KB gzipped. If Phase 0 measures more,
-    the birthday behaviour is written in plain JS reading a `data-dob`
-    attribute, and G9 moves to a later iteration. G3 wins over G9.
+    `@client` component. It is the only Jaspr browser code on the site. There
+    is no byte budget: the Phase 0 spike measured 57.7 KB gzipped for it, with
+    Lighthouse mobile Performance 100 and Total Blocking Time 0 ms (Q2). The
+    component stays as long as the go/no-go Lighthouse run on the real page
+    meets G3. If that run misses G3 and the script is the cause (check the
+    Lighthouse "Reduce unused JavaScript" and TBT audits), the behaviour is
+    rewritten as `web/birthday.js` (file 21b) and G9 moves to a later
+    iteration. G3 wins over G9.
 
 ## Non-Goals
 
@@ -127,14 +131,18 @@ whole site on each run.
 
 ## Open Questions
 
-*   **Q1. Does `jaspr_content` serve `content/it/index.md` at `/it/`?** The docs
-    show one file per page under `content/`, which suggests it does, but no
-    build has confirmed it. Check this first in implementation; if it fails,
-    the fallback is a router with two routes that render the same layout.
-*   **Q2. How big is the birthday component's JavaScript?** Any `@client`
-    component ships the Jaspr browser runtime, compiled to JS. Its size is
-    unknown. Phase 0 measures it against the 40 KB gzipped budget in G9; over
-    budget means the plain-JS fallback.
+*   **Q1 (answered, Phase 0, 2026-12-13). Does `jaspr_content` serve
+    `content/it/index.md` at `/it/`?** Yes: the build writes `it/index.html`.
+    `context.page.url` is `/it` without a trailing slash, so canonical and
+    `hreflang` URLs must be built as `https://spioc999.github.io` + url + `/`
+    (except for `/`).
+*   **Q2 (measured, Phase 0). How big is the birthday component's
+    JavaScript?** 176 KB raw, 57.7 KB gzipped at the default `-O2` (54.5 KB at
+    `-O4`), for a component with a few `universal_web` calls. The script is
+    `defer`red and loaded on every page. Lighthouse mobile on the spike page
+    (served locally) scored Performance 100, Total Blocking Time 0 ms, bootup
+    0.0 s. Decided by the author: no byte budget; G9 is judged by the go/no-go
+    Lighthouse run on the real page.
 *   **Q3 (answered 2026-12-13). What does the live `spioc999.github.io` repo
     contain?** No `CNAME` and no `404.html` (so the old section URLs already
     404). Stale files from the `cp -f` deploy: `main.dart.wasm` (2.7 MB) and
@@ -149,20 +157,34 @@ whole site on each run.
     `build` job also runs on pull requests to `main`, so it is exercised on
     every push to the branch's PR. The `deploy` job runs only on `main`, so it
     is first exercised at cutover step 6. No base-path setting is added.
-*   **Q5. Jaspr details assumed by the Technical Plan, not yet checked in a
-    build** (all checked in Phase 0):
-    *   files in `web/` are copied as-is into `build/jaspr/`, including
-        `404.html` and the nested old CV path;
-    *   `_data/*.yaml` is reachable as `context.page.data['<file name>']`;
-    *   a layout can set `<html lang>` per page;
-    *   custom tags such as `<Experiences/>` are replaced inside a markdown
-        body;
-    *   `context.page.url` returns `/` and `/it/`;
-    *   a `@client` component's parameters reach the browser;
-    *   the exact build command and output folder.
-
-    Section anchors use raw `<h2 id="...">` in the markdown, so no heading-id
-    syntax has to be supported.
+*   **Q5 (answered, Phase 0). Jaspr details.** Verified in a spike build on
+    Dart 3.14.0:
+    *   Files in `web/` are copied unchanged, including `404.html` and the
+        nested `assets/assets/pdfs/` path.
+    *   `_data/<name>.yaml` is `context.page.data['<name>']`.
+    *   `lang` in frontmatter sets `<html lang>` automatically (do not set it
+        in the layout). `<base href="/">` is emitted by default, so
+        root-absolute paths work on `/it/`.
+    *   Custom tags are replaced inside the markdown body, raw
+        `<h2 id="about">` is kept, and `context.page.url` is `/` and `/it`.
+    *   `@client` parameters are serialized into the page (an HTML comment) and
+        the server renders the full component, so the age is in the HTML.
+    *   Build command `jaspr build`, output `build/jaspr/`.
+    *   `hreflang` links must be absolute URLs (Lighthouse flagged a relative
+        one).
+    *   **Toolchain:** stable Jaspr (0.23.5) does not resolve on Dart 3.14
+        (`jaspr_builder` needs `analyzer` 12, `build_web_compilers` needs 13).
+        The 0.24 beta line resolves: `jaspr` and `jaspr_builder`
+        `^0.24.0-beta.3`, `jaspr_content` `^0.6.0-beta.2`, CLI
+        `dart pub global activate jaspr_cli 0.24.0-beta.3`. `jaspr_router` is
+        not used.
+    *   **Browser APIs:** a `@client` file is also compiled for the server, so
+        it must import `package:universal_web/web.dart` and
+        `package:universal_web/js_interop.dart` (never `package:web` or
+        `dart:js_interop`) and guard browser calls with `kIsWeb`.
+    *   `ContentApp` injects about 20 KB of default theme CSS inline into every
+        page; the page HTML is 23 KB (3.4 KB gzipped). Phase 2 must check that
+        it can be switched off (file 8).
 
 ## Critical User Journeys (CUJs)
 
@@ -419,7 +441,7 @@ locale entries and are skipped by the test.
 | Theme toggle | `web/theme.js` (`defer`): click flips `data-theme`, saves `theme`, updates the button's `aria-label` (text from `ui.themeToggle`, rendered into a `data-` attribute) and icon. The button is rendered with both icons; CSS shows the one matching `data-theme`, so it is right on first paint. | < 1 KB |
 | Rotating hero photo and ring | The two photos stacked; CSS keyframes swap them every 2 s; a `conic-gradient` ring rotates behind the photo; `:hover` / `:focus-visible` grows it. Hobby images get the same ring. All stop under `prefers-reduced-motion`. | none |
 | Language switch | Plain `<a href="{alternate}">`. | none |
-| Intro age, birthday line, confetti | `Birthday` `@client` component. | Jaspr runtime + component; budget 40 KB gzipped (G9) |
+| Intro age, birthday line, confetti | `Birthday` `@client` component. | Jaspr runtime + component (57.7 KB gzipped, Q2) |
 
 **The `Birthday` component.** `Intro` renders `Birthday(dob, introTemplate,
 firstName, birthdayLine)`. On the server it fills `{firstName}` and `{age}`
@@ -686,12 +708,10 @@ Build it and confirm each Q5 item:
 *   The custom tag is replaced inside the markdown body.
 *   The `@client` parameter reaches the browser.
 *   Record the exact build command and output folder; use them in file 9.
-*   Measure the total client JS, gzipped. **Budget: 40 KB.** Over budget, or
-    parameters not reaching the browser, means the plain-JS fallback
-    (`web/birthday.js`, file 24b) replaces files 20, 24 and the `@client` use;
-    no further decision is needed.
+    (Done: `jaspr build`, `build/jaspr/`.)
+*   Measure the total client JS, gzipped (done: 57.7 KB; see G9 and Q2).
 
-Write the results under Open Questions (Q1, Q2, Q5 → answered).
+**Phase 0 is done**; results are in Q1, Q2 and Q5.
 
 ### Phase 1: Project setup and content (Flutter tree still present)
 
@@ -700,9 +720,11 @@ Write the results under Open Questions (Q1, Q2, Q5 → answered).
 *   **Proposed Changes**: run `flutter pub get` once first and note the
     resolved `simple_icons` version from the generated `pubspec.lock` (needed
     by file 13). Then rewrite: `name: spioc_portfolio`, `version: 2.0.0`, the
-    Dart SDK constraint `jaspr create` produces, dependencies `jaspr`,
-    `jaspr_content` (^0.5.4), `markdown`; dev dependencies `jaspr_builder`,
-    `build_runner`, `test`, `lints`, `yaml`. Add `jaspr: mode: static`. Remove
+    Dart SDK constraint `jaspr create` produces, dependencies `jaspr`
+    (^0.24.0-beta.3), `jaspr_content` (^0.6.0-beta.2), `universal_web`
+    (^1.1.0), `markdown`; dev dependencies `jaspr_builder`
+    (^0.24.0-beta.3), `build_runner`, `build_web_compilers`, `test`, `lints`,
+    `yaml`. The stable 0.23 line does not resolve on Dart 3.14 (Q5). Add `jaspr: mode: static`. Remove
     the `flutter:` and derry `scripts:` sections.
 *   **Why**: the Flutter manifest cannot build a Jaspr app. Because `lib/`
     still holds Flutter code during Phase 1, `dart analyze` excludes the old
@@ -781,9 +803,9 @@ Write the results under Open Questions (Q1, Q2, Q5 → answered).
         `workflow_dispatch`.
     *   `concurrency: group: pages, cancel-in-progress: false`.
     *   `build`: `actions/checkout@v4`, `dart-lang/setup-dart@v1` (stable),
-        `dart pub get`, `dart analyze`, `dart test`, the Phase 0 build
-        command, `actions/upload-pages-artifact@v3` with the Phase 0 output
-        folder.
+        `dart pub get`, `dart pub global activate jaspr_cli 0.24.0-beta.3`,
+        `dart analyze`, `dart test`, `jaspr build`,
+        `actions/upload-pages-artifact@v3` with `path: build/jaspr`.
     *   `deploy`: `needs: build`, `if: github.ref == 'refs/heads/main'`,
         `environment: github-pages`, `permissions: pages: write, id-token:
         write`, `actions/deploy-pages@v4`.
@@ -859,14 +881,15 @@ Write the results under Open Questions (Q1, Q2, Q5 → answered).
 *   **Proposed Changes**: `PortfolioLayout extends PageLayoutBase`, `name =>
     'portfolio'`.
     *   `buildHead(page)`: `yield* super.buildHead(page)`; canonical
-        (`https://spioc999.github.io` + `page.url`); three `hreflang` links
-        (`/`, `/it/`, `x-default` → `/`); `og:locale`, `og:url`; favicon,
+        (`https://spioc999.github.io` + `page.url` + `/`, no extra slash for
+        `/`); three absolute `hreflang` links
+        (`https://spioc999.github.io/`, `.../it/`, `x-default` → `/`); `og:locale`, `og:url`; favicon,
         apple-touch icons and manifest (all root-absolute, copied from the
         current `web/index.html`); preload of `/fonts/BebasNeue-Regular.woff2`;
         `/styles.css`; `/theme.js` with `defer`; the inline theme script with
         the three-step lookup from the Technical Plan, wrapped in `try/catch`.
-    *   `buildBody(page, child)`: `<html lang>` from frontmatter `lang` (the
-        only place it is set); nav (anchors, theme button with both icons and
+    *   `buildBody(page, child)`: (`<html lang>` is set by `jaspr_content` from
+        frontmatter `lang`; the layout does not set it); nav (anchors, theme button with both icons and
         the two `data-label-*` texts, `<a href=alternate hreflang>` with
         `ui.languageLink`); hero (name, role, the two stacked photos with the
         ring, contact icons); `<main>` with `child`; footer (`ui.footer`).
@@ -912,7 +935,9 @@ Write the results under Open Questions (Q1, Q2, Q5 → answered).
 
 #### 21. `lib/components/birthday.dart` (Create)
 
-*   **Proposed Changes**: `@client class Birthday extends StatefulComponent`
+*   **Proposed Changes**: `@client class Birthday extends StatefulComponent` (imports
+    `package:universal_web/web.dart` and `.../js_interop.dart`, and wraps
+    every browser call in `if (kIsWeb)`)
     with `final String dob` (ISO), `final String introTemplate`, `final String
     firstName`, `final String birthdayLine`. Renders a `<p>` with the template
     filled using `birthdayInfo(dob, DateTime.now())` (build day on the server,
