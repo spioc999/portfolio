@@ -4,11 +4,10 @@ ui:
   # One paragraph per line. {firstName} and {age} are filled in by the
   # Birthday component.
   intro: |-
-    Hello👋! My name is {firstName}, I am {age} years old and I work as a Mobile Engineer, also focusing on AI projects. I describe myself as a very determined person who always wants to learn new things and try to understand all their aspects.
-    My passion for technology was born when I was a child in my beloved homeland, the beautiful Sicily. In addition to technology, I am a great enthusiast of sports and music, which hold a special place in my life.
-    My experiences abroad have been very important, enriching my cultural and professional background, allowing me to grow significantly. The friendships I have formed over the years have had a significant impact on me, teaching me the value of diversity and collaboration.
+    I'm {firstName}, {age}, from Sicily. I build Flutter apps and AI services at Alpian Technologies, after three roles at NTT Data.
+    I studied Computer Engineering in Milan and Intelligent Systems Engineering in Rome, and spent time in England and Dublin along the way. Outside work I play racket sports and basketball, and I play the trumpet.
   birthdayLine: "PS: Today it's my birthday, let's celebrate!🎉"
-  heroLine: Mobile and AI engineer, from Sicily to Rome.
+  heroLine: I build Flutter apps for private digital banks and AI services with LLMs and Python.
   downloadCv: Download my CV
   viewMore: See more
   present: Present
@@ -19,7 +18,7 @@ ui:
   languageLabel: IT
   languageTooltip: "Switch language: Italian"
   footerBefore: "Created with "
-  footerAfter: " & 💚 by me"
+  footerAfter: " by me"
   sections:
     about: About me
     intro: Intro
