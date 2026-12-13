@@ -15,14 +15,6 @@
     return { rx: -clamp(py, -1, 1) * max, ry: clamp(px, -1, 1) * max };
   }
 
-  // How far a button follows a cursor at (dx, dy) from its centre; nothing when out of reach.
-  function pull(dx, dy, w, h, reach = 40, strength = 0.25) {
-    const ox = Math.max(Math.abs(dx) - w / 2, 0);
-    const oy = Math.max(Math.abs(dy) - h / 2, 0);
-    if (Math.hypot(ox, oy) > reach) return { x: 0, y: 0 };
-    return { x: dx * strength, y: dy * strength };
-  }
-
   // Scroll progress, 0 to 1.
   function dive(scrollY, scrollable) {
     return scrollable > 0 ? clamp(scrollY / scrollable, 0, 1) : 0;
@@ -34,12 +26,10 @@
     const hero = doc.querySelector('.hero');
     const letters = [...doc.querySelectorAll('.name .ch')].map((el) => ({ el, cx: 0, cy: 0, y: 0, s: 1 }));
     const portrait = doc.querySelector('.portrait');
-    const button = doc.querySelector('.hero .button');
     if (!hero || !letters.length) return;
 
     let pointer = null; // page coordinates, or null when the pointer is away
     let running = false;
-    let btn = { x: 0, y: 0, cx: 0, cy: 0, w: 0, h: 0 };
 
     // Rest-state centres in page coordinates. Measured on entering the hero and on resize,
     // with each letter's current offset taken out, so scrolling never makes them stale.
@@ -49,10 +39,6 @@
         const r = l.el.getBoundingClientRect();
         l.cx = r.left + r.width / 2 + sx;
         l.cy = r.top + r.height / 2 + sy - l.y;
-      }
-      if (button) {
-        const r = button.getBoundingClientRect();
-        btn = { ...btn, w: r.width, h: r.height, cx: r.left + r.width / 2 + sx - btn.x, cy: r.top + r.height / 2 + sy - btn.y };
       }
     }
 
@@ -76,17 +62,10 @@
     hero.addEventListener('pointermove', (e) => {
       pointer = { x: e.clientX + window.scrollX, y: e.clientY + window.scrollY };
       start();
-      if (button) {
-        const p = pull(pointer.x - btn.cx, pointer.y - btn.cy, btn.w, btn.h);
-        btn.x = p.x; btn.y = p.y;
-        button.style.setProperty('--bx', p.x.toFixed(1) + 'px');
-        button.style.setProperty('--by', p.y.toFixed(1) + 'px');
-      }
     });
     const rest = () => {
       pointer = null;
       start();
-      if (button) { btn.x = btn.y = 0; button.style.removeProperty('--bx'); button.style.removeProperty('--by'); }
     };
     hero.addEventListener('pointerleave', rest);
     doc.documentElement.addEventListener('pointerleave', rest);
@@ -134,5 +113,5 @@
     if (calm && fine) enhanceHero(document);
   }
 
-  if (typeof module !== 'undefined') module.exports = { ripple, tilt, pull, dive };
+  if (typeof module !== 'undefined') module.exports = { ripple, tilt, dive };
 })();

@@ -81,13 +81,25 @@ class PortfolioLayout extends PageLayoutBase {
     final sections = ui['sections'] as Map;
     final builtWith = profile['builtWith'] as Map;
 
+    final cv = profile['cv'] as String;
+    final contacts = [
+      for (final contact in profile['contacts'] as List)
+        el('li', children: [
+          el('a', attrs: {
+            'href': (contact as Map)['url'] as String,
+            'target': '_blank',
+            'rel': 'me noopener',
+            'aria-label': contact['id'] as String,
+          }, children: [icon(contact['icon'] as String)]),
+        ]),
+    ];
+
     return Component.fragment([
       el('header', classes: 'nav', attrs: {'id': 'top'}, children: [
         el('a', classes: 'logo', attrs: {'href': '#top', 'aria-label': profile['initials'] as String}, children: [txt(profile['initials'] as String)]),
         el('nav', classes: 'links', attrs: {'aria-label': 'Sections'}, children: [
-          el('a', attrs: {'href': '#about'}, children: [txt(sections['about'] as String)]),
-          el('a', attrs: {'href': '#experience'}, children: [txt(sections['experience'] as String)]),
-          el('a', attrs: {'href': '#education'}, children: [txt(sections['education'] as String)]),
+          for (final id in ['experience', 'projects', 'skills', 'about'])
+            el('a', attrs: {'href': '#$id'}, children: [txt(sections[id] as String)]),
         ]),
         el('div', classes: 'tools', children: [
           el('a', classes: 'lang', attrs: {
@@ -104,6 +116,7 @@ class PortfolioLayout extends PageLayoutBase {
             el('span', classes: 'icon-dark', children: [icon('dark_mode')]),
             el('span', classes: 'icon-light', children: [icon('light_mode')]),
           ]),
+          extLink(cv, [icon('download'), el('span', classes: 'label', children: [txt(ui['downloadCv'] as String)])], classes: 'button compact'),
         ]),
       ]),
       el('section', classes: 'hero', children: [
@@ -117,22 +130,7 @@ class PortfolioLayout extends PageLayoutBase {
           ]),
           el('p', classes: 'hero-role', children: [txt(profile['role'] as String)]),
           el('p', classes: 'hero-line', children: [txt(ui['heroLine'] as String)]),
-          extLink(
-            profile['cv'] as String,
-            [icon('download'), el('span', children: [txt(ui['downloadCv'] as String)])],
-            classes: 'button',
-          ),
-          el('ul', classes: 'contacts', children: [
-            for (final contact in profile['contacts'] as List)
-              el('li', children: [
-                el('a', attrs: {
-                  'href': (contact as Map)['url'] as String,
-                  'target': '_blank',
-                  'rel': 'me noopener',
-                  'aria-label': contact['id'] as String,
-                }, children: [icon(contact['icon'] as String)]),
-              ]),
-          ]),
+          el('ul', classes: 'contacts', children: contacts),
         ]),
         el('div', classes: 'portrait', children: [
           for (var i = 0; i < (profile['photos'] as List).length; i++)
@@ -144,10 +142,11 @@ class PortfolioLayout extends PageLayoutBase {
               priority: i == 0 ? 'high' : 'low',
             ),
         ]),
-        hobbyStrip(profile, t['hobbies'] as Map),
       ]),
       el('main', children: [child]),
       el('footer', children: [
+        el('ul', classes: 'contacts', children: contacts),
+        extLink(cv, [icon('download'), el('span', children: [txt(ui['downloadCv'] as String)])], classes: 'footer-cv'),
         el('p', children: [
           txt(ui['footerBefore'] as String),
           extLink(builtWith['url'] as String, [txt(builtWith['name'] as String)]),
