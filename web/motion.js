@@ -98,7 +98,7 @@
     update();
 
     // Fade up once, and only what starts below the fold: nothing already on screen is hidden.
-    const below = [...doc.querySelectorAll('.content > h2, .row')].filter((el) => el.getBoundingClientRect().top > window.innerHeight);
+    const below = [...doc.querySelectorAll('.content > h2, .block')].filter((el) => el.getBoundingClientRect().top > window.innerHeight);
     if (!('IntersectionObserver' in window)) return;
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }

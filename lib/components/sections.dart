@@ -171,7 +171,7 @@ class Experiences extends _Section {
   @override
   Component render(Ctx c) => el('div', classes: 'entries block', children: [
     ..._items(c, 'experiences'),
-    el('h3', classes: 'row-title other', children: [txt(c.ui['otherExperiences'] as String)]),
+    el('h3', classes: 'group-title other', children: [txt(c.ui['otherExperiences'] as String)]),
     ..._items(c, 'otherExperiences'),
   ]);
 
@@ -202,7 +202,7 @@ class Education extends _Section {
   @override
   Component render(Ctx c) {
     final texts = c.t['educations'] as Map;
-    return el('div', classes: 'entries block', children: [
+    return el('div', classes: 'entries compact block', children: [
       for (final e in c.profile['educations'] as List)
         _entry(
           period: _period(c, (e as Map)['start'] as String, e['end'] as String?),
