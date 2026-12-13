@@ -428,13 +428,13 @@ locale entries and are skipped by the test.
         body; sizes from `PortfolioAppTheming._textTheme` (display 112/86/68,
         headline 38/30/26, title 25/21/17, body 17/15/13), switched per
         breakpoint as `lib/utils/responsive_values.dart` does.
-    *   Colours: text `#000` / `#fff`; background `#fff` (light) and
-        `#131317` (dark, from `web/flutter_bootstrap.js`); dividers and
-        button fills black/white as in `portfolio_app_theming.dart`. The
-        accent colours come from Material's `ColorScheme.fromSeed(
-        Colors.greenAccent)`, which has no literal hex in the code: capture
-        them with a colour picker from the live site before cutover and list
-        them as CSS variables.
+    *   Colours (measured from the live Flutter site on 2026-12-13; the code
+        only has `ColorScheme.fromSeed(Colors.greenAccent)`): dark theme
+        background `#141218`, text `#fff`, accent `#90d5ad`, ring `#8ed3ac` →
+        `#254e5a`, rule lines `#a1a1a3`, footer line `#313035`; light theme
+        background `#fff`, text `#000`, accent `#266a4a`, ring `#266a4a` →
+        `#bce7f6`, rule lines `#9f9f9f`. The nav logo is a white square (dark)
+        or a black square (light).
     *   Square buttons, 12 px radius on cards, no shadows.
 
 ### Browser behaviour (the only code that runs in the visitor's browser)
@@ -1024,6 +1024,42 @@ the layout plan (file 17) and git keeps the originals.
 #### 29. `assets/`, `fonts/` (Delete)
 
 *   **Proposed Changes**: delete; converted copies live in `web/` (files 10-12).
+
+### As built (2026-12-13)
+
+Phases 0-3 are implemented on `feat/to-jaspr-website`. Differences from the
+plan above:
+
+*   **Fewer files.** The section components are one file
+    (`lib/components/sections.dart`) plus `lib/components/data.dart` (helpers:
+    `Ctx`, `el`, `icon`, `image`, `markdown`, `sectionRow`); `Intro` is in
+    `sections.dart`. Each section component renders its own `<h3>`; the
+    markdown holds only the three `<h2>` headings. `<CvLink/>` comes before
+    `<Intro/>` (as on the Flutter site).
+*   **Theme CSS off.** `ContentApp(theme: const ContentTheme.none())` removes
+    the default styles; the page body is still wrapped in `section.content`.
+*   **Icons.** 16 brand icons from `simple-icons@10.1.0` and 4 UI icons
+    (`dark_mode`, `light_mode`, `language`, `download`) from
+    `@material-design-icons/svg@0.14.13`, 20 files. The three fallback icons
+    (`business`, `school`, `map`) are not used by any entry and were dropped.
+*   **Fonts are subset** to Latin and Latin-1 with `pyftsubset` (about 19 KB
+    per Fira weight, 11.5 KB for Bebas Neue, down from 140 KB per Fira weight).
+    This was needed for mobile Performance (76 → 97).
+*   **Images.** Hero photos 560 px wide, hobby photos 320 px, logos 160 px; the
+    first hero photo has `fetchpriority="high"`, the second is lazy and low.
+    `web/images/og.jpg` (1200 px) is the Open Graph image.
+*   **Language link** shows the target code (`EN` on `/it/`, `IT` on `/`),
+    from `ui.languageLabel`.
+*   **Theme toggle** (`web/theme.js`) only flips `data-theme` and saves
+    `theme`; the button's label is static (`ui.themeTooltip`).
+*   **Tests:** `content_parity_test.dart`, `format_period_test.dart`,
+    `birthday_info_test.dart` (13 tests).
+*   **Lighthouse** (`docs/lighthouse.md`): mobile 97, desktop 100;
+    Accessibility, Best Practices and SEO 100 on both pages. Measure with a
+    compressing server (`npx serve`), not `python3 -m http.server`.
+*   **Not done yet:** `docs/cutover.md` was dropped (the Cutover section above
+    is the runbook); the workflow has not run on GitHub; the cutover itself
+    (repo renames, merge to `main`) has not been done.
 
 ### Verification Plan
 
