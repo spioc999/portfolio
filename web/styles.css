@@ -1,26 +1,19 @@
 /* Fonts: Manrope variable, Latin subset (covers Italian accents) */
 @font-face { font-family: "Manrope"; src: url(/fonts/Manrope-Variable.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
 
-/* Themes. The inline script in <head> sets data-theme; without JavaScript the
-   system setting decides. Dark values are listed twice on purpose.
-   --mark is the primary colour (cobalt) and is safe as text; --accent (amber) is a
-   fill only and always carries dark text. --deep is where the scroll dive ends. */
+/* Themes. Dark is the default. The inline script in <head> sets data-theme from the saved
+   choice; light is reached only through the toggle. --mark is the primary colour (cobalt) and is
+   safe as text; --accent (amber) is a fill only and always carries dark text. --deep is where the
+   scroll dive ends. */
 :root {
+  --bg: #0a0d14; --panel: #121826; --fg: #e8ecf5; --muted: #a9b3c9;
+  --accent: #ffb020; --on-accent: #141a2b; --mark: #6c86ff; --on-mark: #0a0d14; --deep: #05070c;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
   --bg: #f8f9fb; --panel: #ebeef5; --fg: #141a2b; --muted: #4a5570;
   --accent: #ffb020; --on-accent: #141a2b; --mark: #2f4bff; --on-mark: #ffffff; --deep: #e3e8f3;
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0e1220; --panel: #1a2036; --fg: #eef1f8; --muted: #b4bcd0;
-    --accent: #ffb020; --on-accent: #141a2b; --mark: #8fa0ff; --on-mark: #0e1220; --deep: #080b16;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0e1220; --panel: #1a2036; --fg: #eef1f8; --muted: #b4bcd0;
-  --accent: #ffb020; --on-accent: #141a2b; --mark: #8fa0ff; --on-mark: #0e1220; --deep: #080b16;
-  color-scheme: dark;
 }
 
 /* Type scale and spacing (mobile first; values from the Flutter theme) */
@@ -72,7 +65,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .icon-light { display: none; }
 :root[data-theme="light"] .icon-dark { display: none; }
 :root[data-theme="light"] .icon-light { display: inline; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .icon-dark { display: none; } :root:not([data-theme="dark"]) .icon-light { display: inline; } }
 @media (max-width: 440px) { .links { gap: 12px; } .links a, .lang { font-size: 12px; } }
 
 /* Hero */

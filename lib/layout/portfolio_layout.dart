@@ -8,11 +8,11 @@ const siteUrl = 'https://spioc999.github.io';
 
 /// Runs in `<head>` before the first paint so the saved theme shows with no
 /// flash. Order: `theme` (this site), `flutter.themeMode` (the old Flutter app,
-/// so returning visitors keep their choice), then the system setting.
+/// so returning visitors keep their choice), then dark.
 const _themeScript = '''
 (function(){try{var t=localStorage.getItem('theme');
 if(t!=='dark'&&t!=='light'){try{t=JSON.parse(localStorage.getItem('flutter.themeMode'))}catch(e){t=null}}
-if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+if(t!=='dark'&&t!=='light'){t='dark'}
 document.documentElement.dataset.theme=t}catch(e){}})();''';
 
 /// The `hreflang` URL of a page path (`/` or `/it`): absolute, with a trailing slash.
@@ -50,7 +50,7 @@ class PortfolioLayout extends PageLayoutBase {
     yield meta(attributes: {'property': 'og:type'}, content: 'website');
     yield meta(attributes: {'property': 'og:locale'}, content: lang == 'it' ? 'it_IT' : 'en_US');
 
-    yield meta(name: 'theme-color', content: '#0e1220');
+    yield meta(name: 'theme-color', content: '#0a0d14');
     yield link(rel: 'manifest', href: '/manifest.json');
     yield link(rel: 'icon', type: 'image/png', href: '/favicon.png');
     for (final size in [16, 32, 96]) {

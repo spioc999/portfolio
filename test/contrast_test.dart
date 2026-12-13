@@ -31,10 +31,10 @@ double ratio(String a, String b) {
 void main() {
   final css = File('web/styles.css').readAsStringSync();
   const themes = {
-    'light': ':root {',
-    'dark (system)': ':root:not([data-theme="light"])',
-    'dark (toggle)': ':root[data-theme="dark"]',
+    'dark': ':root {',
+    'light': ':root[data-theme="light"]',
   };
+
   const pairs = [
     ('fg', 'bg'),
     ('muted', 'bg'),
@@ -56,4 +56,8 @@ void main() {
       }
     });
   }
+
+  test('dark is the default: the plain :root block is the dark theme', () {
+    expect(_luminance(themeVars(css, ':root {')['bg']!), lessThan(0.05));
+  });
 }
