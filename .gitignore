@@ -133,6 +133,3 @@ test_driver/report.json
 # Jaspr
 .dart_tool/
 build/
-
-# Local Dart 3.13.7 SDK (see README)
-.tools/

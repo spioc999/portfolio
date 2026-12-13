@@ -177,9 +177,10 @@ whole site on each run.
         `jaspr_cli` 0.23.5) does not resolve on Dart 3.14.0 (`jaspr_builder`
         needs `analyzer` 12, `build_web_compilers` needs 13). It resolves and
         builds on **Dart 3.13.7**, with the same spike code (client JS 47.2 KB
-        gzipped). So the project pins Dart 3.13.7: locally in a git-ignored
-        `.tools/dart-sdk`, in CI through `dart-lang/setup-dart` with
-        `sdk: 3.13.7`. The 0.24 beta line also works on 3.14 and is the
+        gzipped). So the project pins Dart 3.13.7: locally with `mise`
+        (`mise.toml`, run `mise install`), in CI through
+        `dart-lang/setup-dart` with `sdk: 3.13.7`. Both places change together
+        when the pin is lifted. The 0.24 beta line also works on 3.14 and is the
         upgrade path once it is stable.
     *   **Browser APIs:** a `@client` file is also compiled for the server, so
         it must import `package:universal_web/web.dart` and
@@ -746,7 +747,7 @@ Build it and confirm each Q5 item:
 
 *   **Proposed Changes**: remove `*.lock` (line 3) so `pubspec.lock` is
     committed and dependency versions are pinned for an app. Add
-    `.dart_tool/`, `build/` and `.tools/` (the local Dart 3.13.7 SDK). Remove Flutter-only entries
+    `.dart_tool/` and `build/`. Add `mise.toml` with `dart = "3.13.7"`. Remove Flutter-only entries
     (`migrate_working_dir/`).
 
 #### 4. `content/_data/profile.yaml` (Create)
@@ -1000,7 +1001,7 @@ the layout plan (file 17) and git keeps the originals.
 *   **Proposed Changes**: what the site is; `jaspr serve` to run, the build
     command to build; the content rules (prose in markdown, lists in YAML, en
     and it key paths must match, checked by `dart test`); that Dart 3.13.7 is required
-    (`.tools/dart-sdk`, with the download command); how deploy and
+    (`mise install`, with the line to add to `~/.zshrc`); how deploy and
     releases work (bump `version` in `pubspec.yaml` to get a release).
 
 ### Phase 3: Remove Flutter (last commit before merge)
