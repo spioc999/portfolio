@@ -49,7 +49,7 @@ class _BirthdayState extends State<Birthday> {
         .replaceAll('{age}', '${info.age}');
     return div(classes: 'intro', [
       for (final paragraph in text.split('\n')) p([Component.text(paragraph)]),
-      if (info.isBirthday)
+      if (kIsWeb && info.isBirthday)
         button(
           classes: 'birthday-line',
           onClick: _confetti,

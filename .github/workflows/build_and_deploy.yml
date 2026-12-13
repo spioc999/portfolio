@@ -15,8 +15,8 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: dart-lang/setup-dart@v1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
         with:
           # Stable Jaspr 0.23 does not resolve on Dart 3.14+. Keep in sync with mise.toml.
           sdk: 3.13.7
@@ -24,8 +24,19 @@ jobs:
       - run: dart pub global activate jaspr_cli 0.23.5
       - run: dart analyze
       - run: dart test
-      - run: dart pub global run jaspr_cli:jaspr build
-      - uses: actions/upload-pages-artifact@v3
+      - run: dart pub global run jaspr_cli:jaspr build --sitemap-domain https://spioc999.github.io
+      - name: Check SEO head and static files
+        run: |-
+          for page in index.html it/index.html; do
+            grep -q 'rel="canonical"' "build/jaspr/$page" || { echo "$page: no canonical"; exit 1; }
+            grep -q 'hreflang="x-default"' "build/jaspr/$page" || { echo "$page: no x-default"; exit 1; }
+          done
+          # The generated sitemap lists /it without the trailing slash that the site uses.
+          sed -i 's#/it</loc>#/it/</loc>#' build/jaspr/sitemap.xml
+          for file in 404.html sitemap.xml assets/assets/pdfs/simone_pio_caronia_cv.pdf; do
+            [ -f "build/jaspr/$file" ] || { echo "missing $file"; exit 1; }
+          done
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: build/jaspr
 
@@ -46,7 +57,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
 
   # Tags and releases only when pubspec.yaml has a new version; never blocks a deploy.
   release:
@@ -59,7 +70,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Create tag and release if the version is new
         run: |-
           VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: *//')

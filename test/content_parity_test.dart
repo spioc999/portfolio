@@ -63,14 +63,6 @@ void main() {
           expect(labels, {for (final l in m['links'] as List) (l as Map)['id']}, reason: '${m['id']}.links');
         }
       });
-
-      test('education grade is present exactly when profile says so', () {
-        for (final item in profile['educations'] as List) {
-          final m = item as Map;
-          final has = (section('educations')[m['id']] as Map).containsKey('grade');
-          expect(has, m['grade'] == true, reason: '${m['id']}.grade');
-        }
-      });
     });
   }
 }

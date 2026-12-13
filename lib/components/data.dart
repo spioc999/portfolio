@@ -36,6 +36,14 @@ Component el(
   List<Component> children = const [],
 }) => Component.element(tag: tag, classes: classes, attributes: attrs, children: children);
 
+/// An external link that opens in a new tab.
+Component extLink(String href, List<Component> children, {String? classes}) =>
+    el('a', classes: classes, attrs: {'href': href, 'target': '_blank', 'rel': 'noopener'}, children: children);
+
+/// `@ <link>` line under an entry title.
+Component companyLine(String url, String name) =>
+    el('span', children: [txt('@ '), extLink(url, [txt(name)])]);
+
 Component txt(String s) => Component.text(s);
 
 /// Markdown (from the YAML files) to HTML, at build time.
