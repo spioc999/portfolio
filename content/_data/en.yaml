@@ -1,0 +1,146 @@
+# English text. Must have exactly the same key paths as it.yaml
+# (checked by test/content_parity_test.dart).
+ui:
+  # One paragraph per line. {firstName} and {age} are filled in by the
+  # Birthday component.
+  intro: |-
+    Hello👋! My name is {firstName}, I am {age} years old and I work as a Mobile Engineer, also focusing on AI projects. I describe myself as a very determined person who always wants to learn new things and try to understand all their aspects.
+    My passion for technology was born when I was a child in my beloved homeland, the beautiful Sicily. In addition to technology, I am a great enthusiast of sports and music, which hold a special place in my life.
+    My experiences abroad have been very important, enriching my cultural and professional background, allowing me to grow significantly. The friendships I have formed over the years have had a significant impact on me, teaching me the value of diversity and collaboration.
+  birthdayLine: "PS: Today it's my birthday, let's celebrate!🎉"
+  downloadCv: Download my CV
+  viewMore: See more
+  present: Present
+  grade: "Grade: {grade}"
+  repoLink: repo link
+  otherExperiences: Other experiences
+  themeTooltip: Switch theme
+  languageLabel: IT
+  languageTooltip: "Switch language: Italian"
+  footerBefore: "Created with "
+  footerAfter: " & 💚 by me"
+  sections:
+    about: About me
+    intro: Intro
+    techStack: Tech Stack
+    softSkills: Soft Skills
+    hobbies: Hobbies
+    projects: Personal Projects
+    certifications: Certifications
+    experience: Experience
+    education: Education
+
+places:
+  rome: Rome
+  dublin: Dublin
+  sicily: Sicily
+
+workingType:
+  remote: Remote
+  hybrid: Hybrid
+  inPresence: In presence
+  internship: Internship
+  summerWorkExperience: Summer work experience
+
+softSkills:
+  problemsolving: Problem Solving
+  teamworking: Team Working
+  publicspeaking: Public Speaking
+  creativity: Creativity
+  determination: Determination
+
+hobbies:
+  racket: Sports with racket🎾
+  basketball: Basket🏀
+  gdmi: GDMI🔰
+  sea: Breathing sea air🌊
+  trumpet: Strumming with the trumpet🎺
+  travelling: Travelling🧭
+  lego: Building LEGO sets🔧
+
+projects:
+  portfolio:
+    description: Personal portfolio website built with Jaspr and jaspr_content, including pipelines for automatic deployments.
+    links:
+      repo: repo link
+  federatedlearning:
+    description: My master degree's thesis proposing an innovative framework for Federated Learning, with Homomorphic Encryption and SNARK.
+    links:
+      core: core project link
+      snark: snark module link
+  bingo:
+    description: A Bingo reproduction featuring both the user interface (in Flutter) and the application logic (in Python) to play simultaneously on different devices.
+    links:
+      core: core library link
+      be: BE link
+      fe: FE link
+
+experiences:
+  alpiantech:
+    role: Mobile Frontend Engineer | AI
+    description: |-
+      - Developed cross-platform mobile applications for private digital banks using Flutter.
+      - Created AI-powered services leveraging LLMs and Python.
+      - Contributed to the evolution of mobile architectures, focusing on testability, scalability, and efficiency.
+      - Developed modular chatbot web applications using Flutter for Web, while also contributing to pipeline development for automated deployment.
+      - Followed Git Flow and Agile methodologies, actively participating in Scrum processes and ceremonies within a multicultural team.
+  nttdata_digital:
+    role: Digital Engineer
+    description: |-
+      - Developed a cross-platform mobile application in the e-mobility field using Flutter.
+      - Assisted in defining technical solutions based on project requirements.
+      - Adhered to Git Flow and followed release processes, handling production issues.
+      - Maintained a cross-platform application using Xamarin and different native Android applications using Java/Kotlin.
+      - Pioneered in Elis & NTT Data's project *"Smart Alliance"*, aimed at discovering "new ways of working". Worked from the coworking space "Beehive - Valore Sud" in Trapani.
+  nttdata_mobile_intern:
+    role: Junior Mobile Developer
+    description: |-
+      - Studied and analysed the Flutter framework with the support from colleagues.
+      - Developed some functionalities for an e-mobility app using Flutter, including the initialisation of new devices leveraging WiFi.
+      - Worked collaboratively in a large team environment, complying with strict deadlines and release processes.
+  nttdata_web_intern:
+    role: Junior Frontend Developer
+    description: |-
+      - Developed a web dashboard for monitoring sports performance using React.js.
+      - Integrated third-party and map services, conducting a complete feasibility study for the company.
+
+otherExperiences:
+  shopassistant:
+    role: Shop Assistant
+    description: Work experience in a charity shop to improve English language skills, thanks to close contact with customers.
+  referee:
+    role: Basketball Referee
+    description: Refereed basketball matches in youth and regional leagues for nearly 3 years.
+
+educations:
+  ucbm:
+    degree: Master's degree in Intelligent Systems Engineering
+    institute: Campus Bio-Medico University of Rome
+    grade: 110L/110 with mention of academic career
+    description: |-
+      The course's educational activities focus on artificial intelligence, cyber-security, statistics, mathematical optimization and distributed systems architectures, preparing students for the use of advanced information technologies in various application contexts.
+
+      Thesis: *"Securing the Federated Learning: A novel framework through Zero-Knowledge Proof and Homomorphic Encryption"*
+  elis:
+    degree: Digital Engineering Program
+    institute: ELIS - Digital University
+    description: Three years program that focuses on the achievement of academical knowledge and work experiences with the companies included in the "ELIS consortium".
+  polimi:
+    degree: Bachelor's degree in Computer Engineering
+    institute: Politecnico of Milan
+    grade: 110L/110
+    description: |-
+      The study program is based on engineering skills and advanced computer science methodologies, enabling graduates to design software and information systems. The course starts with a solid foundation in fundamental scientific disciplines such as physics, mathematics, statistics, and logic.
+
+      Final project: *"ExchangeBooks: Find, Contact, Get"*
+  torquay:
+    degree: Exchange Experience - Sixth Form
+    institute: St Cuthbert Mayne School
+    description: |-
+      I was awarded a scholarship that let me go to England and attend the Sixth Form of St. Cuthbert Mayne School in Torquay, South Devon. Thanks to this experience, I grew a lot and improved my English language skills.
+      I received the "Best in Year" certificate in the UK Senior Mathematical Challenge 2016.
+  itis:
+    degree: High School Diploma
+    institute: Technical High School "L. Da Vinci"
+    grade: 100L/100
+    description: I was mentioned in the *"National Excellences Register of Italian Republic"*.

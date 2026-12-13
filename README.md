@@ -1,56 +1,51 @@
 # My portfolio website 🧑🏽‍💻
 
-[![Language](https://img.shields.io/badge/language-dart-blue)](https://dart.dev/) [![framework](https://img.shields.io/badge/framework-flutter-9cf)](https://flutter.dev/) ![platform](https://img.shields.io/badge/platform-web-blue)
+[![Language](https://img.shields.io/badge/language-dart-blue)](https://dart.dev/) [![framework](https://img.shields.io/badge/framework-jaspr-9cf)](https://jaspr.site/) ![platform](https://img.shields.io/badge/platform-web-blue)
 
-This repository contains the Flutter codebase for my portfolio website. Below is a screenshot of the main page:
+The source of [spioc999.github.io](https://spioc999.github.io/): a static site built with [Jaspr](https://jaspr.site/) and `jaspr_content`. It was a Flutter web app until v1.5.1; the design for the move is in [`docs/designs/flutter_to_jaspr_migration.md`](docs/designs/flutter_to_jaspr_migration.md).
 
-![Screenshot 2024-10-27 at 10 52 46](https://github.com/user-attachments/assets/e2db447d-7a53-4ff8-bdf4-fbba2551bb28)
+## What it is
 
+The build writes two finished HTML pages, `/` (English) and `/it/` (Italian), linked with `hreflang`. Each is a single page with `#about`, `#experience` and `#education` sections. The text is in the HTML, so it works without JavaScript and search engines can index both languages.
 
-## Features 📋
+JavaScript runs for three things only:
 
-* Responsive UI 💡
-* Multi-language support 🗣️
-* Multi-theme support👁️
-* Custom native loader 🔗
-* Automatic deployment ⚙️
-* Path-based navigation and adaptive browser title 🛣️
-* ...and a special birthday animation 🎉
+*   an inline script in `<head>` that applies the saved theme before the first paint (it also reads the old Flutter app's `flutter.themeMode` key),
+*   `web/theme.js`, the light/dark toggle,
+*   the `Birthday` component (`lib/components/birthday.dart`), the only Jaspr `@client` component. It recomputes the age in the visitor's browser and, on 20 October, shows a line that starts CSS confetti.
 
-## Design pattern 🔎
-The design pattern used is "MVVM with Provider". The main components of the architecure are:
-- ***View***: The graphical implementation of each page. By using the *Consumer* widget, it retrieves the ViewModel instance and its related state.
-- ***ViewModel***: Acts as the controller for a single page. It uses interactors to retrieve data and perform operations, updating the state, which is then used to populate the view.
-- ***Interactor***:  A collector of functionalities. It connects to different modules and exports their functionalities to ViewModels.
-- ***Module***: A wrapper for external plugins/packages. It maps external methods and models to internal ones, ensuring that the rest of the architecture remains agnostic.
+## Run it
 
-The entire architecture uses the ***get_it*** service locator and abstract classes, making everything injectable and ensuring testability across all components.
+The project needs **Dart 3.13.7**: stable Jaspr 0.23 does not resolve on Dart 3.14 or later (the pin is lifted when Jaspr 0.24 is stable). With [mise](https://mise.jdx.dev/):
+
+```sh
+mise install                                   # Dart 3.13.7, from mise.toml
+dart pub get
+dart pub global activate jaspr_cli 0.23.5
+dart pub global run jaspr_cli:jaspr serve      # dev server with hot reload
+dart pub global run jaspr_cli:jaspr build      # static site in build/jaspr/
+dart test                                      # content and logic tests
+```
+
+To add the `jaspr` command to your path, run `dart pub global activate jaspr_cli 0.23.5` and add `~/.pub-cache/bin` to `PATH`.
+
+## Content
+
+*   `content/index.md` (English) and `content/it/index.md` (Italian): page metadata (`title`, `description`, `lang`) and the three section headings. The sections are Dart components used as tags, for example `<Experiences/>`.
+*   `content/_data/profile.yaml`: everything that does not change with the language (links, dates, images, icons).
+*   `content/_data/en.yaml`, `content/_data/it.yaml`: all translated text, keyed by the same `id`s as `profile.yaml`.
+
+`dart test` fails when the two language files have different keys or when an `id` in `profile.yaml` has no text in a language.
 
 ## Project structure 🏛️
-- **`.github/workflows/`** contains a single action triggered when a new commit is pushed to `main`. It runs the build, deploys the result to the appropriate repository with GitHub Pages active, and finally detaches the tag.
-- **`assets/`** and **`fonts/`** contain images, PDFs, and fonts used within the application.
-- **`lib/app/`** contains the main `MaterialApp` widget and theming setup.
-- **`lib/core/`** contains responsive and routing configurations, factory and singleton registration using `get_it`, and general providers for dynamically changing the language or theme.
-- **`lib/interactors/`** contains the interactors for performing operations in cache or retrieving data.
-- **`lib/l10n/`** and **`l10n.yaml`** contain localized labels and configuration for multiple languages.
-- **`lib/models/`** contains all internal model classes used within the app.
-- **`lib/ui/`** contains all UI components used in the app, which also handle responsiveness and scrolling behavior.
-- **`lib/utils/`** contains useful extensions, typedefs, and validation methods.
-- **`lib/views/`** contains all views, along with their corresponding ViewModels and contracts. There's also a `base` folder with essential methods and classes.
-- **`main.dart`** contains the initialization of all components, performed before running the main app.
-- **`pubspec.yaml`** contains all package imports as well as script definitions for both local and GitHub Actions usage.
 
-### Give a look 💫
-- **`lib/core/routing/routing_observers.dart`** contains a custom navigation observer that sets the browser title based on the current route.
-- **`lib/ui/layouts/portfolio_navigation_scaffold.dart`** contains the base scaffold, handling both navigation and scrolling behavior using slivers.
-- **`web/flutter_bootstrap.js`** and **`web/index.html`** contain the custom native loader, which is displayed before the Flutter engine is ready. It also checks local storage to adapt theming.
+*   `lib/main.server.dart`, `lib/main.client.dart`: the entrypoints (build time and browser).
+*   `lib/layout/portfolio_layout.dart`: the page head (canonical, `hreflang`, icons, theme script), navigation, hero and footer.
+*   `lib/components/`: the section components (`sections.dart`), the `Birthday` component, and shared helpers (`data.dart`).
+*   `lib/content/`: pure Dart logic with tests (`format_period.dart`, `birthday_info.dart`).
+*   `web/`: files copied unchanged into the site: `styles.css`, `theme.js`, `404.html`, fonts, images, icons, the manifest, and the CV (at `assets/assets/pdfs/`, its URL on the old Flutter site).
+*   `.github/workflows/build_and_deploy.yml`: builds on every push and pull request; on `main` it also deploys to GitHub Pages. A third job creates a tag and release when `version` in `pubspec.yaml` is new.
 
+## Deploy and releases
 
-## Main packages 📦
-* *[provider](https://pub.dev/packages/provider)*
-* *[get_it](https://pub.dev/packages/get_it)*
-* *[responsive_builder](https://pub.dev/packages/responsive_builder)*
-* *[go_router](https://pub.dev/packages/go_router)*
-* *[intl](https://pub.dev/packages/intl)*
-* *[shared_preferences](https://pub.dev/packages/shared_preferences)*
-* *[derry](https://pub.dev/packages/derry)*
+Pushing to `main` builds the site and publishes the whole `build/jaspr/` folder with GitHub Pages, so no old files stay behind. To get a tag and a GitHub release, bump `version` in `pubspec.yaml` (for example `2.0.1`); without a bump the deploy still runs and the release step is skipped.

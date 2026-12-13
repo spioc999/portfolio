@@ -1,11 +1,11 @@
 {
     "name": "Simone Pio Caronia",
     "short_name": "SPC",
-    "start_url": ".",
+    "start_url": "/",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "Portfolio website 🧑🏽‍💻.",
+    "background_color": "#141218",
+    "theme_color": "#141218",
+    "description": "Portfolio of Simone Pio Caronia, Mobile & AI Engineer.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

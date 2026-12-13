@@ -1,0 +1,162 @@
+# Values that do not change with the language. All translated text is in
+# en.yaml / it.yaml, keyed by the same `id`s. Dates are YYYY-MM; `end: null`
+# means "present". Icons are file names (without .svg) in web/icons/svg/.
+firstName: Simone Pio
+lastName: Caronia
+initials: SPC
+role: Mobile & AI Engineer
+dateOfBirth: "1999-10-20"
+photos:
+  - /images/me_serious.webp
+  - /images/me_smiling.webp
+cv: /assets/assets/pdfs/simone_pio_caronia_cv.pdf
+projectsUrl: https://github.com/spioc999?tab=repositories
+builtWith:
+  name: Jaspr
+  url: https://jaspr.site/
+
+contacts:
+  - { id: github, url: "https://github.com/spioc999/", icon: github }
+  - { id: linkedin, url: "https://www.linkedin.com/in/simone-pio-caronia-8b959916b/", icon: linkedin }
+  - { id: instagram, url: "https://www.instagram.com/spioc_999/", icon: instagram }
+
+technologies:
+  - { name: Flutter, icon: flutter }
+  - { name: Dart, icon: dart }
+  - { name: Python, icon: python }
+  - { name: Java, icon: oracle }
+  - { name: Kotlin, icon: kotlin }
+  - { name: Git, icon: git }
+  - { name: Swift, icon: swift }
+  - { name: Node.js, icon: nodedotjs }
+  - { name: Docker, icon: docker }
+  - { name: Firebase, icon: firebase }
+  - { name: SQL, icon: databricks }
+
+softSkills:
+  - { id: problemsolving, emoji: "✅" }
+  - { id: teamworking, emoji: "👥" }
+  - { id: publicspeaking, emoji: "🗣️" }
+  - { id: determination, emoji: "📌" }
+  - { id: creativity, emoji: "🎨" }
+
+hobbies:
+  - { id: racket, image: /images/hobby_racket.webp }
+  - { id: basketball, image: /images/hobby_basket.webp }
+  - { id: gdmi, image: /images/hobby_gdmi.webp }
+  - { id: sea, image: /images/hobby_sea.webp }
+  - { id: trumpet, image: /images/hobby_trumpet.webp }
+  - { id: travelling, image: /images/hobby_travelling.webp }
+  - { id: lego, image: /images/hobby_lego.webp }
+
+projects:
+  - id: portfolio
+    title: portfolio
+    techIcons: [dart, githubactions]
+    hashtags: [web]
+    links:
+      - { id: repo, url: "https://github.com/spioc999/portfolio" }
+  - id: federatedlearning
+    title: federated-learning-thesis
+    techIcons: [python, nodedotjs]
+    hashtags: [ai, security]
+    links:
+      - { id: core, url: "https://github.com/spioc999/federated-learning-thesis-project" }
+      - { id: snark, url: "https://github.com/spioc999/federated-learning-module-snark-js" }
+  - id: bingo
+    title: bingo
+    techIcons: [flutter, dart, python, docker]
+    hashtags: [api, socket]
+    links:
+      - { id: core, url: "https://github.com/PaoloRuggirello/bingo-core" }
+      - { id: be, url: "https://github.com/PaoloRuggirello/bingo-be" }
+      - { id: fe, url: "https://github.com/spioc999/bingo_fe" }
+
+# No translated text: shown as written.
+certifications:
+  - { label: "Oracle Certified Associate - Java SE 8", icon: oracle }
+  - { label: "TOEFL iBT (88/120 - B2)", icon: language }
+  - { label: "ITN CCNA1 - Cisco", icon: cisco }
+
+# Newest first. `locality` is a key of `places` in the locale files.
+experiences:
+  - id: alpiantech
+    company: Alpian Technologies
+    companyUrl: https://www.alpiantech.com/
+    logo: /images/experience_alpiantech.webp
+    start: "2022-11"
+    end: null
+    workingType: remote
+    locality: rome
+  - id: nttdata_digital
+    company: NTT Data
+    companyUrl: https://it.nttdata.com/
+    logo: /images/experience_nttdata.webp
+    start: "2020-09"
+    end: "2022-11"
+    workingType: hybrid
+    locality: rome
+  - id: nttdata_mobile_intern
+    company: NTT Data
+    companyUrl: https://it.nttdata.com/
+    logo: /images/experience_nttdata.webp
+    start: "2020-04"
+    end: "2020-08"
+    workingType: internship
+    locality: rome
+  - id: nttdata_web_intern
+    company: NTT Data
+    companyUrl: https://it.nttdata.com/
+    logo: /images/experience_nttdata.webp
+    start: "2019-03"
+    end: "2019-07"
+    workingType: internship
+    locality: rome
+
+otherExperiences:
+  - id: shopassistant
+    company: Piggybank
+    companyUrl: https://museumofchildhood.ie/
+    logo: /images/experience_piggybank.webp
+    start: "2019-08"
+    end: "2019-09"
+    workingType: summerWorkExperience
+    locality: dublin
+  - id: referee
+    company: Federazione Italiana Pallacanestro
+    companyUrl: https://fip.it/
+    logo: /images/experience_fip.webp
+    start: "2015-11"
+    end: "2018-06"
+    locality: sicily
+
+# Newest first. `grade: true` means the locale files have a `grade` for it.
+educations:
+  - id: ucbm
+    instituteUrl: https://www.unicampus.it/
+    logo: /images/education_ucbm.webp
+    start: "2021-10"
+    end: "2024-02"
+    grade: true
+  - id: elis
+    instituteUrl: https://www.elis.org/
+    logo: /images/education_elis.webp
+    start: "2018-10"
+    end: "2021-07"
+  - id: polimi
+    instituteUrl: https://www.polimi.it/
+    logo: /images/education_polimi.webp
+    start: "2018-10"
+    end: "2021-07"
+    grade: true
+  - id: torquay
+    instituteUrl: https://www.st-cuthbertmayne.co.uk/
+    logo: /images/education_torquay.webp
+    start: "2016-09"
+    end: "2017-02"
+  - id: itis
+    instituteUrl: https://www.isdavincitorre.edu.it/
+    logo: /images/education_itis.webp
+    start: "2013-09"
+    end: "2018-07"
+    grade: true
