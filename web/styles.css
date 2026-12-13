@@ -60,6 +60,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .links { display: flex; align-items: center; gap: 22px; overflow-x: auto; scrollbar-width: none; }
 .links::-webkit-scrollbar { display: none; }
 .links a, .lang { color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.links a:focus-visible { outline-offset: -2px; border-radius: 4px; }
 .links a:hover, .lang:hover { color: var(--fg); text-decoration: underline; }
 .tools { margin-left: auto; display: flex; align-items: center; gap: 12px; }
 .theme { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: none; color: var(--mark); }
@@ -67,10 +68,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .icon-light { display: none; }
 :root[data-theme="light"] .icon-dark { display: none; }
 :root[data-theme="light"] .icon-light { display: inline; }
-@media (max-width: 719px) { .links { order: 3; width: 100%; gap: 18px; } }
+@media (max-width: 879px) { .links { order: 3; width: 100%; gap: 18px; mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); } }
 @media (max-width: 479px) {
   .button.compact .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .button.compact { min-width: 0; padding: 8px 10px; }
+  .nav .button.compact { min-width: 0; padding: 8px 10px; }
 }
 
 /* Hero */
@@ -182,7 +183,7 @@ main { padding: 0 var(--pad-x); }
 .pre { opacity: 0; transform: translateY(16px); }
 .pre.in { opacity: 1; transform: none; transition: opacity .5s, transform .5s cubic-bezier(.2, .8, .2, 1); }
 
-@media print { .pre { opacity: 1; transform: none; } }
+@media print { :root { --bg: #ffffff; --fg: #141a2b; --muted: #4a5570; --mark: #2f4bff; --panel: #ebeef5; } body { background: #ffffff; } .pre { opacity: 1; transform: none; } }
 
 /* Footer */
 footer { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 96px; padding: 40px var(--pad-x); border-top: 1px solid var(--panel); color: var(--muted); font-size: var(--label); font-weight: 600; }
