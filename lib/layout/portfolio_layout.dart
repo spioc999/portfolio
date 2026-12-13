@@ -18,6 +18,17 @@ document.documentElement.dataset.theme=t}catch(e){}})();''';
 /// The `hreflang` URL of a page path (`/` or `/it`): absolute, with a trailing slash.
 String _absolute(String path) => '$siteUrl${path.endsWith('/') ? path : '$path/'}';
 
+/// The words of the name with the index of their first letter across the whole name.
+List<(String, int)> _nameWords(String first, String last) => [(first, 0), (last, first.length)];
+
+/// One `<i class="ch">` per character, hidden from screen readers (the `.sr` span has the word).
+/// `--i` is the letter's position in the name; the CSS uses it to stagger the entrance.
+Component _letters(String word, int offset) => el('span', classes: 'letters', attrs: {'aria-hidden': 'true'}, children: [
+  for (var i = 0; i < word.length; i++)
+    // A space stays plain text: inside an inline-block it would collapse, and this way the name can still wrap there.
+    if (word[i] == ' ') txt(' ') else el('i', classes: 'ch', attrs: {'style': '--i:${offset + i}'}, children: [txt(word[i])]),
+]);
+
 class PortfolioLayout extends PageLayoutBase {
   const PortfolioLayout();
 
@@ -97,8 +108,11 @@ class PortfolioLayout extends PageLayoutBase {
       el('section', classes: 'hero', children: [
         el('div', classes: 'hero-text', children: [
           el('h1', classes: 'name', children: [
-            el('span', children: [txt(profile['firstName'] as String)]),
-            el('span', children: [txt(profile['lastName'] as String)]),
+            for (final (word, offset) in _nameWords(profile['firstName'] as String, profile['lastName'] as String))
+              el('span', classes: 'word', children: [
+                el('span', classes: 'sr', children: [txt(word)]),
+                _letters(word, offset),
+              ]),
           ]),
           el('p', classes: 'hero-role', children: [txt(profile['role'] as String)]),
           el('p', classes: 'hero-line', children: [txt(ui['heroLine'] as String)]),
