@@ -68,6 +68,7 @@ class PortfolioLayout extends PageLayoutBase {
     });
     yield link(rel: 'stylesheet', href: '/styles.css');
     yield Component.element(tag: 'script', attributes: {'src': '/theme.js', 'defer': ''});
+    yield Component.element(tag: 'script', attributes: {'src': '/motion.js', 'defer': ''});
   }
 
   @override
