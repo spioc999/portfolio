@@ -1,0 +1,146 @@
+# Testo italiano. Deve avere esattamente gli stessi percorsi di chiavi di
+# en.yaml (verificato da test/content_parity_test.dart).
+ui:
+  # Un paragrafo per riga. {firstName} e {age} sono riempiti dal componente
+  # Birthday.
+  intro: |-
+    Ciao👋! Mi chiamo {firstName}, ho {age} anni e lavoro come Mobile Engineer, dedicandomi anche a progetti AI. Mi descrivo come una persona molto determinata, che vuole sempre imparare cose nuove e cercare di capirne tutti gli aspetti.
+    La mia passione per la tecnologia è nata quando ero bambino nella mia amata terra natale, la splendida Sicilia. Oltre alla tecnologia, sono un grande appassionato di sport e musica, che occupano un posto speciale nella mia vita.
+    Molto importanti sono state le mie esperienze all'estero, che hanno arricchito il mio bagaglio culturale e professionale, permettendomi di crescere notevolmente. Le amicizie strette durante gli anni hanno avuto un impatto significativo su di me, insegnandomi il valore della diversità e della collaborazione.
+  birthdayLine: "PS: Oggi è il mio compleanno, festeggiamo!🎉"
+  downloadCv: Scarica il mio CV
+  viewMore: Vedi di più
+  present: Presente
+  grade: "Voto: {grade}"
+  repoLink: link della repo
+  otherExperiences: Altre esperienze
+  themeTooltip: Cambia tema
+  languageLabel: English
+  languageTooltip: "Cambia lingua: Inglese"
+  footerBefore: "Realizzato con "
+  footerAfter: " & 💚 da me"
+  sections:
+    about: Chi sono
+    intro: Intro
+    techStack: Tecnologie
+    softSkills: Soft Skill
+    hobbies: Hobby
+    projects: Progetti Personali
+    certifications: Certificazioni
+    experience: Esperienza
+    education: Formazione
+
+places:
+  rome: Roma
+  dublin: Dublino
+  sicily: Sicilia
+
+workingType:
+  remote: Remoto
+  hybrid: Ibrido
+  inPresence: In presenza
+  internship: Tirocinio
+  summerWorkExperience: Esperienza estiva
+
+softSkills:
+  problemsolving: Problem Solving
+  teamworking: Team Working
+  publicspeaking: Public Speaking
+  creativity: Creatività
+  determination: Determinazione
+
+hobbies:
+  racket: Sport di racchetta🎾
+  basketball: Basket🏀
+  gdmi: GDMI🔰
+  sea: Respirare aria di mare🌊
+  trumpet: Strimpellare con la tromba🎺
+  travelling: Viaggiare🧭
+  lego: Costruire set LEGO🔧
+
+projects:
+  portfolio:
+    description: Il sito web del mio portfolio personale sviluppato con Jaspr e jaspr_content; inoltre, include le pipeline per i deployment automatici.
+    links:
+      repo: link della repo
+  federatedlearning:
+    description: La mia tesi di laurea magistrale che propone un framework innovativo per il Federated Learning, con Homomorphic Encryption e SNARK.
+    links:
+      core: link del progetto
+      snark: link del modulo snark
+  bingo:
+    description: Una riproduzione del Bingo che presenta sia l'interfaccia utente (in Flutter) che la logica applicativa (in Python) per giocare in simultanea su diversi dispositivi.
+    links:
+      core: link della libreria
+      be: link del BE
+      fe: link del FE
+
+experiences:
+  alpiantech:
+    role: Mobile Frontend Engineer | AI
+    description: |-
+      - Sviluppato applicazioni mobili multipiattaforma per banche digitali private utilizzando Flutter.
+      - Creato servizi che integrano LLMs e moduli AI utilizzando Python.
+      - Contribuito all'evoluzione delle architetture mobile, con focus su testabilità, scalabilità ed efficienza.
+      - Sviluppato applicazioni web chatbot modulari utilizzando Flutter for Web, contribuendo anche alla creazione di pipeline per il deployment automatico.
+      - Seguito il Git flow e metodologie Agile, partecipando attivamente ai processi e alle cerimonie Scrum all'interno di un team multiculturale.
+  nttdata_digital:
+    role: Digital Engineer
+    description: |-
+      - Sviluppato un'applicazione mobile multipiattaforma nell'ambito dell'e-mobility utilizzando Flutter.
+      - Dato supporto nella definizione di soluzioni tecniche basate sui requisiti di progetto.
+      - Adottato il Git Flow e seguito i processi di rilascio, gestendo i problemi in produzione.
+      - Manutenuto un'applicazione multipiattaforma utilizzando Xamarin e applicazioni native Android utilizzando Java/Kotlin.
+      - Pioniere nel progetto *"Smart Alliance"* di Elis & NTT Data, volto a scoprire "new ways of working". Ha lavorato dallo spazio di coworking "Beehive - Valore Sud" a Trapani.
+  nttdata_mobile_intern:
+    role: Junior Mobile Developer
+    description: |-
+      - Studiato e analizzato il framework Flutter con il supporto dei colleghi.
+      - Sviluppato alcune funzionalità per un'app di e-mobility utilizzando Flutter, inclusa l'inizializzazione di nuovi dispositivi tramite WiFi.
+      - Collaborato all'interno di un grande team, rispettando scadenze rigide e processi di rilascio.
+  nttdata_web_intern:
+    role: Junior Frontend Developer
+    description: |-
+      - Sviluppato un dashboard web per monitorare le prestazioni sportive utilizzando React.js.
+      - Integrato servizi di terze parti e mappe, conducendo uno studio di fattibilità completo per l'azienda.
+
+otherExperiences:
+  shopassistant:
+    role: Assistente di Negozio
+    description: Esperienza lavorativa in un charity shop per migliorare le capacità linguistiche in inglese, grazie al contatto diretto con i clienti.
+  referee:
+    role: Arbitro di Pallacanestro
+    description: Arbitrati diversi incontri di pallacanestro in campionati giovanili e regionali per circa 3 anni.
+
+educations:
+  ucbm:
+    degree: Laurea Magistrale in Ingegneria dei Sistemi Intelligenti
+    institute: Università Campus Bio-Medico di Roma
+    grade: 110L/110 con menzione alla carriera accademica
+    description: |-
+      Le attività formative del corso si focalizzano su intelligenza artificiale, cyber-security, statistica, ottimizzazione matematica e architetture dei sistemi distribuiti, preparando gli studenti all'uso di tecnologie informatiche avanzate in vari contesti applicativi.
+
+      Tesi: *"Securing the Federated Learning: A novel framework through Zero-Knowledge Proof and Homomorphic Encryption"*
+  elis:
+    degree: Digital Engineering Program
+    institute: ELIS - Digital University
+    description: Programma triennale che si concentra sul consolidamento di conoscenze accademiche e esperienze lavorative presso le aziende del "Consorzio ELIS".
+  polimi:
+    degree: Laurea Triennale in Ingegneria Informatica
+    institute: Politecnico di Milano
+    grade: 110L/110
+    description: |-
+      Il programma di studi si basa su competenze ingegneristiche e metodologie informatiche avanzate, permettendo ai laureati di progettare software e sistemi informativi. La formazione include anche una solida base nelle discipline scientifiche fondamentali come fisica, matematica, statistica e logica.
+
+      Progetto finale: *"ExchangeBooks: Find, Contact, Get"*
+  torquay:
+    degree: Exchange Experience - Sixth Form
+    institute: St Cuthbert Mayne School
+    description: |-
+      Mi è stata assegnata una borsa di studio che mi ha permesso di andare in Inghilterra e frequentare il Sixth Form della St. Cuthbert Mayne School a Torquay, nel South Devon. Grazie a questa esperienza, sono cresciuto molto e ho migliorato le mie competenze in lingua inglese.
+      Ho ricevuto il certificato di "Best in Year" nella UK Senior Mathematical Challenge del 2016.
+  itis:
+    degree: Diploma di Scuola Superiore
+    institute: Istituto Tecnico Industriale "L. Da Vinci"
+    grade: 100L/100
+    description: Sono stato menzionato nel *"Albo Nazionale delle Eccellenze"*.

@@ -172,12 +172,15 @@ whole site on each run.
     *   Build command `jaspr build`, output `build/jaspr/`.
     *   `hreflang` links must be absolute URLs (Lighthouse flagged a relative
         one).
-    *   **Toolchain:** stable Jaspr (0.23.5) does not resolve on Dart 3.14
-        (`jaspr_builder` needs `analyzer` 12, `build_web_compilers` needs 13).
-        The 0.24 beta line resolves: `jaspr` and `jaspr_builder`
-        `^0.24.0-beta.3`, `jaspr_content` `^0.6.0-beta.2`, CLI
-        `dart pub global activate jaspr_cli 0.24.0-beta.3`. `jaspr_router` is
-        not used.
+    *   **Toolchain (decided by the author: stable Jaspr).** Stable Jaspr
+        (`jaspr` and `jaspr_builder` 0.23.5, `jaspr_content` 0.5.4,
+        `jaspr_cli` 0.23.5) does not resolve on Dart 3.14.0 (`jaspr_builder`
+        needs `analyzer` 12, `build_web_compilers` needs 13). It resolves and
+        builds on **Dart 3.13.7**, with the same spike code (client JS 47.2 KB
+        gzipped). So the project pins Dart 3.13.7: locally in a git-ignored
+        `.tools/dart-sdk`, in CI through `dart-lang/setup-dart` with
+        `sdk: 3.13.7`. The 0.24 beta line also works on 3.14 and is the
+        upgrade path once it is stable.
     *   **Browser APIs:** a `@client` file is also compiled for the server, so
         it must import `package:universal_web/web.dart` and
         `package:universal_web/js_interop.dart` (never `package:web` or
@@ -721,10 +724,11 @@ Build it and confirm each Q5 item:
     resolved `simple_icons` version from the generated `pubspec.lock` (needed
     by file 13). Then rewrite: `name: spioc_portfolio`, `version: 2.0.0`, the
     Dart SDK constraint `jaspr create` produces, dependencies `jaspr`
-    (^0.24.0-beta.3), `jaspr_content` (^0.6.0-beta.2), `universal_web`
-    (^1.1.0), `markdown`; dev dependencies `jaspr_builder`
-    (^0.24.0-beta.3), `build_runner`, `build_web_compilers`, `test`, `lints`,
-    `yaml`. The stable 0.23 line does not resolve on Dart 3.14 (Q5). Add `jaspr: mode: static`. Remove
+    (^0.23.5), `jaspr_content` (^0.5.4), `universal_web` (^1.1.0),
+    `markdown`; dev dependencies `jaspr_builder` (^0.23.5), `build_runner`,
+    `build_web_compilers`, `test`, `lints`, `yaml`. `environment: sdk:
+    '>=3.10.0 <3.14.0'` so a newer Dart fails with a clear message instead of
+    a resolution error (Q5). Add `jaspr: mode: static`. Remove
     the `flutter:` and derry `scripts:` sections.
 *   **Why**: the Flutter manifest cannot build a Jaspr app. Because `lib/`
     still holds Flutter code during Phase 1, `dart analyze` excludes the old
@@ -742,7 +746,7 @@ Build it and confirm each Q5 item:
 
 *   **Proposed Changes**: remove `*.lock` (line 3) so `pubspec.lock` is
     committed and dependency versions are pinned for an app. Add
-    `.dart_tool/` and `build/`. Remove Flutter-only entries
+    `.dart_tool/`, `build/` and `.tools/` (the local Dart 3.13.7 SDK). Remove Flutter-only entries
     (`migrate_working_dir/`).
 
 #### 4. `content/_data/profile.yaml` (Create)
@@ -785,6 +789,11 @@ Build it and confirm each Q5 item:
 
 ### Phase 2: Site code and assets (Flutter tree still present)
 
+First step of Phase 2: delete `web/index.html` and `web/flutter_bootstrap.js`.
+`jaspr build` copies everything in `web/` into the output, so Flutter's
+`index.html` would overwrite the generated page. Their head tags are already in
+the layout plan (file 17) and git keeps the originals.
+
 #### 8. `lib/main.server.dart`, `lib/main.client.dart` (Create)
 
 *   **Proposed Changes**: server: `Jaspr.initializeApp(options:
@@ -802,8 +811,8 @@ Build it and confirm each Q5 item:
     *   `on: push: branches: [main]`, `pull_request: branches: [main]`,
         `workflow_dispatch`.
     *   `concurrency: group: pages, cancel-in-progress: false`.
-    *   `build`: `actions/checkout@v4`, `dart-lang/setup-dart@v1` (stable),
-        `dart pub get`, `dart pub global activate jaspr_cli 0.24.0-beta.3`,
+    *   `build`: `actions/checkout@v4`, `dart-lang/setup-dart@v1` with `sdk: 3.13.7`,
+        `dart pub get`, `dart pub global activate jaspr_cli 0.23.5`,
         `dart analyze`, `dart test`, `jaspr build`,
         `actions/upload-pages-artifact@v3` with `path: build/jaspr`.
     *   `deploy`: `needs: build`, `if: github.ref == 'refs/heads/main'`,
@@ -990,7 +999,8 @@ Build it and confirm each Q5 item:
 
 *   **Proposed Changes**: what the site is; `jaspr serve` to run, the build
     command to build; the content rules (prose in markdown, lists in YAML, en
-    and it key paths must match, checked by `dart test`); how deploy and
+    and it key paths must match, checked by `dart test`); that Dart 3.13.7 is required
+    (`.tools/dart-sdk`, with the download command); how deploy and
     releases work (bump `version` in `pubspec.yaml` to get a release).
 
 ### Phase 3: Remove Flutter (last commit before merge)
@@ -1008,10 +1018,7 @@ Build it and confirm each Q5 item:
 *   **Proposed Changes**: delete; they configure Flutter localization, Flutter
     tooling and the MVVM snippets.
 
-#### 28. `web/index.html`, `web/flutter_bootstrap.js` (Delete)
-
-*   **Proposed Changes**: delete. Their head tags moved to file 17 and the
-    theme lookup (`flutter_bootstrap.js:12-15`) to the inline theme script.
+#### 28. (moved to the start of Phase 2: `web/index.html`, `web/flutter_bootstrap.js`)
 
 #### 29. `assets/`, `fonts/` (Delete)
 
