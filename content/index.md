@@ -7,19 +7,24 @@ alternate: /it/
 layout: portfolio
 ---
 
-<h2 id="about">About me</h2>
-
-<Intro/>
-<TechStack/>
-<SoftSkills/>
-<Hobbies/>
-<Projects/>
-<Certifications/>
-
 <h2 id="experience">Experience</h2>
 
 <Experiences/>
 
+<h2 id="projects">Personal Projects</h2>
+
+<Projects/>
+
+<h2 id="skills">Skills</h2>
+
+<Skills/>
+
 <h2 id="education">Education</h2>
 
 <Education/>
+
+<h2 id="about">About me</h2>
+
+<Intro/>
+<SoftSkills/>
+<Hobbies/>

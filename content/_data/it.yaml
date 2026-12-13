@@ -29,6 +29,7 @@ ui:
     certifications: Certificazioni
     experience: Esperienza
     education: Formazione
+    skills: Competenze
 
 places:
   rome: Roma

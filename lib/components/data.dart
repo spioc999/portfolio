@@ -87,12 +87,8 @@ Component image(String src, String alt, int size, {bool lazy = true, String? pri
   },
 );
 
-/// The left-title / right-content row used by every section.
-Component sectionRow(String title, List<Component> body, {String? classes}) => el(
-  'div',
-  classes: 'row ${classes ?? ''}'.trim(),
-  children: [
-    el('h3', classes: 'row-title', children: [txt(title)]),
-    el('div', classes: 'row-body', children: body),
-  ],
-);
+/// A quiet label (`h3.group-title`) above a block of content.
+Component group(String title, List<Component> body) => el('div', classes: 'group', children: [
+  el('h3', classes: 'group-title', children: [txt(title)]),
+  ...body,
+]);

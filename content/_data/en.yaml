@@ -29,6 +29,7 @@ ui:
     certifications: Certifications
     experience: Experience
     education: Education
+    skills: Skills
 
 places:
   rome: Rome

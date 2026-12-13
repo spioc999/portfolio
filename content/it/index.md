@@ -7,19 +7,24 @@ alternate: /
 layout: portfolio
 ---
 
-<h2 id="about">Chi sono</h2>
-
-<Intro/>
-<TechStack/>
-<SoftSkills/>
-<Hobbies/>
-<Projects/>
-<Certifications/>
-
 <h2 id="experience">Esperienza</h2>
 
 <Experiences/>
 
+<h2 id="projects">Progetti Personali</h2>
+
+<Projects/>
+
+<h2 id="skills">Competenze</h2>
+
+<Skills/>
+
 <h2 id="education">Formazione</h2>
 
 <Education/>
+
+<h2 id="about">Chi sono</h2>
+
+<Intro/>
+<SoftSkills/>
+<Hobbies/>
