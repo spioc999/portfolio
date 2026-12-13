@@ -52,29 +52,39 @@ whole site on each run.
     translated `<title>` and meta description, a canonical URL, Open Graph
     tags, and `hreflang` links to the other page plus `x-default` pointing at
     `/`.
-*   **G3. Measured improvement.** A Lighthouse baseline of the current Flutter
-    site is recorded before cutover (mobile and desktop, one pinned Lighthouse
-    version, median of 3 runs, JSON saved in the repo). After cutover, the
-    median scores must meet all of these:
-    *   SEO: at least 95 on both mobile and desktop.
+*   **G3. Measured improvement.** One Lighthouse run (Lighthouse 12, mobile
+    and desktop) on the live Flutter site gives the baseline. The same run on
+    the `jaspr build` output served locally is the go/no-go check before the
+    cutover merge, and must meet all of these:
+    *   SEO: at least 95 on both mobile and desktop (revisit after the baseline;
+        Q3 suggests the baseline is low).
     *   Performance: at least 90 on mobile and at least 95 on desktop, and
         never lower than the baseline.
     *   Accessibility: never lower than the baseline.
+
+    Scores go in `docs/lighthouse.md`; one more run on the live site after
+    cutover confirms them.
 *   **G4. Feature parity with today's site.**
     *   English and Italian, switchable with a link between `/` and `/it/`.
+        The link goes to the top of the other page; the current `#anchor` is
+        not kept.
     *   Light/dark theme toggle, with the visitor's saved choice kept and no
-        wrong-theme flash on load.
+        wrong-theme flash on load. One intended change: a visitor with no saved
+        choice gets their operating system's theme instead of dark (see
+        Non-Goals).
     *   The age in the bio is right on every day of the year, and the birthday
         line and tap-to-play confetti appear only on the birthday (20 October),
         in the visitor's local time.
     *   The CV opens from a link (see G5 for the old URL).
-    *   The rotating home photo and the avatar ring.
+    *   The rotating hero photo with its spinning gradient ring, and the same
+        ring on the hobby images.
     *   A 404 page.
 *   **G5. The old CV link keeps working.** The old
     `/assets/assets/pdfs/simone_pio_caronia_cv.pdf` URL still opens the PDF.
-*   **G6. Returning visitors get the new site.** A browser that has the Flutter
-    site cached shows the Jaspr site after at most one extra reload, and has no
-    Flutter service worker left registered.
+*   **G6. Returning visitors get the new site.** A browser that visited the
+    Flutter site shows the Jaspr site once its HTTP cache of `index.html`
+    expires (GitHub Pages sets 10 minutes). No service worker cleanup is
+    needed: no deploy of the Flutter site ever registered one (see Q3).
 *   **G7. A deploy that replaces the whole site.** Every deploy publishes the
     complete build output, needs no PAT, and can be re-run without a version
     bump. Tagging and GitHub releases run in a separate job that only fires on a
@@ -83,7 +93,10 @@ whole site on each run.
     happen in one sitting, following a written runbook that includes the steps
     to undo it.
 *   **G9. Learn Jaspr in a real component.** The birthday behaviour is a Jaspr
-    `@client` component. It is the only Jaspr browser code on the site.
+    `@client` component. It is the only Jaspr browser code on the site, and
+    its JS must stay within a budget of 40 KB gzipped. If Phase 0 measures more,
+    the birthday behaviour is written in plain JS reading a `data-dob`
+    attribute, and G9 moves to a later iteration. G3 wins over G9.
 
 ## Non-Goals
 
@@ -98,11 +111,16 @@ whole site on each run.
     not migrated: a returning Italian visitor lands on `/` and uses the link.
 *   **Porting the Flutter architecture.** MVVM base classes, get_it, Provider,
     interactors, services, routing observers, `shared_preferences` and the
-    derry scripts are deleted, not rewritten.
+    derry scripts (a Dart script runner configured in `pubspec.yaml`) are
+    deleted, not rewritten.
 *   **Redirects for old section URLs.** `/about`, `/experience` and
     `/education` are not redirected and show the 404 page. Decided by the
-    author: Flutter deep links on GitHub Pages only worked through a `404.html`
-    fallback, and Google indexes the site mostly as one URL, so little is lost.
+    author: the live repo has no `404.html` (Q3), so these URLs already return
+    404 today, and Google indexes the site mostly as one URL.
+*   **Dark as the default theme for new visitors.** Today a visitor with no
+    saved choice gets dark (`lib/core/providers.dart:66`). The new site follows
+    `prefers-color-scheme` instead. Decided by the author; saved choices are
+    still honoured.
 *   **Analytics.** Lighthouse is the only success measure.
 *   **Jaspr browser code for anything other than the birthday component.** The
     theme toggle, photo rotation and avatar ring use plain JS or CSS.
@@ -115,20 +133,36 @@ whole site on each run.
     the fallback is a router with two routes that render the same layout.
 *   **Q2. How big is the birthday component's JavaScript?** Any `@client`
     component ships the Jaspr browser runtime, compiled to JS. Its size is
-    unknown. If it pushes mobile Performance below the G3 target, the learning
-    goal (G9) and the speed goal (G3) conflict and the author has to choose.
-*   **Q3. What does the live `spioc999.github.io` repo contain today?** Unknown:
-    whether it has a `CNAME` file or leftover files from older builds. Inspect it before the cutover.
-*   **Q4. How can the new workflow be tested before the rename?** Before the
-    rename, this repo publishes at `/portfolio/`, which breaks root-absolute
-    URLs. Either the base path is a build setting, or the dry run only checks
-    that the build and upload steps pass.
+    unknown. Phase 0 measures it against the 40 KB gzipped budget in G9; over
+    budget means the plain-JS fallback.
+*   **Q3 (answered 2026-12-13). What does the live `spioc999.github.io` repo
+    contain?** No `CNAME` and no `404.html` (so the old section URLs already
+    404). Stale files from the `cp -f` deploy: `main.dart.wasm` (2.7 MB) and
+    `main.dart.mjs`. The old CV is at `assets/assets/pdfs/`. All 10 deploys
+    (2024-10-26 to v1.5.1) call `_flutter.loader.load` without
+    `serviceWorkerSettings`, so `flutter_service_worker.js` was never
+    registered; the site was not hosted elsewhere before. Current title is
+    "Simone Pio Caronia" and the meta description is "Portfolio website 🧑🏽‍💻.",
+    so the SEO baseline will be low; revisit the G3 SEO target after the
+    baseline run.
+*   **Q4 (answered). How is the new workflow tested before the rename?** The
+    `build` job also runs on pull requests to `main`, so it is exercised on
+    every push to the branch's PR. The `deploy` job runs only on `main`, so it
+    is first exercised at cutover step 6. No base-path setting is added.
 *   **Q5. Jaspr details assumed by the Technical Plan, not yet checked in a
-    build:** that files in `web/` are copied as-is into `build/jaspr/`
-    (including `404.html` and the legacy `flutter_*.js` files); that a
-    `@client` component's parameters are serialized into the page so the
-    browser gets the date of birth; and the exact build command and output
-    folder. Verify all three in the first implementation step.
+    build** (all checked in Phase 0):
+    *   files in `web/` are copied as-is into `build/jaspr/`, including
+        `404.html` and the nested old CV path;
+    *   `_data/*.yaml` is reachable as `context.page.data['<file name>']`;
+    *   a layout can set `<html lang>` per page;
+    *   custom tags such as `<Experiences/>` are replaced inside a markdown
+        body;
+    *   `context.page.url` returns `/` and `/it/`;
+    *   a `@client` component's parameters reach the browser;
+    *   the exact build command and output folder.
+
+    Section anchors use raw `<h2 id="...">` in the markdown, so no heading-id
+    syntax has to be supported.
 
 ## Critical User Journeys (CUJs)
 
@@ -143,11 +177,11 @@ whole site on each run.
 
 ### CUJ 2: A returning visitor who had the Flutter site cached
 
-*   **Given**: a browser that visited the Flutter site, with
-    `flutter_service_worker.js` registered and the dark or light theme saved.
-*   **When**: the visitor opens `https://spioc999.github.io/` after cutover.
-*   **Then**: after at most one extra reload the Jaspr site shows, in the theme
-    they had saved, and no Flutter service worker is still registered.
+*   **Given**: a browser that visited the Flutter site and saved the dark or
+    light theme.
+*   **When**: the visitor opens `https://spioc999.github.io/` more than 10
+    minutes after cutover.
+*   **Then**: the Jaspr site shows, in the theme they had saved.
 
 ### CUJ 3: Someone follows the old CV link
 
@@ -162,7 +196,8 @@ whole site on each run.
 *   **When**: they open `/` or `/it/`.
 *   **Then**: the bio shows the current age, the birthday line appears, and
     tapping it plays the confetti. On any other day, the age is still current
-    and neither the line nor the confetti code is loaded.
+    and neither the birthday line nor the confetti styles are added to the
+    page. (The component's code itself loads every day.)
 
 ### CUJ 5: The author deploys a change
 
@@ -179,22 +214,22 @@ whole site on each run.
 The project is a Jaspr app in `static` mode (`jaspr: mode: static` in
 `pubspec.yaml`), run by `ContentApp` from `jaspr_content`. `jaspr build` runs
 the app on the build machine, renders every page under `content/` to HTML, and
-writes the result plus the files from `web/` into `build/jaspr/`. That folder is
-the whole website. GitHub Pages serves it as plain files; nothing runs on a
-server.
+writes the result plus the files from `web/` into `build/jaspr/` (unverified;
+Phase 0 checks it). That folder is the whole website. GitHub Pages serves it as
+plain files; nothing runs on a server.
 
 ```text
- content/index.md ─┐        content/_data/*.yaml
+ content/index.md ──┐        content/_data/{profile,en,it}.yaml
  content/it/index.md┤              │
                     ▼              ▼
               ContentApp (build machine, Dart)
-     MarkdownParser + Mustache + PortfolioLayout + custom tags
+         MarkdownParser + PortfolioLayout + custom tags
                     │
       ┌─────────────┼───────────────────────┐
       ▼             ▼                       ▼
-  /index.html   /it/index.html     Birthday island JS (main.client.dart.js)
+  /index.html   /it/index.html     Birthday component JS
       │             │                       │
-      └──── web/ (fonts, images, CV, icons, theme.js, legacy files) ──┘
+      └──── web/ (fonts, images, CV, icons, styles.css, theme.js, 404.html) ──┘
                     │
                     ▼
             build/jaspr/  ──►  actions/upload-pages-artifact  ──►  GitHub Pages
@@ -202,147 +237,296 @@ server.
 
 ### Content: where each kind of text lives
 
-The split follows one rule: **prose is markdown, lists are YAML.**
+The rule: **free prose is markdown; anything with data in it or repeated in a
+list is YAML, rendered by a Dart component.** No template engine is used: the
+markdown body contains only prose, raw `<h2 id>` headings and custom tags.
 
-*   **`content/index.md` and `content/it/index.md`** hold:
-    *   Frontmatter: `title`, `description`, `image` (Open Graph), `lang`
-        (`en` / `it`), `alternate` (the URL of the other language's page), and
-        `layout: portfolio`.
-    *   The body, in markdown: the bio intro, the project blurb, and any other
-        free text. Each section starts with a heading that carries its anchor
-        id (`#about`, `#experience`, `#education`).
-    *   Custom tags where structured data goes: `<Birthday/>`,
-        `<TechStack/>`, `<SoftSkills/>`, `<Hobbies/>`, `<Projects/>`,
-        `<Certifications/>`, `<Experiences/>`, `<Education/>`, `<CvLink/>`,
-        `<Contacts/>`.
-*   **`content/_data/profile.yaml`** holds facts that do not change with
-    language: name, initials, date of birth, contact links, photo paths, CV
-    path, and for each experience and education entry its dates, URLs and logo
-    path. Entries have a stable `id`.
-*   **`content/_data/en.yaml` and `content/_data/it.yaml`** hold the translated
-    text, keyed by the same `id`s: roles, places, working type, degree, grade,
-    descriptions, section labels, and UI strings (theme toggle label, language
-    link, 404 text, footer). Descriptions may contain markdown.
+**Page skeleton** (`content/index.md`; `content/it/index.md` has the same
+structure with Italian text):
 
-The two locale files must have exactly the same keys. A small Dart test
-(`test/content_parity_test.dart`) loads both and fails the build if they
-differ. This replaces the safety the ARB generator gave, because Mustache and
-`page.data` lookups return nothing instead of failing when a key is missing.
+```markdown
+---
+title: "Simone Pio Caronia | Mobile & AI Engineer"
+description: "<one-sentence summary, en>"
+image: /images/me_smiling.webp
+lang: en
+alternate: /it/
+layout: portfolio
+---
 
-### Rendering: the layout and the list components
+<h2 id="about">About me</h2>
+
+<Intro/>
+<CvLink/>
+<TechStack/>
+<SoftSkills/>
+<Hobbies/>
+<Projects/>
+<Certifications/>
+
+<h2 id="experience">Experience</h2>
+
+<Experiences/>
+
+<h2 id="education">Education</h2>
+
+<Education/>
+```
+
+The hero (name, role, photo, contacts), navigation and footer are not in the
+markdown; `PortfolioLayout` renders them. After the port, the markdown files
+hold section titles and the page metadata; they become the place for new prose
+sections later.
+
+**`content/_data/profile.yaml`** holds every non-translated value from
+`lib/models/me.dart`:
+
+```yaml
+firstName: Simone Pio
+lastName: Caronia
+initials: SPC
+role: Mobile & AI Engineer
+dateOfBirth: 1999-10-20
+photos: [/images/me_serious.webp, /images/me_smiling.webp]
+cv: /assets/assets/pdfs/simone_pio_caronia_cv.pdf
+projectsUrl: https://github.com/spioc999?tab=repositories
+contacts:
+  - { id: github, url: "https://github.com/spioc999/", icon: github }
+technologies:               # no translated text
+  - { name: Flutter, icon: flutter }
+softSkills:                 # text in locale files
+  - { id: problemsolving, emoji: "🧠" }
+hobbies:
+  - { id: racket, image: /images/hobby_racket.webp }
+projects:
+  - id: portfolio
+    title: Portfolio
+    techIcons: [dart]
+    hashtags: [jaspr]
+    links: [{ id: repo, url: "https://github.com/spioc999/portfolio" }]
+certifications:             # no translated text
+  - { label: "<as in me.dart>", icon: cisco }
+experiences:
+  - id: alpiantech
+    company: Alpian Tech
+    companyUrl: https://www.alpiantech.com/
+    logo: /images/experience_alpiantech.webp
+    start: 2023-01-01
+    end: null               # null = present
+    workingType: hybrid
+    locality: rome          # key into the locale `places` map
+otherExperiences:
+  - { id: shopassistant, start: ..., end: ... }
+educations:
+  - { id: ucbm, instituteUrl: ..., logo: ..., start: ..., end: ..., locality: rome }
+```
+
+(Values shown are illustrative; the port copies every entry and field from
+`me.dart`.)
+
+**`content/_data/en.yaml` and `it.yaml`** hold every translated string:
+
+```yaml
+ui:
+  intro: "Hello👋! My name is {firstName}, I am {age} years old and ..."
+  birthdayLine: "PS: Today it's my birthday, let's celebrate!🎉"
+  downloadCv: Download my CV
+  viewMore: View more
+  present: Present
+  grade: Grade
+  otherExperiences: Other experiences
+  sections: { intro: Intro, techStack: ..., softSkills: ..., hobbies: ...,
+              projects: ..., certifications: ..., about: ..., experience: ...,
+              education: ... }
+  themeToggle: Switch theme
+  languageLink: Italiano
+  footer: "Created with Jaspr & 💚 by me"
+places: { rome: Rome, dublin: Dublin, sicily: Sicily }
+workingType: { remote: ..., hybrid: ..., inPresence: ..., internship: ...,
+               summerWorkExperience: ... }
+softSkills: { problemsolving: Problem solving, ... }
+hobbies: { racket: ..., ... }
+projects:
+  portfolio: { description: "...", links: { repo: "Repository" } }
+experiences:
+  alpiantech: { role: ..., description: "<markdown>" }
+otherExperiences:
+  shopassistant: { role: ..., description: ... }
+educations:
+  ucbm: { degree: ..., institute: ..., grade: ..., description: ... }
+```
+
+Every key in `lib/l10n/app_en.arb` (Flutter's ARB localization file) maps to one of these, except
+`generic_error`, `notfoundview_*` (hard-coded in `404.html`) and
+`*_tooltip` (become `themeToggle` / `languageLink`). The two locale files must
+have the same key paths; `test/content_parity_test.dart` enforces it. Lists
+with no translated text (`technologies`, `certifications`, `contacts`) have no
+locale entries and are skipped by the test.
+
+### Rendering: the layout and the components
 
 *   **`PortfolioLayout`** (extends `PageLayoutBase`, matched by
-    `layout: portfolio`) builds the full page:
-    *   `<head>`: calls the base `buildHead` (title, description, Open Graph
-        from frontmatter), then adds `<html lang>`, canonical,
-        `hreflang="en"`, `hreflang="it"`, `hreflang="x-default"` (→ `/`), the
-        favicon and manifest links, font preloads, and the inline theme
-        script (see below).
-    *   `<body>`: the navigation bar (anchor links, the theme toggle button,
-        and a plain `<a>` to the other language), the hero (name, role,
-        rotating photo, avatar), the markdown body, and the footer.
-*   **List components** (`Experiences`, `Education`, `TechStack`, …) are
-    server-only Jaspr components registered as `CustomComponent`s. Each reads
-    `context.page.data['profile']` and `context.page.data[lang]`, joins entries
-    by `id`, and renders the same markup structure the Flutter view shows today
-    (logo, title, place, period, description). Markdown inside a description
-    is converted to HTML at build time with the `markdown` package. Period
-    formatting follows the current rule: show the month only when the start and
-    end fall in the same year; an open end shows "present" / "presente".
-*   All styling is plain CSS in `web/styles.css`, using CSS variables for the
-    two themes and media queries for the mobile and desktop layouts. The goal
-    is "visually equivalent", not a pixel copy.
+    `layout: portfolio`):
+    *   `buildHead`: the base head (title, description, Open Graph from
+        frontmatter), canonical, `hreflang="en"`, `hreflang="it"`,
+        `hreflang="x-default"` (→ `/`), favicon, icon and manifest links, a
+        font preload, `styles.css`, `theme.js` (`defer`), and the inline theme
+        script. Every `href` starts with `/`, so the same head works on `/it/`.
+    *   `buildBody`: sets `<html lang>` from frontmatter `lang`; renders the
+        nav (anchor links, theme button, link to `alternate`), the hero
+        (name, role, the two photos with the ring, contact icons), the markdown
+        body, and the footer.
+*   **Section components** (`Intro`, `CvLink`, `TechStack`, `SoftSkills`,
+    `Hobbies`, `Projects`, `Certifications`, `Experiences`, `Education`) are
+    server-only components registered as `CustomComponent`s. Each reads
+    `context.page.data['profile']` and `context.page.data[lang]`, joins by `id`,
+    and renders semantic HTML. `Experiences` renders `experiences` and then,
+    under the "Other experiences" label, `otherExperiences`. Descriptions are
+    markdown, converted at build time with the `markdown` package. `Intro`
+    renders the `Birthday` client component.
+*   **Period format** (port of `portfolio_time_bounded_layout.dart:56-74`):
+    *   start: `MMM` if start and end are in the same year, else `MMM yyyy`;
+    *   end: `MMM yyyy`, or `ui.present` if there is no end date;
+    *   output: `START - END`, upper-cased.
+    *   Month abbreviations come from a fixed table, no `intl` dependency:
+        en `Jan … Dec`; it `gen feb mar apr mag giu lug ago set ott nov dic`
+        (the forms `intl` `MMM` gives today).
+    *   Example: Mar 2021 – Sep 2021 → `MAR - SEP 2021`; Mar 2021 – open →
+        `MAR 2021 - PRESENT`.
+*   **Styling** is plain CSS in `web/styles.css`:
+    *   Breakpoints from `lib/constants/dimens.dart`: tablet ≥ 600 px, desktop
+        ≥ 1150 px. Content max width 1080 px. Body padding 24 px (mobile),
+        64 px (tablet), `max(100px, (100vw - 1080px) / 2)` (desktop), 48 px
+        vertical.
+    *   Fonts: Bebas Neue for display and headlines, Fira Sans Condensed for
+        body; sizes from `PortfolioAppTheming._textTheme` (display 112/86/68,
+        headline 38/30/26, title 25/21/17, body 17/15/13), switched per
+        breakpoint as `lib/utils/responsive_values.dart` does.
+    *   Colours: text `#000` / `#fff`; background `#fff` (light) and
+        `#131317` (dark, from `web/flutter_bootstrap.js`); dividers and
+        button fills black/white as in `portfolio_app_theming.dart`. The
+        accent colours come from Material's `ColorScheme.fromSeed(
+        Colors.greenAccent)`, which has no literal hex in the code: capture
+        them with a colour picker from the live site before cutover and list
+        them as CSS variables.
+    *   Square buttons, 12 px radius on cards, no shadows.
 
 ### Browser behaviour (the only code that runs in the visitor's browser)
 
 | Behaviour | Mechanism | JS shipped |
 | --- | --- | --- |
-| Theme on first paint | Inline `<script>` in `<head>`, before CSS paints. Reads `localStorage['flutter.themeMode']` (the Flutter app's key, JSON-encoded) or the new key `theme`, else `prefers-color-scheme`; sets `data-theme` on `<html>`. | ~300 bytes inline |
-| Theme toggle | `web/theme.js` (`defer`): click flips `data-theme` and saves `theme` to localStorage. | < 1 KB |
-| Rotating home photo | CSS keyframes cycling the two photos every 2 s; stopped under `prefers-reduced-motion`. | none |
-| Avatar ring | CSS `conic-gradient` ring with a rotation animation; `:hover` / `:focus-visible` grows the avatar. | none |
-| Language switch | Plain `<a>` to the other page's root (`/` ↔ `/it/`). The current `#anchor` is not kept; keeping it would need JS. | none |
-| Age, birthday line, confetti | `Birthday` `@client` Jaspr component. | Jaspr runtime + component (size unknown, Q2) |
+| Theme on first paint | Inline `<script>` in `<head>`: (1) `localStorage.theme` if `"dark"`/`"light"`; else (2) `localStorage['flutter.themeMode']` JSON-parsed, if `"dark"`/`"light"`; else (3) `prefers-color-scheme`. A stored `"system"` or a parse error falls through to (3). Sets `data-theme` on `<html>`. | ~300 bytes inline |
+| Theme toggle | `web/theme.js` (`defer`): click flips `data-theme`, saves `theme`, updates the button's `aria-label` (text from `ui.themeToggle`, rendered into a `data-` attribute) and icon. The button is rendered with both icons; CSS shows the one matching `data-theme`, so it is right on first paint. | < 1 KB |
+| Rotating hero photo and ring | The two photos stacked; CSS keyframes swap them every 2 s; a `conic-gradient` ring rotates behind the photo; `:hover` / `:focus-visible` grows it. Hobby images get the same ring. All stop under `prefers-reduced-motion`. | none |
+| Language switch | Plain `<a href="{alternate}">`. | none |
+| Intro age, birthday line, confetti | `Birthday` `@client` component. | Jaspr runtime + component; budget 40 KB gzipped (G9) |
 
-**The `Birthday` component.** The server renders it with the date of birth
-passed as a component parameter (Jaspr serializes it into the page for the
-client). On the server it outputs the age as of build day, so the HTML always
-has a number. In the browser it recomputes the age from the visitor's local
-date and, only if the date is 20 October, shows the birthday line. Tapping the
-line inserts about 50 `<span>` elements with random colours, horizontal start
-positions, delays and durations, animated by CSS keyframes (fall plus
-rotation), and removes them on `animationend`. The confetti CSS is not in
-`styles.css`: the component inserts it as a `<style>` element only on the
-birthday. Under `prefers-reduced-motion` the confetti does not play. The component reads no `context.page`, because that
-throws in the browser.
+**The `Birthday` component.** `Intro` renders `Birthday(dob, introTemplate,
+firstName, birthdayLine)`. On the server it fills `{firstName}` and `{age}`
+(age as of build day), so the HTML always has the full sentence. In the
+browser it recomputes the age from the visitor's local date. Only if the local
+date is 20 October does it insert a `<style>` element with the confetti CSS
+and render the birthday line as a `<button>`. A click (ignored under
+`prefers-reduced-motion`) adds about 50 `<span class="confetti">` with random
+colour, horizontal position, delay (0-0.6 s) and duration (2-3.5 s), each
+removed on `animationend`. The component never calls `context.page`, which
+throws in the browser. If Phase 0 shows the JS is over budget, or that
+parameters do not reach the browser, the same behaviour is written in
+`web/birthday.js` reading `data-dob` and `data-*` text attributes from the
+server-rendered element.
 
-### Legacy files (shipped from `web/`, removed in a later release)
+### Old URLs and the 404 page (shipped from `web/`)
 
-*   **`web/flutter_service_worker.js`**: the kill switch. On `install` it calls
-    `skipWaiting()`; on `activate` it deletes every cache, calls
-    `clients.claim()`, unregisters itself, and calls `navigate()` once on each
-    open window. A query-string marker on the navigated URL stops a reload
-    loop. It stays deployed for at least 12 months.
-*   **`web/flutter_bootstrap.js` and `web/main.dart.js`**: stubs that
-    unregister any service worker and reload once (same loop guard). They catch
-    a cached Flutter `index.html` whose worker never checks for updates.
-*   **`web/assets/assets/pdfs/simone_pio_caronia_cv.pdf`**: a copy of the CV at
-    the old URL (G5). The new link points to `web/cv/simone_pio_caronia_cv.pdf`.
+No service worker kill switch or Flutter loader stubs are shipped: no Flutter
+deploy ever registered a service worker (Q3), so a returning visitor only holds
+the old `index.html` in the normal HTTP cache, which expires within 10 minutes.
+
+*   **`web/assets/assets/pdfs/simone_pio_caronia_cv.pdf`**: the only copy of
+    the CV. It keeps the old URL working (G5) and `<CvLink/>` links to it, so
+    there is no second copy to go stale.
 *   **`web/404.html`**: English, with a link to `/` and to `/it/`. GitHub Pages
     serves it for any unknown path.
 
 ### Deploy and versioning
 
 One workflow, `.github/workflows/build_and_deploy.yml`, replaces the current
-file. It runs on push to `main` and on manual dispatch.
+file. Triggers: push to `main`, pull request to `main`, manual dispatch.
 
 ```text
- build ──► deploy (environment: github-pages)
-   │
-   └──► release (only if tag v<version> does not exist yet)
+ build ──► deploy ──► release
+ (always)  (main only) (main only; skips itself if tag v<version> exists)
 ```
 
-*   **build**: checkout, set up Dart, `dart pub get`, run the tests (including
-    the en/it parity test), `dart run jaspr_cli build` (or the `jaspr build`
-    command), then `actions/upload-pages-artifact` with `build/jaspr`.
-*   **deploy**: `actions/deploy-pages`, with `permissions: pages: write,
-    id-token: write`. GitHub replaces the whole site with the uploaded
-    artifact, so no stale files remain.
-*   **release**: reads `version` from `pubspec.yaml`, checks with
-    `git ls-remote --tags` whether `v<version>` exists, and if not creates the
-    tag and a GitHub release. A missing version bump skips this job; it never
-    blocks deploy.
+*   **build** (`permissions: contents: read`): checkout, set up Dart,
+    `dart pub get`, `dart analyze`, `dart test`, the build command settled in
+    Phase 0, then `actions/upload-pages-artifact` with the output folder.
+*   **deploy** (`if: github.ref == 'refs/heads/main'`, `environment:
+    github-pages`, `permissions: pages: write, id-token: write`):
+    `actions/deploy-pages`. GitHub replaces the whole site with the artifact,
+    so no stale files remain.
+*   **release** (`if: github.ref == 'refs/heads/main'`, `permissions:
+    contents: write`, `GH_TOKEN: ${{ github.token }}`): read `version` from
+    `pubspec.yaml`; fail if it does not match `^[0-9]+\.[0-9]+\.[0-9]+$`; if
+    `git ls-remote --tags origin "v$VERSION"` is empty, create and push the tag
+    and run `gh release create "v$VERSION" --generate-notes`; otherwise exit 0.
+    It runs after deploy, so a missing version bump never blocks a deploy.
 
 ### Cutover
 
 The cutover is the merge of `feat/to-jaspr-website` into `main`, done in one
-sitting:
+sitting, once the PR's `build` job is green and the local Lighthouse run meets
+G3.
 
-1.  Record the Lighthouse baseline of the live Flutter site (G3).
-2.  Inspect the live `spioc999.github.io` repo (Q3).
-3.  Preserve the Flutter source in the old repo: push the current Flutter
-    code from `main` (before the merge) to a new branch `flutter-source` of
-    `spioc999.github.io`, with its history. It goes on a separate branch, not
-    on the Pages branch `main`, so the built Flutter site that branch serves
-    stays untouched for rollback. Also tag the same commit `flutter-final` in
-    this repo.
-4.  Rename the old repo to `spioc999.github.io-flutter` and archive it. The
-    site is now down.
+1.  Record the Lighthouse baseline of the live Flutter site if not done yet
+    (G3), and confirm the live `spioc999.github.io` repo still matches Q3.
+2.  Tag the current `main` of this repo `flutter-final` and push the tag.
+3.  Preserve the Flutter source in the old repo (author's request): push this
+    repo's `main` with history to a new branch `flutter-source` of
+    `spioc999.github.io`. It is not the Pages branch, so the built site stays
+    untouched.
+4.  Rename the old repo to `spioc999.github.io-flutter`. Do not archive it
+    yet. The site is now down.
 5.  Rename this repo to `spioc999.github.io`; in Settings → Pages set the
     source to "GitHub Actions".
-6.  Merge the branch into `main`; the workflow builds and deploys.
-7.  Check the acceptance list (CUJs 1–5, G6 in a browser that has the Flutter
-    worker).
-8.  Delete the `GH_PERSONAL_ACCESS_TOKEN` secret and revoke the PAT.
+6.  Merge the PR into `main`; the workflow builds, deploys and releases.
+7.  Acceptance checks on `https://spioc999.github.io/`:
+    *   G1: with JS disabled, `/` and `/it/` show all text.
+    *   G2: view source shows `lang`, title, description, canonical, three
+        `hreflang` links on both pages.
+    *   G4: theme toggle persists across reload with no flash; language link
+        works; CV opens; 404 page shows for `/about`; photo rotates.
+    *   G5: the old CV URL opens the PDF.
+    *   G7: re-running the workflow without a version bump deploys and skips
+        the release.
+    *   G3: one Lighthouse run on the live site; record it.
+8.  Archive the old repo. Delete the `GH_PERSONAL_ACCESS_TOKEN` secret and
+    revoke the PAT.
 
-**Rollback** (if step 6 or 7 fails): rename this repo back to `portfolio`,
-un-archive the old repo and rename it back to `spioc999.github.io`. Its Pages
-settings are unchanged, so the Flutter site returns on its next Pages build.
-Downtime is the time between steps 4 and 6 (or the rollback).
+**Rollback** (if step 6 or 7 fails):
+
+1.  On this repo, reset `main` to `flutter-final` (`git push --force origin
+    flutter-final:main`), so no new push runs the Jaspr workflow.
+2.  Rename this repo back to `portfolio`.
+3.  Rename the old repo back to `spioc999.github.io`.
+4.  In the old repo's Settings → Pages, confirm the source is "Deploy from a
+    branch: `main`". Trigger a Pages build by pushing an empty commit to its
+    `main` (unverified that a rename alone triggers one).
+
+Downtime is the time between steps 4 and 6, or until rollback step 4 finishes.
 
 ## Alternatives Considered
 
 Every rejection below was made by the author during brainstorming or drafting.
+
+### Alternative 0: Keep Flutter and only improve its SEO metadata
+
+*   **Pros**: no rewrite; fix the title, description and Open Graph tags in
+    `web/index.html` in an hour.
+*   **Cons**: the content is still drawn on a canvas, so it is still not in the
+    HTML (G1), Italian is still not indexable (G2), and the first load is still
+    the Flutter engine (G3).
+*   **Reason for Rejection**: Rejected by author: fixes only the metadata part
+    of the problem, and does not serve the goal of learning Jaspr.
 
 ### Alternative A: One page with a client-side language toggle
 
@@ -356,7 +540,8 @@ Every rejection below was made by the author during brainstorming or drafting.
 *   **Pros**: each section could rank on its own; old URLs keep working.
 *   **Cons**: more pages × two languages to keep in sync; more navigation.
 *   **Reason for Rejection**: Rejected by author: a single page with anchors is
-    enough for a personal portfolio.
+    enough for a personal portfolio; separate rankings per section are not
+    worth doubling the pages to maintain.
 
 ### Alternative C: Move to a custom domain
 
@@ -390,7 +575,8 @@ Every rejection below was made by the author during brainstorming or drafting.
 *   **Cons**: a speed or SEO change can no longer be attributed to the
     framework or the design; "sharper" has no finish line.
 *   **Reason for Rejection**: Rejected by author: port 1:1 first, redesign as a
-    later iteration.
+    later iteration, so a Lighthouse change can be traced to the framework
+    switch.
 
 ### Alternative G: Fix the age at build time with a scheduled rebuild on 20 October, or remove the age
 
@@ -419,7 +605,8 @@ Every rejection below was made by the author during brainstorming or drafting.
 *   **Cons**: whole-page markdown repeats untyped structure in both
     `index.md` files; frontmatter-only leaves markdown with nothing to do.
 *   **Reason for Rejection**: Rejected by author: prose in markdown, lists from
-    YAML through Dart components.
+    YAML through Dart components, so list markup is written once in typed Dart
+    while prose stays editable as markdown.
 
 ### Alternative J: Build the Jaspr site in a `site/` subfolder and move it at cutover
 
@@ -436,7 +623,8 @@ Every rejection below was made by the author during brainstorming or drafting.
 *   **Cons**: the component starts after the first paint, so the wrong theme
     flashes; a head script is needed anyway.
 *   **Reason for Rejection**: Rejected by author: an inline head script plus a
-    small plain-JS toggle.
+    small plain-JS toggle, because only a script that runs before first paint
+    avoids the flash.
 
 ### Alternative L: Confetti drawn on a canvas in Dart, or with a vendored JS library
 
@@ -451,11 +639,21 @@ Every rejection below was made by the author during brainstorming or drafting.
 ### Alternative M: Redirect old section URLs (stub pages or a JS redirect in `404.html`)
 
 *   **Pros**: old `/about`, `/experience`, `/education` links keep working.
-*   **Cons**: extra legacy files to carry; those deep links probably only
-    worked through a `404.html` fallback anyway.
-*   **Reason for Rejection**: Rejected by author: those URLs show the 404 page.
+*   **Cons**: extra legacy files to carry; the live repo has no `404.html`,
+    so those deep links already return 404 today (Q3).
+*   **Reason for Rejection**: Rejected by author: those URLs show the 404 page;
+    they already 404 today (Q3), so nothing that works now breaks.
 
-### Alternative N: Drop the version tags and GitHub releases
+### Alternative N: Service worker kill switch and Flutter loader stubs
+
+*   **Pros**: clears a cached Flutter app in browsers that registered
+    `flutter_service_worker.js`.
+*   **Cons**: three legacy files to keep deployed for months.
+*   **Reason for Rejection**: Rejected by author: every Flutter deploy called
+    `_flutter.loader.load` without `serviceWorkerSettings`, so no visitor has a
+    registered worker (Q3).
+
+### Alternative O: Drop the version tags and GitHub releases
 
 *   **Pros**: simpler workflow; every push deploys.
 *   **Cons**: no named versions to look back at.
@@ -466,371 +664,356 @@ Every rejection below was made by the author during brainstorming or drafting.
 
 ## Detailed Implementation Plan
 
-All work happens on `feat/to-jaspr-website`. The Flutter tree is deleted on
-this branch and the Jaspr project takes the repo root. `main` keeps serving the
-Flutter site until the cutover merge. Steps are in the order they should be
-done; step 0 settles the open Jaspr questions before anything depends on them.
+All work happens on `feat/to-jaspr-website`, with a pull request to `main` open
+from the start so the `build` job runs on every push. The work goes in four
+phases. The Flutter sources stay in the tree until Phase 3, because Phases 1-2
+read from them.
 
-### Step 0: Spike (answers Q1, Q2, Q5)
+### Phase 0: Spike (answers Q1, Q2, Q5)
 
-In the scratch area (not committed), create a minimal Jaspr static project with
-`jaspr_content` 0.5.x containing `content/index.md`, `content/it/index.md`, one
-`@client` component that takes a `String` parameter, a `web/404.html` and a
-`web/flutter_service_worker.js`. Run `jaspr build` and confirm:
+In the scratchpad (not committed), create a minimal Jaspr static project with
+`jaspr_content` 0.5.x, using the template `jaspr create` offers for content
+sites, containing `content/index.md`, `content/it/index.md`, one inline custom
+tag, one `@client` component that takes a `String` parameter, one
+`_data/sample.yaml`, `web/404.html` and `web/assets/assets/pdfs/test.pdf`.
+Build it and confirm each Q5 item:
 
-*   `build/jaspr/index.html` and `build/jaspr/it/index.html` exist (Q1). If
-    `it/index.html` is missing, switch to two routes rendering the same layout
-    and update this plan before continuing.
-*   `404.html` and the `flutter_*.js` files are copied unchanged (Q5).
-*   The client component receives its parameter in the browser (Q5).
-*   The total size of the client JS, gzipped (Q2). Record the number in this
-    document. If the projected mobile Performance score falls under the G3
-    target, stop and ask the author to choose between G3 and G9.
+*   `index.html` and `it/index.html` are produced (Q1). If `it/index.html` is
+    missing, use two routes rendering the same layout and update this plan.
+*   `404.html` and the nested PDF are copied unchanged.
+*   `context.page.data['sample']` returns the YAML.
+*   The layout sets `<html lang>`; `context.page.url` is `/` and `/it/`.
+*   The custom tag is replaced inside the markdown body.
+*   The `@client` parameter reaches the browser.
+*   Record the exact build command and output folder; use them in file 9.
+*   Measure the total client JS, gzipped. **Budget: 40 KB.** Over budget, or
+    parameters not reaching the browser, means the plain-JS fallback
+    (`web/birthday.js`, file 24b) replaces files 20, 24 and the `@client` use;
+    no further decision is needed.
 
-### Target Files to Delete
+Write the results under Open Questions (Q1, Q2, Q5 → answered).
 
-#### 1. `lib/**` (86 files) (Delete)
+### Phase 1: Project setup and content (Flutter tree still present)
 
-*   **Type / Scope**: the whole Flutter app: `lib/main.dart`, `lib/app/`,
-    `lib/constants/`, `lib/core/` (config, locator, resources, routing,
-    providers), `lib/interactors/`, `lib/l10n/` (`app_en.arb`, `app_it.arb`),
-    `lib/models/`, `lib/modules/`, `lib/ui/`, `lib/utils/`, `lib/views/`.
-*   **Proposed Changes**: delete. The text in the ARB files and the data in
-    `lib/models/me.dart` are moved to `content/` first (see Files to Create);
-    nothing else is ported (Non-Goal: Flutter architecture).
+#### 1. `pubspec.yaml` (Modify: rewrite)
 
-#### 2. `l10n.yaml`, `.metadata` (Delete)
+*   **Proposed Changes**: run `flutter pub get` once first and note the
+    resolved `simple_icons` version from the generated `pubspec.lock` (needed
+    by file 13). Then rewrite: `name: spioc_portfolio`, `version: 2.0.0`, the
+    Dart SDK constraint `jaspr create` produces, dependencies `jaspr`,
+    `jaspr_content` (^0.5.4), `markdown`; dev dependencies `jaspr_builder`,
+    `build_runner`, `test`, `lints`, `yaml`. Add `jaspr: mode: static`. Remove
+    the `flutter:` and derry `scripts:` sections.
+*   **Why**: the Flutter manifest cannot build a Jaspr app. Because `lib/`
+    still holds Flutter code during Phase 1, `dart analyze` excludes the old
+    folders until Phase 3 (file 2).
 
-*   **Type / Scope**: Flutter localization and tool metadata.
-*   **Proposed Changes**: delete; Jaspr does not use them.
+#### 2. `analysis_options.yaml` (Modify)
 
-#### 3. `.vscode/launch.json`, `.vscode/mvvm.code-snippets` (Delete)
+*   **Proposed Changes**: include `package:lints/recommended.yaml`; until
+    Phase 3 add `analyzer: exclude:` for `lib/app/**`, `lib/constants/**`,
+    `lib/core/**`, `lib/interactors/**`, `lib/models/**`, `lib/modules/**`,
+    `lib/ui/**`, `lib/utils/**`, `lib/views/**`, `lib/main.dart`. Phase 3
+    removes the exclusions.
 
-*   **Type / Scope**: editor config for the Flutter app (both are already in
-    `.gitignore` but tracked).
-*   **Proposed Changes**: delete; they reference the Flutter entrypoint and the
-    MVVM snippets.
+#### 3. `.gitignore` (Modify)
 
-#### 4. `web/index.html`, `web/flutter_bootstrap.js` (Delete, then replaced)
+*   **Proposed Changes**: remove `*.lock` (line 3) so `pubspec.lock` is
+    committed and dependency versions are pinned for an app. Add
+    `.dart_tool/` and `build/`. Remove Flutter-only entries
+    (`migrate_working_dir/`).
 
-*   **Type / Scope**: Flutter host page and loader.
-*   **Proposed Changes**: delete `web/index.html`; Jaspr renders the HTML.
-    Move its meta tags (description, apple-mobile-web-app, icon links) into
-    `PortfolioLayout.buildHead`. `web/flutter_bootstrap.js` is replaced by the
-    legacy stub (see Files to Create, 13).
+#### 4. `content/_data/profile.yaml` (Create)
 
-#### 5. `assets/`, `fonts/` (Delete after moving)
+*   **Proposed Changes**: the schema in "Content: where each kind of text
+    lives", filled with every entry and field from `lib/models/me.dart`:
+    contacts (3), technologies, soft skills, hobbies, projects (links,
+    techIcons, hashtags), certifications, experiences, otherExperiences,
+    educations. Dates ISO; `end: null` for open ranges; image paths point to
+    the `.webp` names of file 11; icons are names of files in
+    `web/icons/svg/`.
 
-*   **Type / Scope**: 21 JPGs, the CV PDF, 4 TTF fonts.
-*   **Proposed Changes**: converted copies move into `web/` (see Files to
-    Create, 11 and 12); the originals are deleted.
+#### 5. `content/_data/en.yaml`, `content/_data/it.yaml` (Create)
 
-### Target Files to Modify
+*   **Proposed Changes**: the schema in the Technical Plan, filled from
+    `lib/l10n/app_en.arb` and `app_it.arb`. `aboutme_intro` becomes
+    `ui.intro` with `{firstName}` and `{age}` placeholders (renamed from
+    `{yearsOld}`). The footer becomes one string with "Jaspr" in place of
+    "Flutter". `aboutme_projects_portfolio_description` is rewritten to say
+    the site is built with Jaspr and `jaspr_content` (it mentions Flutter,
+    Provider and MVVM today). Keys not carried over: `generic_error`,
+    `notfoundview_*` (go into `404.html`).
 
-#### 6. `pubspec.yaml` (Modify: rewrite)
+#### 6. `content/index.md`, `content/it/index.md` (Create)
 
-*   **Type / Scope**: package manifest.
-*   **Proposed Changes**: `name: spioc_portfolio`, `version: 2.0.0`, Dart SDK
-    constraint as required by the Jaspr version chosen. Dependencies: `jaspr`,
-    `jaspr_content` (^0.5.4), `markdown`, `yaml` (for the parity test).
-    Dev dependencies: `jaspr_builder`, `build_runner`, `test`, `lints`. Add
-    `jaspr: mode: static`. Remove the `flutter:` section and the derry
-    `scripts:` section. Versions are pinned to what `jaspr create` produces on
-    the day of implementation.
+*   **Proposed Changes**: the page skeleton in the Technical Plan. Titles:
+    "Simone Pio Caronia | Mobile & AI Engineer" (role from `me.dart`) and the
+    same in Italian. Descriptions: one sentence each, written new (today's is
+    "Portfolio website 🧑🏽‍💻."). Section headings use the `ui.sections`
+    texts, written as raw `<h2 id>`.
 
-#### 7. `analysis_options.yaml` (Modify)
+#### 7. `test/content_parity_test.dart` (Create)
 
-*   **Type / Scope**: lints.
-*   **Proposed Changes**: replace `package:flutter_lints/flutter.yaml` with
-    `package:lints/recommended.yaml`.
+*   **Proposed Changes**: load `en.yaml` and `it.yaml` with `package:yaml`,
+    flatten to dotted key paths, expect equal sets (print the difference on
+    failure). For each list in `profile.yaml` that has a top-level map of the
+    same name in the locale files (`softSkills`, `hobbies`, `projects`,
+    `experiences`, `otherExperiences`, `educations`), expect every `id` to be
+    present in both. Lists without a locale map are skipped.
 
-#### 8. `.gitignore` (Modify)
+### Phase 2: Site code and assets (Flutter tree still present)
 
-*   **Type / Scope**: ignore rules.
-*   **Proposed Changes**: add `.dart_tool/`, `build/`, and the generated
-    `lib/*.options.dart` files if `jaspr create` does not commit them; remove
-    the Flutter-only entries (`migrate_working_dir/`, Flutter `.packages`
-    rules).
+#### 8. `lib/main.server.dart`, `lib/main.client.dart` (Create)
+
+*   **Proposed Changes**: server: `Jaspr.initializeApp(options:
+    defaultServerOptions)` then `runApp(ContentApp.custom(loaders:
+    [FilesystemLoader('content')], configResolver: PageConfig.all(dataLoaders:
+    [FilesystemDataLoader('content/_data')], parsers: [MarkdownParser()],
+    components: [<files 17-18>], layouts: [PortfolioLayout()])))`. No template
+    engine. Client: `Jaspr.initializeApp(options: defaultClientOptions)`,
+    `runApp(const ClientApp())`. The generated `*.options.dart` files are
+    committed if `jaspr create` commits them.
 
 #### 9. `.github/workflows/build_and_deploy.yml` (Modify: rewrite)
 
-*   **Type / Scope**: CI/CD.
-*   **Proposed Changes**: as described in "Deploy and versioning":
-    *   Triggers: `push` to `main`, `workflow_dispatch`.
-    *   `permissions: contents: write, pages: write, id-token: write`.
+*   **Proposed Changes**: as in "Deploy and versioning":
+    *   `on: push: branches: [main]`, `pull_request: branches: [main]`,
+        `workflow_dispatch`.
     *   `concurrency: group: pages, cancel-in-progress: false`.
-    *   Job `build`: `actions/checkout@v4`, `dart-lang/setup-dart@v1`
-        (stable), `dart pub get`, `dart test`, `dart pub global activate
-        jaspr_cli`, `jaspr build`, `actions/upload-pages-artifact@v3` with
-        `path: build/jaspr`.
-    *   Job `deploy` (needs `build`): `environment: github-pages`,
-        `actions/deploy-pages@v4`.
-    *   Job `release` (needs `deploy`): read `version` from `pubspec.yaml`
-        with `grep`/`sed`; if `git ls-remote --tags origin "v$VERSION"` is
-        empty, create and push tag `v$VERSION` and run `gh release create
-        "v$VERSION" --generate-notes`; otherwise print "tag exists, skipping"
-        and exit 0.
-    *   Remove the PAT clone, `cp -r -f`, derry, and `GH_USERNAME`/`GH_EMAIL`.
+    *   `build`: `actions/checkout@v4`, `dart-lang/setup-dart@v1` (stable),
+        `dart pub get`, `dart analyze`, `dart test`, the Phase 0 build
+        command, `actions/upload-pages-artifact@v3` with the Phase 0 output
+        folder.
+    *   `deploy`: `needs: build`, `if: github.ref == 'refs/heads/main'`,
+        `environment: github-pages`, `permissions: pages: write, id-token:
+        write`, `actions/deploy-pages@v4`.
+    *   `release`: `needs: deploy`, `if: github.ref == 'refs/heads/main'`,
+        `permissions: contents: write`, `env: GH_TOKEN: ${{ github.token }}`;
+        steps: checkout; `VERSION=$(grep '^version:' pubspec.yaml | sed
+        's/version: *//')`; fail unless it matches `^[0-9]+\.[0-9]+\.[0-9]+$`;
+        if `git ls-remote --tags origin "v$VERSION"` is empty: `git tag
+        "v$VERSION" && git push origin "v$VERSION" && gh release create
+        "v$VERSION" --generate-notes`; else print "tag exists, skipping".
+    *   Removed: the PAT clone, `cp -r -f`, derry, `GH_USERNAME`/`GH_EMAIL`.
 
-#### 10. `README.md` (Modify: rewrite)
+#### 10. `web/fonts/*.woff2` (Create, 4 files)
 
-*   **Type / Scope**: project documentation.
-*   **Proposed Changes**: replace the Flutter badges, MVVM section and project
-    structure with: what the site is, how to run it (`jaspr serve`), how to
-    build (`jaspr build`), where content lives (`content/` rules: prose in
-    markdown, lists in YAML, en/it keys must match), how deploy and releases
-    work, and the date after which the legacy files can be removed.
+*   **Proposed Changes**: convert `BebasNeue-Regular`,
+    `FiraSansCondensed-Regular`, `-SemiBold`, `-Bold` from TTF to WOFF2 with
+    `fonttools` (`pyftsubset <font> --flavor=woff2 --unicodes='*'`, no
+    subsetting). `@font-face` with `font-display: swap` in `styles.css`;
+    preload only Bebas Neue.
 
-### Target Files to Create
+#### 11. `web/images/*.webp` (Create, 18 files)
 
-#### 11. `web/images/*.webp` (Create, 21 files)
+*   **Proposed Changes**: convert each of the 18 JPGs in `assets/imgs/` with
+    `cwebp -q 80`, same base names. Every `<img>` gets `width` and `height`
+    (the source pixel size); all except the two hero photos get
+    `loading="lazy"`.
 
-*   **Type / Scope**: images converted from `assets/imgs/*.jpg`.
-*   **Proposed Changes**: same names with `.webp`, converted with
-    `cwebp -q 80`. Each `<img>` gets `width`, `height`, and `loading="lazy"`
-    except the hero photos.
+#### 12. `web/assets/assets/pdfs/simone_pio_caronia_cv.pdf`, `web/404.html` (Create)
 
-#### 12. `web/fonts/*.woff2` (Create, 4 files)
+*   **Proposed Changes**: the CV, copied from `assets/pdfs/`, is the only copy
+    (G5; `<CvLink/>` links to this path). `404.html` is a standalone page with
+    inline CSS (same fonts and colours), the English `notfoundview_*` texts,
+    and links to `/` and `/it/`.
 
-*   **Type / Scope**: `BebasNeue-Regular`, `FiraSansCondensed-Regular`,
-    `-SemiBold`, `-Bold`.
-*   **Proposed Changes**: converted from the TTFs with `fonttools` (`pyftsubset`
-    with the Latin and Latin-1 Supplement ranges, so Italian accents work,
-    `--flavor=woff2`). Declared with `@font-face` and `font-display: swap` in
-    `web/styles.css`; only Bebas Neue is preloaded.
+#### 13. `web/icons/svg/*.svg` (Create, 23 files)
 
-#### 13. Legacy files in `web/` (Create)
-
-*   `web/flutter_service_worker.js`: the kill switch, as specified in "Legacy
-    files". Loop guard: navigate to the same URL with `?sw-cleared=1` only if
-    the current URL does not already carry it.
-*   `web/flutter_bootstrap.js` and `web/main.dart.js`: stubs that call
-    `navigator.serviceWorker.getRegistrations()`, unregister each, then
-    `location.reload()` once (same loop guard).
-*   `web/assets/assets/pdfs/simone_pio_caronia_cv.pdf`: CV at the old URL (G5).
-*   `web/404.html`: standalone page (inline CSS, same fonts and colours), text
-    from the old `notfound_*` ARB strings, links to `/` and `/it/`.
-*   Each file starts with a comment: "Legacy from the Flutter site; remove after
-    <cutover date + 12 months>".
-
-#### 14. `web/cv/simone_pio_caronia_cv.pdf` (Create)
-
-*   **Type / Scope**: the CV at its new URL, linked by `<CvLink/>`.
-
-#### 15. `web/favicon.png`, `web/icons/*.png`, `web/manifest.json` (Keep, Modify)
-
-*   **Type / Scope**: existing icons and manifest.
-*   **Proposed Changes**: keep the icon files as they are. In
-    `manifest.json`, set `start_url` to `/`, keep root-absolute `/icons/...`
-    paths so they work from `/it/`, and remove Flutter-specific fields.
-
-#### 16. `web/icons/svg/*.svg` (Create)
-
-*   **Type / Scope**: icons that replace `simple_icons` and Material icons.
-*   **Proposed Changes**: brand icons (cisco, dart, databricks, docker,
-    firebase, flutter, git, github, githubactions, instagram, kotlin, linkedin,
-    nodedotjs, oracle, python, swift) from the Simple Icons project (CC0),
-    taken from the release matching the `simple_icons` package version in use
-    today, so no icon is missing. UI icons (business, dark mode, light mode,
-    download, language, map, school) from Material Symbols (Apache 2.0).
-    Rendered inline at build time so they follow the theme colour.
-
-#### 17. `web/styles.css` (Create)
-
-*   **Type / Scope**: all styles.
-*   **Proposed Changes**: CSS variables for the two themes under
-    `[data-theme="dark"]` and `[data-theme="light"]` (colours taken from
-    `lib/app/portfolio_app_theming.dart`); layout with flexbox and media
-    queries at the breakpoints in `lib/core/config/responsive_config.dart`;
-    keyframes for the photo rotation and avatar ring; a
-    `prefers-reduced-motion` block that stops both. No confetti styles: those
-    are injected by the `Birthday` component (file 24).
-
-#### 18. `web/theme.js` (Create)
-
-*   **Type / Scope**: theme toggle, loaded with `defer`.
-*   **Proposed Changes**: on click of `#theme-toggle`, flip `data-theme` on
-    `<html>`, save `theme` (`"dark"` or `"light"`) to localStorage, update the
-    button's `aria-label` and icon.
-
-#### 19. `lib/main.server.dart` (Create)
-
-*   **Type / Scope**: server entrypoint (runs at build time).
-*   **Proposed Changes**: `Jaspr.initializeApp(options:
-    defaultServerOptions)`, then `runApp(ContentApp.custom(...))` with
-    `FilesystemLoader('content')`, `FilesystemDataLoader('content/_data')`,
-    `MustacheTemplateEngine()`, `MarkdownParser()`, the custom components from
-    files 23–25, and `layouts: [PortfolioLayout()]`.
-
-#### 20. `lib/main.client.dart` (Create)
-
-*   **Type / Scope**: client entrypoint.
-*   **Proposed Changes**: `Jaspr.initializeApp(options:
-    defaultClientOptions)`, `runApp(const ClientApp())`. Only `Birthday` is
-    `@client`, so only it is hydrated.
-
-#### 21. `lib/layout/portfolio_layout.dart` (Create)
-
-*   **Type / Scope**: `PortfolioLayout extends PageLayoutBase`,
-    `name => 'portfolio'`.
 *   **Proposed Changes**:
-    *   `buildHead(page)`: `yield* super.buildHead(page)`; then canonical
-        (`https://spioc999.github.io` + `page.url`), three `hreflang` links,
-        `og:locale`, `og:url`, the icon and manifest links, a `preload` for
-        Bebas Neue, `styles.css`, `theme.js` (defer), and the inline theme
-        script (body below).
-    *   Inline theme script, in order: read `localStorage.theme`; if absent,
-        read `localStorage['flutter.themeMode']` and JSON-parse it (Flutter's
-        `shared_preferences` stores the `ThemeMode.name` as a JSON string:
-        `"dark"`, `"light"` or `"system"`; see `lib/modules/shared_pref.dart`
-        and `web/flutter_bootstrap.js:12-15`); use it if it is `"dark"` or
-        `"light"`; otherwise use `prefers-color-scheme`. Set
-        `document.documentElement.dataset.theme`. Wrap in `try/catch` so a
-        corrupt value falls through to `prefers-color-scheme`.
-    *   `buildBody(page, child)`: `<html lang>` from `page.data.page['lang']`;
-        nav (anchor links, theme button, `<a href=alternate hreflang=...>` to
-        the other language), hero (name, role, two stacked photos for the CSS
-        rotation, avatar with ring), `main` with `child`, footer ("Created with
-        Jaspr & 💚 by me" / Italian equivalent from the locale YAML).
+    *   16 brand icons from the Simple Icons release that the `simple_icons`
+        version noted in file 1 was generated from (stated in that package's
+        changelog): cisco, dart, databricks, docker, firebase, flutter, git,
+        github, githubactions, instagram, kotlin, linkedin, nodedotjs,
+        oracle, python, swift. If a brand is missing in that release, take it
+        from the last release that has it.
+    *   7 UI icons from Material Symbols (Apache 2.0): business, dark_mode,
+        light_mode, download, language, map, school.
+    *   Section components read the SVG file at build time and inline it, so
+        it takes `currentColor`.
 
-#### 22. `lib/content/data.dart` (Create)
+#### 14. `web/favicon.png`, `web/icons/*.png`, `web/manifest.json` (Keep; Modify manifest)
 
-*   **Type / Scope**: small helpers shared by the list components.
-*   **Proposed Changes**: `Map profile(BuildContext)`,
-    `Map strings(BuildContext)` (reads `page.data[lang]`), and
-    `String formatPeriod(DateTime start, DateTime? end, String lang)` porting
-    the rule from `portfolio_time_bounded_layout.dart:56-74` (month shown only
-    when start and end are in the same year; open end → "present"/"presente").
-    `String markdownToHtml(String)` wraps the `markdown` package.
+*   **Proposed Changes**: keep the icon files. In `manifest.json`, set
+    `start_url` to `/`, make every icon path root-absolute (`/icons/...`), and
+    remove Flutter-specific fields.
 
-#### 23. `lib/components/sections/*.dart` (Create, 9 files)
+#### 15. `web/styles.css` (Create)
 
-*   **Type / Scope**: server-only components registered as
-    `CustomComponent(pattern: '<Name>', ...)`: `experiences.dart`,
-    `education.dart`, `tech_stack.dart`, `soft_skills.dart`, `hobbies.dart`,
-    `projects.dart`, `certifications.dart`, `contacts.dart`, `cv_link.dart`.
-*   **Proposed Changes**: each reads its list from `profile.yaml`, joins the
-    text by `id` from the locale YAML, and renders semantic HTML (`<section>`,
-    `<article>`, `<h3>`, `<time datetime>`, `<a rel="noopener">`). Experience
-    and education are newest first, as today. `CvLink` opens
-    `/cv/simone_pio_caronia_cv.pdf` in a new tab.
+*   **Proposed Changes**: everything in "Styling" in the Technical Plan:
+    theme variables under `[data-theme="dark"]` / `[data-theme="light"]`
+    (with the accent hex values captured from the live site), the breakpoints
+    and paddings from `dimens.dart`, the type scale, the hero photo swap and
+    ring keyframes (also on hobby images), the theme-button icon swap, and a
+    `prefers-reduced-motion` block that stops all animation. No confetti
+    rules.
 
-#### 24. `lib/components/birthday.dart` (Create)
+#### 16. `web/theme.js` (Create)
 
-*   **Type / Scope**: the only `@client` component.
+*   **Proposed Changes**: on click of `#theme-toggle`, flip `data-theme` on
+    `<html>`, save `localStorage.theme`, and set `aria-label` from the
+    button's `data-label-dark` / `data-label-light` attributes.
+
+#### 17. `lib/layout/portfolio_layout.dart` (Create)
+
+*   **Proposed Changes**: `PortfolioLayout extends PageLayoutBase`, `name =>
+    'portfolio'`.
+    *   `buildHead(page)`: `yield* super.buildHead(page)`; canonical
+        (`https://spioc999.github.io` + `page.url`); three `hreflang` links
+        (`/`, `/it/`, `x-default` → `/`); `og:locale`, `og:url`; favicon,
+        apple-touch icons and manifest (all root-absolute, copied from the
+        current `web/index.html`); preload of `/fonts/BebasNeue-Regular.woff2`;
+        `/styles.css`; `/theme.js` with `defer`; the inline theme script with
+        the three-step lookup from the Technical Plan, wrapped in `try/catch`.
+    *   `buildBody(page, child)`: `<html lang>` from frontmatter `lang` (the
+        only place it is set); nav (anchors, theme button with both icons and
+        the two `data-label-*` texts, `<a href=alternate hreflang>` with
+        `ui.languageLink`); hero (name, role, the two stacked photos with the
+        ring, contact icons); `<main>` with `child`; footer (`ui.footer`).
+
+#### 18. `lib/components/*.dart` (Create, 10 files)
+
+*   **Proposed Changes**: server-only components, each registered as
+    `CustomComponent(pattern: '<Name>', ...)` in file 8:
+    *   `intro.dart` (`<Intro/>`): renders `Birthday(dob:, introTemplate:,
+        firstName:, birthdayLine:)` from `profile.yaml` and `ui.*`.
+    *   `cv_link.dart`: a download-icon link to `profile.cv`, `target=_blank`,
+        text `ui.downloadCv`.
+    *   `tech_stack.dart`, `certifications.dart`: icon + name chips.
+    *   `soft_skills.dart`: emoji + translated label.
+    *   `hobbies.dart`: image with ring + translated label.
+    *   `projects.dart`: title, translated description (markdown), link
+        buttons with translated labels, tech icons, `#hashtags`, and a final
+        link to `profile.projectsUrl` with `ui.viewMore`.
+    *   `experiences.dart`: `experiences`, then an `ui.otherExperiences`
+        heading and `otherExperiences`; each item: logo, role, company link,
+        place (`places[locality]`), working type label, period, description.
+    *   `education.dart`: logo, degree, institute link, place, period, grade
+        (`ui.grade: <grade>`), description.
+    *   `data.dart`: helpers `profile(context)`, `strings(context)`
+        (`page.data[page.data.page['lang']]`), `markdownToHtml(String)`, and
+        `inlineSvg(String name)`.
+    *   Lists keep the order of `me.dart` (already newest first).
+
+#### 19. `lib/content/format_period.dart` (Create)
+
+*   **Proposed Changes**: `String formatPeriod(DateTime start, DateTime? end,
+    String lang, String present)`, implementing the rule in "Period format"
+    with the fixed en/it month table. Pure Dart, no imports from Jaspr.
+
+#### 20. `lib/content/birthday_info.dart` (Create)
+
+*   **Proposed Changes**: `({int age, bool isBirthday}) birthdayInfo(DateTime
+    dob, DateTime now)`: `age` is `now.year - dob.year`, minus 1 if
+    `(now.month, now.day)` is before `(dob.month, dob.day)`; `isBirthday` is
+    `now.month == dob.month && now.day == dob.day`. A 29 February birthday
+    counts as 28 February in non-leap years. Pure Dart, so `dart test` runs it
+    on the VM.
+
+#### 21. `lib/components/birthday.dart` (Create)
+
 *   **Proposed Changes**: `@client class Birthday extends StatefulComponent`
-    with `final String dob` (ISO date). Pure function
-    `({int age, bool isBirthday}) birthdayInfo(DateTime dob, DateTime now)`
-    (age = full years, correct across the day before and on the birthday, and
-    for 29 February). Server render: age from build-time `DateTime.now()`, no
-    birthday line. Browser: recompute with local `DateTime.now()`; if
-    `isBirthday`, render the line as a `<button>` and insert a `<style>`
-    element with the confetti keyframes and `.confetti` rules (kept as a string
-    constant in this file), so nothing confetti-related reaches the page on
-    other days; on click (skipped if
-    `matchMedia('(prefers-reduced-motion: reduce)')` matches) append 50
-    `<span class="confetti">` with random `left`, `--hue`, `animation-delay`
-    (0–0.6 s) and `animation-duration` (2–3.5 s) to a fixed container, and
-    remove each on `animationend`. The age text comes from the locale YAML as
-    a template with `{age}`, passed in as a parameter. If step 0 shows that
-    `@client` parameters do not reach the browser, the server instead writes
-    `data-dob` on the component's root element and the component reads it from
-    the DOM.
+    with `final String dob` (ISO), `final String introTemplate`, `final String
+    firstName`, `final String birthdayLine`. Renders a `<p>` with the template
+    filled using `birthdayInfo(dob, DateTime.now())` (build day on the server,
+    local day in the browser). In the browser, if `isBirthday`: insert a
+    `<style id="confetti-style">` with the confetti keyframes and `.confetti`
+    rules (a string constant in this file), and render `birthdayLine` as a
+    `<button>`. On click, unless `matchMedia('(prefers-reduced-motion:
+    reduce)')` matches: append 50 `<span class="confetti">` to a fixed
+    container with random `left` (0-100 vw), `--hue` (0-360), delay (0-0.6 s)
+    and duration (2-3.5 s); remove each on `animationend`.
 
-#### 25. `lib/components/birthday_tag.dart` (Create)
+#### 21b. `web/birthday.js` (Create only if Phase 0 chose the fallback)
 
-*   **Type / Scope**: the server-side `CustomComponent` for `<Birthday/>`.
-*   **Proposed Changes**: reads the date of birth from `profile.yaml` and the
-    age template from the locale YAML, and renders `Birthday(dob: ...,
-    template: ..., birthdayLine: ...)`. Kept separate because `Birthday` cannot
-    call `context.page`.
+*   **Proposed Changes**: same behaviour as file 21 in plain JS. `Intro` then
+    renders a plain `<p data-dob data-template data-first-name
+    data-birthday-line>` with the build-day sentence, and the layout loads
+    `/birthday.js` with `defer`. Files 8 (client part) and 21 are not created.
 
-#### 26. `content/index.md`, `content/it/index.md` (Create)
+#### 22. `test/birthday_info_test.dart` (Create)
 
-*   **Type / Scope**: the two pages.
-*   **Proposed Changes**: frontmatter `title` ("Simone Pio Caronia | Software
-    Engineer" / Italian), `description`, `image` (`/images/me_smiling.webp`),
-    `lang`, `alternate`, `layout: portfolio`. Body: section headings with
-    `{#about}`, `{#experience}`, `{#education}` anchors (or raw `<h2 id>` if the
-    parser does not support attribute syntax); intro prose with
-    `<Birthday/>`; the custom tags in the order the Flutter views show them.
-    Prose is moved from `app_en.arb` / `app_it.arb` (keys `aboutme_*`,
-    `home_*`). The project blurb for this repo changes from "developed in
-    Flutter with Provider and MVVM" to "built with Jaspr and jaspr_content".
+*   **Proposed Changes**: with `dob = 1999-10-20`:
+    *   `now = 2026-10-19` → `(age: 26, isBirthday: false)`;
+    *   `now = 2026-10-20` → `(27, true)`;
+    *   `now = 2026-10-21` → `(27, false)`;
+    *   `now = 2026-12-31` → `(27, false)`.
 
-#### 27. `content/_data/profile.yaml`, `content/_data/en.yaml`, `content/_data/it.yaml` (Create)
+    With `dob = 2000-02-29`: `now = 2027-02-28` → `(27, true)`; `now =
+    2028-02-29` → `(28, true)`.
 
-*   **Type / Scope**: the data moved from `lib/models/me.dart` and the ARB
-    files.
-*   **Proposed Changes**: `profile.yaml`: `firstName`, `lastName`,
-    `initials`, `dateOfBirth` (ISO), `photos`, `cv`, `contacts` (`id`, `url`,
-    `icon`), and lists `experiences`, `otherExperiences`, `educations`,
-    `technologies`, `softSkills`, `hobbies`, `projects`, `certifications`,
-    each entry with `id` and non-text fields (dates ISO, URLs, image and icon
-    paths, `workingType` as an enum string). `en.yaml` / `it.yaml`: `ui`
-    (section titles, nav, theme labels, language link, footer, 404, birthday
-    line, age template), `workingType` labels, and per-`id` text maps for
-    every list. Every ARB key that is still used is moved; unused ones are
-    dropped.
+#### 23. `test/format_period_test.dart` (Create)
 
-#### 28. `test/content_parity_test.dart` (Create)
+*   **Proposed Changes**:
+    *   en, 2021-03 → 2021-09: `MAR - SEP 2021`.
+    *   en, 2020-10 → 2021-02: `OCT 2020 - FEB 2021`.
+    *   en, 2023-01 → open: `JAN 2023 - PRESENT`.
+    *   it, 2021-05 → 2021-07: `MAG - LUG 2021`.
+    *   it, 2023-01 → open: `GEN 2023 - PRESENTE`.
 
-*   **Type / Scope**: unit test (`package:test`, `package:yaml`).
-*   **Proposed Changes**: load `en.yaml` and `it.yaml`, flatten to dotted key
-    paths, expect the two key sets to be equal (print the difference on
-    failure). Also expect every `id` in `profile.yaml` lists to have an entry
-    in both locale files.
+#### 24. `docs/lighthouse.md` (Create)
 
-#### 29. `test/birthday_info_test.dart` (Create)
+*   **Proposed Changes**: one table: date, Lighthouse version (12), URL,
+    mobile and desktop scores for Performance, SEO, Accessibility. Rows:
+    baseline (live Flutter site, recorded at the start of Phase 1), go/no-go
+    (`jaspr build` output served locally with `npx serve <output folder>`),
+    after cutover (live site). Commands used: `npx lighthouse@12 <url>
+    --only-categories=performance,seo,accessibility` and the same with
+    `--preset=desktop`.
 
-*   **Type / Scope**: unit test for `birthdayInfo`.
-*   **Proposed Changes**: cases: day before the birthday, on the birthday, day
-    after, 31 December, a 29 February date of birth in a non-leap year.
+#### 25. `README.md` (Modify: rewrite)
 
-#### 30. `test/format_period_test.dart` (Create)
+*   **Proposed Changes**: what the site is; `jaspr serve` to run, the build
+    command to build; the content rules (prose in markdown, lists in YAML, en
+    and it key paths must match, checked by `dart test`); how deploy and
+    releases work (bump `version` in `pubspec.yaml` to get a release).
 
-*   **Type / Scope**: unit test for `formatPeriod`.
-*   **Proposed Changes**: same-year range shows months; cross-year range shows
-    years; open end shows "present" / "presente".
+### Phase 3: Remove Flutter (last commit before merge)
 
-#### 31. `docs/lighthouse/baseline/*.json`, `docs/lighthouse/after/*.json` (Create)
+#### 26. `lib/**` Flutter code (Delete, 86 files)
 
-*   **Type / Scope**: measurement records for G3.
-*   **Proposed Changes**: run `npx lighthouse@12 https://spioc999.github.io/
-    --preset=desktop` and the default mobile preset, 3 runs each, output JSON.
-    `docs/lighthouse/README.md` records the Lighthouse version, date, the
-    medians, and the G3 targets met or missed.
+*   **Proposed Changes**: delete `lib/main.dart`, `lib/app/`,
+    `lib/constants/`, `lib/core/`, `lib/interactors/`, `lib/l10n/`,
+    `lib/models/`, `lib/modules/`, `lib/ui/`, `lib/utils/`, `lib/views/`. Their
+    content was moved in Phases 1-2. Nothing else is ported (Non-Goal: Flutter
+    architecture). Remove the analyzer exclusions from file 2.
 
-#### 32. `docs/cutover.md` (Create)
+#### 27. `l10n.yaml`, `.metadata`, `.vscode/launch.json`, `.vscode/mvvm.code-snippets` (Delete)
 
-*   **Type / Scope**: runbook.
-*   **Proposed Changes**: the 8 cutover steps and the rollback from the
-    Technical Plan, as a checklist with the exact `gh repo rename`, `gh repo
-    archive`/`unarchive`, and `git push <old-repo> main:flutter-source`
-    commands, plus the acceptance checks.
+*   **Proposed Changes**: delete; they configure Flutter localization, Flutter
+    tooling and the MVVM snippets.
+
+#### 28. `web/index.html`, `web/flutter_bootstrap.js` (Delete)
+
+*   **Proposed Changes**: delete. Their head tags moved to file 17 and the
+    theme lookup (`flutter_bootstrap.js:12-15`) to the inline theme script.
+
+#### 29. `assets/`, `fonts/` (Delete)
+
+*   **Proposed Changes**: delete; converted copies live in `web/` (files 10-12).
 
 ### Verification Plan
 
-*   **Compilation/Build**: `jaspr build` succeeds; `build/jaspr/` contains
-    `index.html`, `it/index.html`, `404.html`, `flutter_service_worker.js`,
-    `flutter_bootstrap.js`, `main.dart.js`,
-    `assets/assets/pdfs/simone_pio_caronia_cv.pdf`, `cv/...pdf`.
-*   **Unit Tests**: `dart test` (parity, birthday, period).
-*   **Static Analysis & Linting**: `dart analyze` with no issues.
-*   **HTML checks (manual, before merge)**: with JavaScript disabled, both
-    pages show all text (G1); view source shows `lang`, title, description,
-    canonical, three `hreflang` links (G2); the W3C validator reports no
-    errors on both pages.
-*   **Behaviour checks (manual, `jaspr serve`)**: theme survives reload with
-    no flash, and a localStorage `flutter.themeMode` set by hand is honoured;
-    with the system clock set to 20 October the birthday line and confetti
-    appear, and on 19 October they do not; with reduced motion on, nothing
-    animates.
-*   **Cutover checks**: CUJs 1–5. For G6: in a browser profile that visited
-    the Flutter site before cutover, open the site, confirm the Jaspr page
-    appears after at most one reload, and confirm
-    `navigator.serviceWorker.getRegistrations()` returns an empty list.
-*   **Success metric**: `docs/lighthouse/after` medians meet the G3 targets.
+*   **Build**: the Phase 0 build command succeeds; the output folder contains
+    `index.html`, `it/index.html`, `404.html`,
+    `assets/assets/pdfs/simone_pio_caronia_cv.pdf`, `images/`, `fonts/`.
+*   **Unit tests**: `dart test` (parity, birthday, period) passes, locally and
+    in the PR's `build` job.
+*   **Static analysis**: `dart analyze` reports no issues, without exclusions
+    after Phase 3.
+*   **Manual checks before merge** (`jaspr serve`):
+    *   with JavaScript disabled, both pages show all text;
+    *   view source shows `lang`, title, description, canonical, three
+        `hreflang` links, and only root-absolute `href`s in `<head>`;
+    *   the W3C validator reports no errors on both pages;
+    *   theme persists across reload with no flash; a hand-set
+        `flutter.themeMode` of `"\"light\""` is honoured;
+    *   with the system clock on 20 October the birthday line and confetti
+        appear; on 19 October they do not; with reduced motion on, nothing
+        animates;
+    *   periods match the Flutter site entry by entry.
+*   **Go/no-go**: the local Lighthouse run in `docs/lighthouse.md` meets G3.
+*   **Cutover**: the acceptance checks in Cutover step 7.
 
 --------------------------------------------------------------------------------
 
