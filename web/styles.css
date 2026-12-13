@@ -28,7 +28,7 @@
 /* Type scale and spacing (mobile first; values from the Flutter theme) */
 :root {
   --display: 86px; --headline: 30px; --title: 21px; --body: 15px; --label: 11px;
-  --pad-x: 24px; --avatar: 264px; --hobby: 132px; --gap: 32px;
+  --pad-x: 24px; --hobby: 132px; --gap: 32px;
 }
 @media (min-width: 600px) {
   :root { --display: 112px; --headline: 38px; --title: 25px; --body: 17px; --label: 13px; --pad-x: 64px; --hobby: 156px; }
@@ -75,23 +75,28 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 440px) { .links { gap: 12px; } .links a, .lang { font-size: 12px; } }
 
 /* Hero */
-.hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 56px var(--pad-x) 72px; }
-.avatar { position: relative; width: min(var(--avatar), 72vw); aspect-ratio: 1; border-radius: 50%; transition: transform .25s; }
-.avatar:hover { transform: scale(1.04); }
-.avatar::before {
-  content: ""; position: absolute; inset: 0; border-radius: 50%;
-  background: conic-gradient(var(--mark), var(--panel), var(--mark)); animation: spin 8s linear infinite;
-}
-.photos { position: absolute; inset: 4px; border-radius: 50%; overflow: hidden; background: var(--bg); }
-.photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: swap 4s infinite; }
-.photos img:nth-child(2) { animation-delay: -2s; }
-.name { margin-top: 24px; font: 700 var(--display)/1.1 "Bebas Neue", Impact, sans-serif; text-transform: uppercase; }
+.hero { display: grid; gap: 28px; padding: 40px var(--pad-x) 56px; }
+.hero-text { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.name { font: 400 clamp(64px, 15vw, 150px)/.9 "Bebas Neue", Impact, sans-serif; text-transform: uppercase; overflow-wrap: anywhere; }
 .name span { display: block; }
-.hero-role { margin-top: 8px; font: 700 var(--headline)/1.2 "Bebas Neue", Impact, sans-serif; text-transform: uppercase; }
-.short { width: 64px; margin: 28px 0 20px; border: 0; border-top: 2px solid var(--muted); }
+.hero-role { font: 400 var(--headline)/1.1 "Bebas Neue", Impact, sans-serif; text-transform: uppercase; color: var(--mark); }
+.hero-line { max-width: 34ch; font-size: var(--title); line-height: 1.3; }
 .contacts { display: flex; gap: 22px; color: var(--mark); font-size: 24px; }
 .contacts a { display: block; }
-@keyframes spin { to { transform: rotate(360deg); } }
+.portrait { position: relative; aspect-ratio: 3 / 4; max-width: 420px; background: var(--panel); overflow: hidden; }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: swap 4s infinite; }
+.portrait img:nth-child(2) { animation-delay: -2s; }
+.strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.strip li { background: var(--panel); }
+.strip img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.strip span { display: block; padding: 6px 8px; font-size: var(--label); font-weight: 600; }
+@media (min-width: 560px) { .strip { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 900px) {
+  .hero { grid-template-columns: 1.5fr 1fr; align-items: end; }
+  .hero-text { grid-column: 1; grid-row: 1; }
+  .portrait { grid-column: 2; grid-row: 1; justify-self: end; width: 100%; }
+  .strip { grid-column: 1 / -1; }
+}
 @keyframes swap { 0%, 45% { opacity: 1; } 50%, 95% { opacity: 0; } 100% { opacity: 1; } }
 
 /* Page sections */
@@ -100,14 +105,13 @@ main { padding: 0 var(--pad-x); }
   padding: 56px 0 8px; border-bottom: 1px solid var(--muted); text-align: center;
   font: 700 var(--display)/1.1 "Bebas Neue", Impact, sans-serif; text-transform: uppercase;
 }
-.cv { display: flex; justify-content: center; margin: 24px 0 8px; }
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: min(300px, 100%);
-  padding: 14px 24px; border: 1.5px solid var(--fg); border-radius: 12px; text-decoration: none;
+  padding: 14px 24px; border: 0; border-radius: 4px; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none;
   font-size: calc(var(--title) * .8); transition: background .15s;
 }
-.button .icon { color: var(--mark); }
-.button:hover { background: color-mix(in srgb, var(--fg) 8%, transparent); }
+.button .icon { color: inherit; }
+.button:hover { filter: brightness(1.08); }
 
 .row { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 40px 0; }
 .row-title { font: 700 var(--headline)/1.1 "Bebas Neue", Impact, sans-serif; text-transform: uppercase; text-align: center; }
@@ -173,7 +177,6 @@ footer { margin-top: 64px; padding: 8px var(--pad-x); border-top: 1px solid var(
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .avatar::before, .photos img { animation: none; }
-  .photos img:nth-child(2) { display: none; }
-  .avatar { transition: none; }
+  .portrait img { animation: none; }
+  .portrait img:nth-child(2) { display: none; }
 }

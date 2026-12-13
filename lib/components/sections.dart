@@ -12,7 +12,6 @@ import 'data.dart';
 /// The tags available in `content/**/*.md`.
 final List<CustomComponent> contentComponents = [
   CustomComponent(pattern: 'Intro', builder: (_, _, _) => const Intro()),
-  CustomComponent(pattern: 'CvLink', builder: (_, _, _) => const CvLink()),
   CustomComponent(pattern: 'TechStack', builder: (_, _, _) => const TechStack()),
   CustomComponent(pattern: 'SoftSkills', builder: (_, _, _) => const SoftSkills()),
   CustomComponent(pattern: 'Hobbies', builder: (_, _, _) => const Hobbies()),
@@ -49,23 +48,6 @@ class Intro extends _Section {
       birthdayLine: c.ui['birthdayLine'] as String,
     ),
   ]);
-}
-
-class CvLink extends _Section {
-  const CvLink();
-
-  @override
-  Component render(Ctx c) => el(
-    'div',
-    classes: 'cv',
-    children: [
-      extLink(
-        c.profile['cv'] as String,
-        [icon('download'), el('span', children: [txt(c.ui['downloadCv'] as String)])],
-        classes: 'button',
-      ),
-    ],
-  );
 }
 
 class TechStack extends _Section {

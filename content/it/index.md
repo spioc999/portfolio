@@ -9,7 +9,6 @@ layout: portfolio
 
 <h2 id="about">Chi sono</h2>
 
-<CvLink/>
 <Intro/>
 <TechStack/>
 <SoftSkills/>

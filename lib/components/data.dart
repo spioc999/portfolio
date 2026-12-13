@@ -63,6 +63,15 @@ Component icon(String name) {
   return RawText(svg);
 }
 
+/// The first four hobbies as photo tiles, shown under the hero.
+Component hobbyStrip(Map profile, Map labels) => el('ul', classes: 'strip', children: [
+  for (final hobby in (profile['hobbies'] as List).take(4))
+    el('li', children: [
+      image((hobby as Map)['image'] as String, '', 160),
+      el('span', children: [txt(labels[hobby['id']] as String)]),
+    ]),
+]);
+
 /// `<img>` with a fixed square size, so the layout does not shift while it loads.
 Component image(String src, String alt, int size, {bool lazy = true, String? priority, String? classes}) => el(
   'img',
