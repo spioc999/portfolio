@@ -52,3 +52,12 @@ How the first run (mobile 76) was fixed:
 ## After cutover: live site
 
 Not yet recorded.
+
+## After the Sea redesign (local, `npx serve`, Lighthouse 12)
+
+| Page | Form factor | Performance | Accessibility | Best Practices | SEO | CLS | LCP |
+|---|---|---|---|---|---|---|---|
+| `/` | mobile | 98 | 100 | 100 | 100 | 0.002 | 2.4 s |
+| `/it/` | mobile | 98 | 100 | 100 | 100 | 0.002 | 2.4 s |
+| `/` | desktop | 100 | 100 | 100 | 100 | 0.016 | 0.5 s |
+| `/it/` | desktop | 100 | 100 | 100 | 100 | 0 | 0.5 s |

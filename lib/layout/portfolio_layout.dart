@@ -39,7 +39,7 @@ class PortfolioLayout extends PageLayoutBase {
     yield meta(attributes: {'property': 'og:type'}, content: 'website');
     yield meta(attributes: {'property': 'og:locale'}, content: lang == 'it' ? 'it_IT' : 'en_US');
 
-    yield meta(name: 'theme-color', content: '#141218');
+    yield meta(name: 'theme-color', content: '#0c2b3b');
     yield link(rel: 'manifest', href: '/manifest.json');
     yield link(rel: 'icon', type: 'image/png', href: '/favicon.png');
     for (final size in [16, 32, 96]) {
@@ -95,35 +95,41 @@ class PortfolioLayout extends PageLayoutBase {
         ]),
       ]),
       el('section', classes: 'hero', children: [
-        el('div', classes: 'avatar', children: [
-          el('div', classes: 'photos', children: [
-            for (var i = 0; i < (profile['photos'] as List).length; i++)
-              image(
-                (profile['photos'] as List)[i] as String,
-                i == 0 ? '${profile['firstName']} ${profile['lastName']}' : '',
-                264,
-                lazy: i != 0,
-                priority: i == 0 ? 'high' : 'low',
-              ),
+        el('div', classes: 'hero-text', children: [
+          el('h1', classes: 'name', children: [
+            el('span', children: [txt(profile['firstName'] as String)]),
+            el('span', children: [txt(profile['lastName'] as String)]),
+          ]),
+          el('p', classes: 'hero-role', children: [txt(profile['role'] as String)]),
+          el('p', classes: 'hero-line', children: [txt(ui['heroLine'] as String)]),
+          extLink(
+            profile['cv'] as String,
+            [icon('download'), el('span', children: [txt(ui['downloadCv'] as String)])],
+            classes: 'button',
+          ),
+          el('ul', classes: 'contacts', children: [
+            for (final contact in profile['contacts'] as List)
+              el('li', children: [
+                el('a', attrs: {
+                  'href': (contact as Map)['url'] as String,
+                  'target': '_blank',
+                  'rel': 'me noopener',
+                  'aria-label': contact['id'] as String,
+                }, children: [icon(contact['icon'] as String)]),
+              ]),
           ]),
         ]),
-        el('h1', classes: 'name', children: [
-          el('span', children: [txt(profile['firstName'] as String)]),
-          el('span', children: [txt(profile['lastName'] as String)]),
+        el('div', classes: 'portrait', children: [
+          for (var i = 0; i < (profile['photos'] as List).length; i++)
+            image(
+              (profile['photos'] as List)[i] as String,
+              i == 0 ? '${profile['firstName']} ${profile['lastName']}' : '',
+              264,
+              lazy: i != 0,
+              priority: i == 0 ? 'high' : 'low',
+            ),
         ]),
-        el('p', classes: 'hero-role', children: [txt(profile['role'] as String)]),
-        el('hr', classes: 'short'),
-        el('ul', classes: 'contacts', children: [
-          for (final contact in profile['contacts'] as List)
-            el('li', children: [
-              el('a', attrs: {
-                'href': (contact as Map)['url'] as String,
-                'target': '_blank',
-                'rel': 'me noopener',
-                'aria-label': contact['id'] as String,
-              }, children: [icon(contact['icon'] as String)]),
-            ]),
-        ]),
+        hobbyStrip(profile, t['hobbies'] as Map),
       ]),
       el('main', children: [child]),
       el('footer', children: [

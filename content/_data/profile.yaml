@@ -34,20 +34,20 @@ technologies:
   - { name: SQL, icon: databricks }
 
 softSkills:
-  - { id: problemsolving, emoji: "✅" }
-  - { id: teamworking, emoji: "👥" }
-  - { id: publicspeaking, emoji: "🗣️" }
-  - { id: determination, emoji: "📌" }
-  - { id: creativity, emoji: "🎨" }
+  - { id: problemsolving }
+  - { id: teamworking }
+  - { id: publicspeaking }
+  - { id: determination }
+  - { id: creativity }
 
 hobbies:
-  - { id: racket, image: /images/hobby_racket.webp }
-  - { id: basketball, image: /images/hobby_basket.webp }
-  - { id: gdmi, image: /images/hobby_gdmi.webp }
   - { id: sea, image: /images/hobby_sea.webp }
   - { id: trumpet, image: /images/hobby_trumpet.webp }
-  - { id: travelling, image: /images/hobby_travelling.webp }
+  - { id: basketball, image: /images/hobby_basket.webp }
   - { id: lego, image: /images/hobby_lego.webp }
+  - { id: racket, image: /images/hobby_racket.webp }
+  - { id: gdmi, image: /images/hobby_gdmi.webp }
+  - { id: travelling, image: /images/hobby_travelling.webp }
 
 projects:
   - id: portfolio

@@ -4,10 +4,10 @@ ui:
   # Un paragrafo per riga. {firstName} e {age} sono riempiti dal componente
   # Birthday.
   intro: |-
-    Ciao👋! Mi chiamo {firstName}, ho {age} anni e lavoro come Mobile Engineer, dedicandomi anche a progetti AI. Mi descrivo come una persona molto determinata, che vuole sempre imparare cose nuove e cercare di capirne tutti gli aspetti.
-    La mia passione per la tecnologia è nata quando ero bambino nella mia amata terra natale, la splendida Sicilia. Oltre alla tecnologia, sono un grande appassionato di sport e musica, che occupano un posto speciale nella mia vita.
-    Molto importanti sono state le mie esperienze all'estero, che hanno arricchito il mio bagaglio culturale e professionale, permettendomi di crescere notevolmente. Le amicizie strette durante gli anni hanno avuto un impatto significativo su di me, insegnandomi il valore della diversità e della collaborazione.
+    Sono {firstName}, ho {age} anni e vengo dalla Sicilia. Sviluppo app Flutter e servizi AI in Alpian Technologies, dopo tre ruoli in NTT Data.
+    Ho studiato Ingegneria Informatica a Milano e Ingegneria dei Sistemi Intelligenti a Roma, con periodi in Inghilterra e a Dublino. Fuori dal lavoro faccio sport con la racchetta e basket, e suono la tromba.
   birthdayLine: "PS: Oggi è il mio compleanno, festeggiamo!🎉"
+  heroLine: Sviluppo app Flutter per banche digitali private e servizi AI con LLM e Python.
   downloadCv: Scarica il mio CV
   viewMore: Vedi di più
   present: Presente
@@ -18,7 +18,7 @@ ui:
   languageLabel: EN
   languageTooltip: "Cambia lingua: Inglese"
   footerBefore: "Realizzato con "
-  footerAfter: " & 💚 da me"
+  footerAfter: " da me"
   sections:
     about: Chi sono
     intro: Intro
