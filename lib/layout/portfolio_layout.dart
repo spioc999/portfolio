@@ -82,7 +82,6 @@ class PortfolioLayout extends PageLayoutBase {
             'href': alternate,
             'hreflang': lang == 'it' ? 'en' : 'it',
             'title': ui['languageTooltip'] as String,
-            'aria-label': ui['languageTooltip'] as String,
           }, children: [txt(ui['languageLabel'] as String)]),
           el('button', classes: 'theme', attrs: {
             'id': 'theme-toggle',
@@ -112,7 +111,7 @@ class PortfolioLayout extends PageLayoutBase {
           el('span', children: [txt(profile['firstName'] as String)]),
           el('span', children: [txt(profile['lastName'] as String)]),
         ]),
-        el('p', classes: 'role', children: [txt(profile['role'] as String)]),
+        el('p', classes: 'hero-role', children: [txt(profile['role'] as String)]),
         el('hr', classes: 'short'),
         el('ul', classes: 'contacts', children: [
           for (final contact in profile['contacts'] as List)

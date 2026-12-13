@@ -89,7 +89,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .photos img:nth-child(2) { animation-delay: -2s; }
 .name { margin-top: 24px; font: 700 var(--display)/1.1 "Bebas Neue", Impact, sans-serif; text-transform: uppercase; }
 .name span { display: block; }
-.role { margin-top: 8px; font: 700 calc(var(--display) * .54)/1.2 "Bebas Neue", Impact, sans-serif; text-transform: uppercase; }
+.hero-role { margin-top: 8px; font: 700 var(--headline)/1.2 "Bebas Neue", Impact, sans-serif; text-transform: uppercase; }
 .short { width: 64px; margin: 28px 0 20px; border: 0; border-top: 2px solid var(--line); }
 .contacts { display: flex; gap: 22px; color: var(--accent); font-size: 24px; }
 .contacts a { display: block; }
