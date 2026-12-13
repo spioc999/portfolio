@@ -2,7 +2,7 @@
 
 [![Language](https://img.shields.io/badge/language-dart-blue)](https://dart.dev/) [![framework](https://img.shields.io/badge/framework-jaspr-9cf)](https://jaspr.site/) ![platform](https://img.shields.io/badge/platform-web-blue)
 
-The source of [spioc999.github.io](https://spioc999.github.io/): a static site built with [Jaspr](https://jaspr.site/) and `jaspr_content`. It was a Flutter web app until v1.5.1; the design for the move is in [`docs/designs/flutter_to_jaspr_migration.md`](docs/designs/flutter_to_jaspr_migration.md).
+The source of [spioc999.github.io](https://spioc999.github.io/): a static site built with [Jaspr](https://jaspr.site/) and `jaspr_content`. It was a Flutter web app until v1.5.1; the last Flutter version is the tag `flutter-final`.
 
 ## What it is
 

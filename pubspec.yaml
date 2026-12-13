@@ -4,8 +4,9 @@ publish_to: 'none'
 version: 2.0.0
 
 environment:
-  # Stable Jaspr 0.23 does not resolve on Dart 3.14 or later; see
-  # docs/designs/flutter_to_jaspr_migration.md (Q5).
+  # Stable Jaspr 0.23 does not resolve on Dart 3.14 or later (its `jaspr_builder`
+  # needs `analyzer` 12, `build_web_compilers` needs 13). Lift this when Jaspr 0.24
+  # is stable. Keep in sync with mise.toml and the workflow.
   sdk: '>=3.10.0 <3.14.0'
 
 dependencies:
