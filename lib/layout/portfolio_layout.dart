@@ -129,7 +129,7 @@ class PortfolioLayout extends PageLayoutBase {
       el('footer', children: [
         el('p', children: [
           txt(ui['footerBefore'] as String),
-          el('a', attrs: {'href': builtWith['url'] as String, 'target': '_blank', 'rel': 'noopener'}, children: [txt(builtWith['name'] as String)]),
+          extLink(builtWith['url'] as String, [txt(builtWith['name'] as String)]),
           txt(ui['footerAfter'] as String),
         ]),
       ]),

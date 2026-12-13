@@ -130,14 +130,13 @@ otherExperiences:
     end: "2018-06"
     locality: sicily
 
-# Newest first. `grade: true` means the locale files have a `grade` for it.
+# Newest first.
 educations:
   - id: ucbm
     instituteUrl: https://www.unicampus.it/
     logo: /images/education_ucbm.webp
     start: "2021-10"
     end: "2024-02"
-    grade: true
   - id: elis
     instituteUrl: https://www.elis.org/
     logo: /images/education_elis.webp
@@ -148,7 +147,6 @@ educations:
     logo: /images/education_polimi.webp
     start: "2018-10"
     end: "2021-07"
-    grade: true
   - id: torquay
     instituteUrl: https://www.st-cuthbertmayne.co.uk/
     logo: /images/education_torquay.webp
@@ -159,4 +157,3 @@ educations:
     logo: /images/education_itis.webp
     start: "2013-09"
     end: "2018-07"
-    grade: true

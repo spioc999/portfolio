@@ -59,11 +59,10 @@ class CvLink extends _Section {
     'div',
     classes: 'cv',
     children: [
-      el(
-        'a',
+      extLink(
+        c.profile['cv'] as String,
+        [icon('download'), el('span', children: [txt(c.ui['downloadCv'] as String)])],
         classes: 'button',
-        attrs: {'href': c.profile['cv'] as String, 'target': '_blank', 'rel': 'noopener'},
-        children: [icon('download'), el('span', children: [txt(c.ui['downloadCv'] as String)])],
       ),
     ],
   );
@@ -110,7 +109,7 @@ class Hobbies extends _Section {
         for (final hobby in c.profile['hobbies'] as List)
           el('li', children: [
             el('div', classes: 'ring', children: [
-              image((hobby as Map)['image'] as String, '', 156, classes: 'photo'),
+              image((hobby as Map)['image'] as String, '', 156),
             ]),
             el('span', children: [txt(labels[hobby['id']] as String)]),
           ]),
@@ -130,12 +129,7 @@ class Projects extends _Section {
         for (final project in c.profile['projects'] as List)
           _projectCard(c, project as Map, texts[project['id']] as Map),
       ]),
-      el(
-        'a',
-        classes: 'more',
-        attrs: {'href': c.profile['projectsUrl'] as String, 'target': '_blank', 'rel': 'noopener'},
-        children: [txt('${c.ui['viewMore']} ↗')],
-      ),
+      extLink(c.profile['projectsUrl'] as String, [txt('${c.ui['viewMore']} ↗')], classes: 'more'),
     ]);
   }
 
@@ -145,11 +139,7 @@ class Projects extends _Section {
       el('h4', children: [txt(project['title'] as String)]),
       el('p', classes: 'card-links', children: [
         for (final link in project['links'] as List)
-          el(
-            'a',
-            attrs: {'href': (link as Map)['url'] as String, 'target': '_blank', 'rel': 'noopener'},
-            children: [txt(labels[link['id']] as String)],
-          ),
+          extLink((link as Map)['url'] as String, [txt(labels[link['id']] as String)]),
       ]),
       el('p', children: [txt(text['description'] as String)]),
       el('div', classes: 'card-foot', children: [
@@ -221,10 +211,7 @@ class Experiences extends _Section {
           period: _period(c, (e as Map)['start'] as String, e['end'] as String?),
           logo: e['logo'] as String,
           title: (texts[e['id']] as Map)['role'] as String,
-          subtitle: el('span', children: [
-            txt('@ '),
-            el('a', attrs: {'href': e['companyUrl'] as String, 'target': '_blank', 'rel': 'noopener'}, children: [txt(e['company'] as String)]),
-          ]),
+          subtitle: companyLine(e['companyUrl'] as String, e['company'] as String),
           meta: [
             places[e['locality']] as String,
             if (e['workingType'] != null) types[e['workingType']] as String,
@@ -247,10 +234,7 @@ class Education extends _Section {
           period: _period(c, (e as Map)['start'] as String, e['end'] as String?),
           logo: e['logo'] as String,
           title: (texts[e['id']] as Map)['degree'] as String,
-          subtitle: el('span', children: [
-            txt('@ '),
-            el('a', attrs: {'href': e['instituteUrl'] as String, 'target': '_blank', 'rel': 'noopener'}, children: [txt((texts[e['id']] as Map)['institute'] as String)]),
-          ]),
+          subtitle: companyLine(e['instituteUrl'] as String, (texts[e['id']] as Map)['institute'] as String),
           meta: [
             if ((texts[e['id']] as Map)['grade'] case final String grade)
               (c.ui['grade'] as String).replaceAll('{grade}', grade),
