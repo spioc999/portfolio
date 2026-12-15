@@ -3,20 +3,63 @@ import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_content/jaspr_content.dart';
 
 import '../components/data.dart';
+import '../content/coordinates.dart';
 
 const siteUrl = 'https://spioc999.github.io';
 
 /// Runs in `<head>` before the first paint so the saved theme shows with no
 /// flash. Order: `theme` (this site), `flutter.themeMode` (the old Flutter app,
-/// so returning visitors keep their choice), then the system setting.
+/// so returning visitors keep their choice), then dark.
 const _themeScript = '''
 (function(){try{var t=localStorage.getItem('theme');
 if(t!=='dark'&&t!=='light'){try{t=JSON.parse(localStorage.getItem('flutter.themeMode'))}catch(e){t=null}}
-if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+if(t!=='dark'&&t!=='light'){t='dark'}
 document.documentElement.dataset.theme=t}catch(e){}})();''';
 
 /// The `hreflang` URL of a page path (`/` or `/it`): absolute, with a trailing slash.
 String _absolute(String path) => '$siteUrl${path.endsWith('/') ? path : '$path/'}';
+
+/// The words of the name with the index of their first letter across the whole name.
+List<(String, int)> _nameWords(String first, String last) => [(first, 0), (last, first.length)];
+
+/// One `<i class="ch">` per character, hidden from screen readers (the `.sr` span has the word).
+/// `--i` is the letter's position in the name; the CSS uses it to stagger the entrance.
+Component _letters(String word, int offset) => el('span', classes: 'letters', attrs: {'aria-hidden': 'true'}, children: [
+  for (var i = 0; i < word.length; i++)
+    // A space stays plain text: inside an inline-block it would collapse, and this way the name can still wrap there.
+    if (word[i] == ' ') txt(' ') else el('i', classes: 'ch', attrs: {'style': '--i:${offset + i}'}, children: [txt(word[i])]),
+]);
+
+/// The language menu: a `<details>` with two real links, so it works without JavaScript.
+/// `theme.js` closes it on Escape and on a click outside. The page language is the one shown.
+Component _languageMenu(String lang, String label) {
+  const languages = [('en', 'English', '/'), ('it', 'Italiano', '/it/')];
+  return el('details', classes: 'lang-menu', children: [
+    el('summary', attrs: {'aria-label': '$label: ${lang.toUpperCase()}'}, children: [txt(lang.toUpperCase())]),
+    el('ul', children: [
+      for (final (code, name, href) in languages)
+        el('li', children: [
+          el('a', attrs: {
+            'href': href,
+            'hreflang': code,
+            'lang': code,
+            if (code == lang) 'aria-current': 'true',
+          }, children: [txt(name)]),
+        ]),
+    ]),
+  ]);
+}
+
+/// One line of the hero: icon, "Lives in" (read by screen readers only), the place and its coordinates as a map link.
+Component _place(Map place, Map text, String mapLabel, {required bool comma}) {
+  final (lat, lon) = ((place['lat'] as num).toDouble(), (place['lon'] as num).toDouble());
+  return el('li', children: [
+    icon(place['icon'] as String),
+    el('span', classes: 'sr', children: [txt('${text['label']}: ')]),
+    txt('${text['name']} · '),
+    el('a', attrs: {'href': mapsUrl(lat, lon), 'target': '_blank', 'rel': 'noopener', 'title': mapLabel}, children: [txt(formatCoordinates(lat, lon, comma: comma))]),
+  ]);
+}
 
 class PortfolioLayout extends PageLayoutBase {
   const PortfolioLayout();
@@ -39,7 +82,7 @@ class PortfolioLayout extends PageLayoutBase {
     yield meta(attributes: {'property': 'og:type'}, content: 'website');
     yield meta(attributes: {'property': 'og:locale'}, content: lang == 'it' ? 'it_IT' : 'en_US');
 
-    yield meta(name: 'theme-color', content: '#0c2b3b');
+    yield meta(name: 'theme-color', content: '#0a0d14');
     yield link(rel: 'manifest', href: '/manifest.json');
     yield link(rel: 'icon', type: 'image/png', href: '/favicon.png');
     for (final size in [16, 32, 96]) {
@@ -50,89 +93,114 @@ class PortfolioLayout extends PageLayoutBase {
     }
     yield Component.element(tag: 'link', attributes: {
       'rel': 'preload',
-      'href': '/fonts/BebasNeue-Regular.woff2',
+      'href': '/fonts/Manrope-Variable.woff2',
       'as': 'font',
       'type': 'font/woff2',
       'crossorigin': '',
     });
     yield link(rel: 'stylesheet', href: '/styles.css');
     yield Component.element(tag: 'script', attributes: {'src': '/theme.js', 'defer': ''});
+    yield Component.element(tag: 'script', attributes: {'src': '/motion.js', 'defer': ''});
   }
 
   @override
   Component buildBody(Page page, Component child) {
-    final alternate = page.data.page['alternate'] as String;
     final lang = page.data.page['lang'] as String;
+    // The page has <base href="/">, so a bare #id would resolve against the English page.
+    final self = page.url.endsWith('/') ? page.url : '${page.url}/';
     final profile = page.data['profile'] as Map;
     final t = page.data[lang] as Map;
     final ui = t['ui'] as Map;
     final sections = ui['sections'] as Map;
     final builtWith = profile['builtWith'] as Map;
+    final photo = profile['photo'] as Map;
+
+    final contacts = [
+      for (final contact in profile['contacts'] as List)
+        el('li', children: [
+          el('a', attrs: {
+            'href': (contact as Map)['url'] as String,
+            'target': '_blank',
+            'rel': 'me noopener',
+            'aria-label': contact['id'] as String,
+          }, children: [icon(contact['icon'] as String)]),
+        ]),
+    ];
 
     return Component.fragment([
-      el('header', classes: 'nav', attrs: {'id': 'top'}, children: [
-        el('a', classes: 'logo', attrs: {'href': '#top', 'aria-label': profile['initials'] as String}, children: [txt(profile['initials'] as String)]),
+      // The light that follows the pointer across the page, under the content (motion.js).
+      el('div', classes: 'backlight', attrs: {'aria-hidden': 'true'}),
+      el('header', classes: 'nav', children: [
+        // `#` alone scrolls to the top; the old `#top` pointed at this sticky bar, which is already in view.
+        el('a', classes: 'logo', attrs: {'href': '$self#', 'aria-label': profile['initials'] as String}, children: [txt(profile['initials'] as String)]),
         el('nav', classes: 'links', attrs: {'aria-label': 'Sections'}, children: [
-          el('a', attrs: {'href': '#about'}, children: [txt(sections['about'] as String)]),
-          el('a', attrs: {'href': '#experience'}, children: [txt(sections['experience'] as String)]),
-          el('a', attrs: {'href': '#education'}, children: [txt(sections['education'] as String)]),
+          for (final id in ['about', 'experience', 'projects', 'skills', 'education'])
+            el('a', attrs: {'href': '$self#$id'}, children: [txt(sections[id] as String)]),
         ]),
         el('div', classes: 'tools', children: [
-          el('a', classes: 'lang', attrs: {
-            'href': alternate,
-            'hreflang': lang == 'it' ? 'en' : 'it',
-            'title': ui['languageTooltip'] as String,
-          }, children: [txt(ui['languageLabel'] as String)]),
-          el('button', classes: 'theme', attrs: {
+          _languageMenu(lang, ui['languageMenu'] as String),
+          // A switch: checked means dark. Hidden (but keeping its space) until theme.js sets the state.
+          el('button', classes: 'switch', attrs: {
             'id': 'theme-toggle',
             'type': 'button',
-            'title': ui['themeTooltip'] as String,
+            'role': 'switch',
+            'aria-checked': 'true',
             'aria-label': ui['themeTooltip'] as String,
+            'data-pending': '',
           }, children: [
-            el('span', classes: 'icon-dark', children: [icon('dark_mode')]),
-            el('span', classes: 'icon-light', children: [icon('light_mode')]),
+            el('span', classes: 'knob', children: [
+              el('span', classes: 'icon-dark', children: [icon('dark_mode')]),
+              el('span', classes: 'icon-light', children: [icon('light_mode')]),
+            ]),
           ]),
         ]),
       ]),
       el('section', classes: 'hero', children: [
         el('div', classes: 'hero-text', children: [
           el('h1', classes: 'name', children: [
-            el('span', children: [txt(profile['firstName'] as String)]),
-            el('span', children: [txt(profile['lastName'] as String)]),
-          ]),
-          el('p', classes: 'hero-role', children: [txt(profile['role'] as String)]),
-          el('p', classes: 'hero-line', children: [txt(ui['heroLine'] as String)]),
-          extLink(
-            profile['cv'] as String,
-            [icon('download'), el('span', children: [txt(ui['downloadCv'] as String)])],
-            classes: 'button',
-          ),
-          el('ul', classes: 'contacts', children: [
-            for (final contact in profile['contacts'] as List)
-              el('li', children: [
-                el('a', attrs: {
-                  'href': (contact as Map)['url'] as String,
-                  'target': '_blank',
-                  'rel': 'me noopener',
-                  'aria-label': contact['id'] as String,
-                }, children: [icon(contact['icon'] as String)]),
+            for (final (word, offset) in _nameWords(profile['firstName'] as String, profile['lastName'] as String))
+              el('span', classes: 'word', children: [
+                el('span', classes: 'sr', children: [txt(word)]),
+                _letters(word, offset),
               ]),
           ]),
+          el('p', classes: 'tagline', children: [txt(ui['tagline'] as String)]),
+          el('ul', classes: 'places', children: [
+            for (final place in profile['locations'] as List)
+              _place(place as Map, ui['where'][place['id']] as Map, ui['mapLink'] as String, comma: lang == 'it'),
+          ]),
+          el('ul', classes: 'contacts', children: contacts),
         ]),
+        // A medal: click turns it over. The light orbits it and follows the pointer while it is over the photo.
         el('div', classes: 'portrait', children: [
-          for (var i = 0; i < (profile['photos'] as List).length; i++)
-            image(
-              (profile['photos'] as List)[i] as String,
-              i == 0 ? '${profile['firstName']} ${profile['lastName']}' : '',
-              264,
-              lazy: i != 0,
-              priority: i == 0 ? 'high' : 'low',
-            ),
+          el('button', classes: 'medal', attrs: {'type': 'button', 'aria-pressed': 'false', 'aria-label': ui['photoFlip'] as String}, children: [
+            el('span', classes: 'face front', children: [
+              image(
+                photo['src'] as String,
+                '${profile['firstName']} ${profile['lastName']}',
+                260,
+                lazy: false,
+                priority: 'high',
+                srcset: '${photo['small']} 512w, ${photo['src']} 1024w',
+                sizes: '(min-width: 760px) 260px, 240px',
+              ),
+            ]),
+            el('span', classes: 'face back', children: [
+              image(
+                photo['back'] as String,
+                ui['photoBackAlt'] as String,
+                260,
+                lazy: false,
+                srcset: '${photo['backSmall']} 512w, ${photo['back']} 1024w',
+                sizes: '(min-width: 760px) 260px, 240px',
+              ),
+            ]),
+          ]),
         ]),
-        hobbyStrip(profile, t['hobbies'] as Map),
       ]),
       el('main', children: [child]),
       el('footer', children: [
+        el('ul', classes: 'contacts', children: contacts),
         el('p', children: [
           txt(ui['footerBefore'] as String),
           extLink(builtWith['url'] as String, [txt(builtWith['name'] as String)]),

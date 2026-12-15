@@ -12,11 +12,10 @@ import 'data.dart';
 /// The tags available in `content/**/*.md`.
 final List<CustomComponent> contentComponents = [
   CustomComponent(pattern: 'Intro', builder: (_, _, _) => const Intro()),
-  CustomComponent(pattern: 'TechStack', builder: (_, _, _) => const TechStack()),
+  CustomComponent(pattern: 'Skills', builder: (_, _, _) => const Skills()),
   CustomComponent(pattern: 'SoftSkills', builder: (_, _, _) => const SoftSkills()),
   CustomComponent(pattern: 'Hobbies', builder: (_, _, _) => const Hobbies()),
   CustomComponent(pattern: 'Projects', builder: (_, _, _) => const Projects()),
-  CustomComponent(pattern: 'Certifications', builder: (_, _, _) => const Certifications()),
   CustomComponent(pattern: 'Experiences', builder: (_, _, _) => const Experiences()),
   CustomComponent(pattern: 'Education', builder: (_, _, _) => const Education()),
 ];
@@ -40,7 +39,7 @@ class Intro extends _Section {
   const Intro();
 
   @override
-  Component render(Ctx c) => sectionRow(c.sectionTitle('intro'), [
+  Component render(Ctx c) => el('div', classes: 'block', children: [
     Birthday(
       dob: c.profile['dateOfBirth'] as String,
       introTemplate: c.ui['intro'] as String,
@@ -50,14 +49,23 @@ class Intro extends _Section {
   ]);
 }
 
-class TechStack extends _Section {
-  const TechStack();
+/// Tech stack and certifications as two labelled chip groups.
+class Skills extends _Section {
+  const Skills();
 
   @override
-  Component render(Ctx c) => sectionRow(c.sectionTitle('techStack'), [
-    el('ul', classes: 'chips', children: [
-      for (final tech in c.profile['technologies'] as List)
-        _chip(icon((tech as Map)['icon'] as String), tech['name'] as String),
+  Component render(Ctx c) => el('div', classes: 'block', children: [
+    group(c.sectionTitle('techStack'), [
+      el('ul', classes: 'chips', children: [
+        for (final tech in c.profile['technologies'] as List)
+          _chip(icon((tech as Map)['icon'] as String), tech['name'] as String),
+      ]),
+    ]),
+    group(c.sectionTitle('certifications'), [
+      el('ul', classes: 'chips', children: [
+        for (final cert in c.profile['certifications'] as List)
+          _chip(icon((cert as Map)['icon'] as String), cert['label'] as String),
+      ]),
     ]),
   ]);
 }
@@ -68,9 +76,12 @@ class SoftSkills extends _Section {
   @override
   Component render(Ctx c) {
     final labels = c.t['softSkills'] as Map;
-    return sectionRow(c.sectionTitle('softSkills'), [
-      el('p', classes: 'quiet', children: [
-        txt([for (final skill in c.profile['softSkills'] as List) labels[(skill as Map)['id']] as String].join(', ')),
+    return el('div', classes: 'block', children: [
+      group(c.sectionTitle('softSkills'), [
+        el('ul', classes: 'chips', children: [
+          for (final skill in c.profile['softSkills'] as List)
+            _chip(icon((skill as Map)['icon'] as String), labels[skill['id']] as String),
+        ]),
       ]),
     ]);
   }
@@ -81,11 +92,13 @@ class Hobbies extends _Section {
 
   @override
   Component render(Ctx c) {
-    final labels = c.t['hobbies'] as Map;
-    // The first four hobbies are the photo tiles under the hero.
-    return sectionRow(c.sectionTitle('hobbies'), [
-      el('p', classes: 'quiet', children: [
-        txt([for (final hobby in (c.profile['hobbies'] as List).skip(4)) labels[(hobby as Map)['id']] as String].join(', ')),
+    return el('div', classes: 'block', children: [
+      group(c.sectionTitle('hobbies'), [
+        hobbyTiles(c.profile, c.t['hobbies'] as Map),
+        el('ul', classes: 'chips more-hobbies', children: [
+          for (final hobby in c.profile['moreHobbies'] as List)
+            _chip(icon((hobby as Map)['icon'] as String), (c.t['moreHobbies'] as Map)[hobby['id']] as String),
+        ]),
       ]),
     ]);
   }
@@ -97,7 +110,7 @@ class Projects extends _Section {
   @override
   Component render(Ctx c) {
     final texts = c.t['projects'] as Map;
-    return sectionRow(c.sectionTitle('projects'), [
+    return el('div', classes: 'block', children: [
       el('div', classes: 'cards', children: [
         for (final project in c.profile['projects'] as List)
           _projectCard(c, project as Map, texts[project['id']] as Map),
@@ -109,7 +122,7 @@ class Projects extends _Section {
   Component _projectCard(Ctx c, Map project, Map text) {
     final labels = text['links'] as Map;
     return el('article', classes: 'card', children: [
-      el('h4', children: [txt(project['title'] as String)]),
+      el('h3', children: [txt(project['title'] as String)]),
       el('p', classes: 'card-links', children: [
         for (final link in project['links'] as List)
           extLink((link as Map)['url'] as String, [txt(labels[link['id']] as String)]),
@@ -123,35 +136,24 @@ class Projects extends _Section {
   }
 }
 
-class Certifications extends _Section {
-  const Certifications();
-
-  @override
-  Component render(Ctx c) => sectionRow(c.sectionTitle('certifications'), [
-    el('ul', classes: 'chips', children: [
-      for (final cert in c.profile['certifications'] as List)
-        _chip(icon((cert as Map)['icon'] as String), cert['label'] as String),
-    ]),
-  ]);
-}
-
-/// A dated entry: period on the left, logo, title, subtitle and description on the right.
+/// A dated entry: period above, then logo, title, subtitle and description. A role
+/// inside a company group has no logo or subtitle, and the newest may have no description yet.
 Component _entry({
   required Component period,
-  required String logo,
+  String? logo,
   required String title,
-  required Component subtitle,
+  Component? subtitle,
   List<String> meta = const [],
-  required String description,
+  String? description,
 }) => el('article', classes: 'item', children: [
   el('div', classes: 'when', children: [period]),
   el('div', classes: 'what', children: [
-    image(logo, '', 54, classes: 'org-logo'),
+    if (logo != null) image(logo, '', 54, classes: 'org-logo'),
     el('div', children: [
       el('h3', classes: 'role', children: [txt(title)]),
-      el('p', classes: 'company', children: [subtitle]),
+      if (subtitle != null) el('p', classes: 'company', children: [subtitle]),
       if (meta.isNotEmpty) el('p', classes: 'meta', children: [txt(meta.join(' - '))]),
-      el('div', classes: 'desc', children: [markdown(description)]),
+      if (description != null) el('div', classes: 'desc', children: [markdown(description)]),
     ]),
   ]),
 ]);
@@ -168,28 +170,52 @@ class Experiences extends _Section {
   const Experiences();
 
   @override
-  Component render(Ctx c) => el('div', classes: 'entries', children: [
-    ..._items(c, 'experiences'),
-    el('h3', classes: 'row-title other', children: [txt(c.ui['otherExperiences'] as String)]),
-    ..._items(c, 'otherExperiences'),
-  ]);
+  Component render(Ctx c) {
+    final companies = c.profile['experiences'] as List;
+    return el('div', classes: 'entries block', children: [
+      for (final company in companies) _company(c, company as Map),
+      el('h3', classes: 'group-title other', children: [txt(c.ui['otherExperiences'] as String)]),
+      ..._otherItems(c),
+    ]);
+  }
 
-  List<Component> _items(Ctx c, String list) {
-    final texts = c.t[list] as Map;
-    final places = c.t['places'] as Map;
-    final types = c.t['workingType'] as Map;
+  Component _company(Ctx c, Map company) {
+    final texts = c.t['experiences'] as Map;
+    final roles = company['roles'] as List;
+    return el('div', classes: 'co', children: [
+      el('div', classes: 'co-top', children: [
+        image(company['logo'] as String, '', 54, classes: 'org-logo'),
+        el('h3', classes: 'co-name', children: [extLink(company['companyUrl'] as String, [txt(company['company'] as String)])]),
+      ]),
+      el('div', classes: 'co-roles', children: [
+        for (final role in roles)
+          _entry(
+            period: _period(c, (role as Map)['start'] as String, role['end'] as String?),
+            title: (texts[role['id']] as Map)['role'] as String,
+            meta: _meta(c, role),
+            description: (texts[role['id']] as Map)['description'] as String?,
+          ),
+      ]),
+    ]);
+  }
+
+  /// Place (when given) and working type, as `Rome - Hybrid`.
+  List<String> _meta(Ctx c, Map e) => [
+    if (e['locality'] != null) (c.t['places'] as Map)[e['locality']] as String,
+    if (e['workingType'] != null) (c.t['workingType'] as Map)[e['workingType']] as String,
+  ];
+
+  List<Component> _otherItems(Ctx c) {
+    final texts = c.t['otherExperiences'] as Map;
     return [
-      for (final e in c.profile[list] as List)
+      for (final e in c.profile['otherExperiences'] as List)
         _entry(
           period: _period(c, (e as Map)['start'] as String, e['end'] as String?),
           logo: e['logo'] as String,
           title: (texts[e['id']] as Map)['role'] as String,
           subtitle: companyLine(e['companyUrl'] as String, e['company'] as String),
-          meta: [
-            places[e['locality']] as String,
-            if (e['workingType'] != null) types[e['workingType']] as String,
-          ],
-          description: (texts[e['id']] as Map)['description'] as String,
+          meta: _meta(c, e),
+          description: (texts[e['id']] as Map)['description'] as String?,
         ),
     ];
   }
@@ -201,7 +227,7 @@ class Education extends _Section {
   @override
   Component render(Ctx c) {
     final texts = c.t['educations'] as Map;
-    return el('div', classes: 'entries', children: [
+    return el('div', classes: 'entries compact block', children: [
       for (final e in c.profile['educations'] as List)
         _entry(
           period: _period(c, (e as Map)['start'] as String, e['end'] as String?),

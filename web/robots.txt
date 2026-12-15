@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://spioc999.github.io/sitemap.xml
