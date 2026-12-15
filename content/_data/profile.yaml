@@ -51,10 +51,9 @@ moreHobbies:
   - { id: sport, icon: trophy }
   - { id: music, icon: music }
 
-# Coordinates link to a map. `born` is Sicily, pinned at Trapani.
+# Coordinates link to a map.
 locations:
   - { id: current, icon: place, lat: 44.8015, lon: 10.3279 }
-  - { id: born, icon: home, lat: 38.0176, lon: 12.5365 }
 
 projects:
   - id: portfolio

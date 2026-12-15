@@ -4,7 +4,7 @@ ui:
   # One paragraph per line. {firstName} and {age} are filled in by the
   # Birthday component.
   intro: |-
-    I'm {firstName}, {age}. I've loved technology since I was a child, and sports and music just as long.
+    I'm {firstName}, {age}, born in Sicily. I've loved technology since I was a child, and sports and music just as long.
     Flutter is the technology I mainly use today, to build mobile apps. I also like to explore and learn new ones.
     Experiences abroad have been very important, enriching my culture and helping me grow.
   birthdayLine: "PS: Today it's my birthday, let's celebrate!🎉"
@@ -12,7 +12,6 @@ ui:
   mapLink: Open in Maps
   where:
     current: { label: Lives in, name: Parma }
-    born: { label: Born in, name: Sicily }
   photoFlip: Flip the photo
   photoBackAlt: At a developer conference
   viewMore: See more
