@@ -26,7 +26,7 @@ dart pub global activate jaspr_cli 0.23.5
 dart pub global run jaspr_cli:jaspr serve      # dev server with hot reload
 dart pub global run jaspr_cli:jaspr build      # static site in build/jaspr/
 dart test                                      # content and logic tests
-node --test test/                              # motion maths tests
+node --test test/*.test.mjs                              # motion maths tests
 ```
 
 To add the `jaspr` command to your path, run `dart pub global activate jaspr_cli 0.23.5` and add `~/.pub-cache/bin` to `PATH`.

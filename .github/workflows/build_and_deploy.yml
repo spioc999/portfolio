@@ -24,7 +24,7 @@ jobs:
       - run: dart pub global activate jaspr_cli 0.23.5
       - run: dart analyze
       - run: dart test
-      - run: node --test test/
+      - run: node --test test/*.test.mjs
       - run: dart pub global run jaspr_cli:jaspr build --sitemap-domain https://spioc999.github.io
       - name: Check SEO head and static files
         run: |-
