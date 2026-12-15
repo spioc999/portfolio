@@ -12,7 +12,7 @@ JavaScript runs for four things only:
 
 *   an inline script in `<head>` that applies the saved theme before the first paint (it also reads the old Flutter app's `flutter.themeMode` key),
 *   `web/theme.js`, the light/dark switch, and the language menu,
-*   `web/motion.js`, the motion layer: the hero name ripples under the cursor, the portrait tilts and is lit by a light that follows the pointer (click it for rings from the microphone), project cards, skill chips and hobby tiles light up the same way, the hobby scenes play as they scroll into view, the background deepens while you scroll, and sections fade in once. It does nothing under `prefers-reduced-motion`, and the pointer effects only run with a mouse. Its maths is tested with `node --test test/`,
+*   `web/motion.js`, the motion layer: the hero name ripples under the cursor, the portrait tilts and is lit by a light that follows the pointer (click it for rings from the microphone), a soft backlight follows the pointer across the whole page, project cards, skill chips and hobby tiles light up the same way, the hobby scenes play as they scroll into view, the background deepens while you scroll, and sections fade in once. It does nothing under `prefers-reduced-motion`, and the pointer effects only run with a mouse. Its maths is tested with `node --test test/`,
 *   the `Birthday` component (`lib/components/birthday.dart`), the only Jaspr `@client` component. It recomputes the age in the visitor's browser and, on 20 October, shows a line that starts CSS confetti.
 
 ## Run it

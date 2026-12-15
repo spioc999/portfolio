@@ -92,7 +92,10 @@ class Hobbies extends _Section {
   @override
   Component render(Ctx c) {
     return el('div', classes: 'block', children: [
-      group(c.sectionTitle('hobbies'), [hobbyTiles(c.profile, c.t['hobbies'] as Map)]),
+      group(c.sectionTitle('hobbies'), [
+        hobbyTiles(c.profile, c.t['hobbies'] as Map),
+        el('p', classes: 'quiet more-hobbies', children: [txt(c.ui['hobbiesMore'] as String)]),
+      ]),
     ]);
   }
 }
@@ -175,19 +178,10 @@ class Experiences extends _Section {
   Component _company(Ctx c, Map company) {
     final texts = c.t['experiences'] as Map;
     final roles = company['roles'] as List;
-    // Roles are newest first: the span runs from the oldest start to the newest end.
-    final start = (roles.last as Map)['start'] as String;
-    final end = (roles.first as Map)['end'] as String?;
     return el('div', classes: 'co', children: [
       el('div', classes: 'co-top', children: [
         image(company['logo'] as String, '', 54, classes: 'org-logo'),
-        el('div', classes: 'co-head', children: [
-          el('h3', classes: 'co-name', children: [extLink(company['companyUrl'] as String, [txt(company['company'] as String)])]),
-          el('p', classes: 'co-span', children: [
-            _period(c, start, end),
-            if (roles.length > 1) txt(' · ${(c.ui['rolesCount'] as String).replaceAll('{n}', '${roles.length}')}'),
-          ]),
-        ]),
+        el('h3', classes: 'co-name', children: [extLink(company['companyUrl'] as String, [txt(company['company'] as String)])]),
       ]),
       el('div', classes: 'co-roles', children: [
         for (final role in roles)

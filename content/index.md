@@ -1,6 +1,6 @@
 ---
-title: "Simone Pio Caronia | Senior Mobile Engineer"
-description: "Portfolio of Simone Pio Caronia, a Senior Mobile Engineer: experience, education, tech stack and personal projects."
+title: "Simone Pio Caronia | IT Engineer"
+description: "Portfolio of Simone Pio Caronia, a Senior Mobile Engineer with an MSc in Intelligent Systems Engineering: experience, education, tech stack and personal projects."
 image: https://spioc999.github.io/images/og.jpg
 lang: en
 layout: portfolio

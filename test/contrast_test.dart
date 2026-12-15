@@ -46,6 +46,9 @@ void main() {
     ('fg', 'deep'),
     ('muted', 'deep'),
     ('mark', 'deep'),
+    ('accent-ink', 'bg'),
+    ('accent-ink', 'panel'),
+    ('muted', 'panel'),
   ];
 
   for (final MapEntry(key: theme, value: selector) in themes.entries) {

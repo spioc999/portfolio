@@ -110,6 +110,21 @@
     for (const card of doc.querySelectorAll('.card, .chip, .tile')) card.addEventListener('pointermove', (e) => light(card, e));
   }
 
+  // The backlight follows the pointer across the page (fixed layer under the content).
+  function enhanceBacklight(doc) {
+    const layer = doc.querySelector('.backlight');
+    if (!layer) return;
+    const root = doc.documentElement;
+    let x = 0, y = 0, queued = false;
+    function paint() { queued = false; root.style.setProperty('--px', x + 'px'); root.style.setProperty('--py', y + 'px'); }
+    doc.addEventListener('pointermove', (e) => {
+      x = e.clientX; y = e.clientY;
+      layer.classList.add('on');
+      if (!queued) { queued = true; requestAnimationFrame(paint); }
+    }, { passive: true });
+    root.addEventListener('pointerleave', () => layer.classList.remove('on'));
+  }
+
   // Voice rings from the microphone on click or tap.
   function enhanceRings(doc) {
     const portrait = doc.querySelector('.portrait');
@@ -161,7 +176,7 @@
     const calm = matchMedia('(prefers-reduced-motion: no-preference)').matches;
     const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (calm) { enhanceScroll(document); enhanceRings(document); enhanceTiles(document); }
-    if (calm && fine) { enhanceHero(document); enhanceCards(document); }
+    if (calm && fine) { enhanceHero(document); enhanceCards(document); enhanceBacklight(document); }
   }
 
   if (typeof module !== 'undefined') module.exports = { ripple, tilt, dive, spot };

@@ -116,6 +116,8 @@ class PortfolioLayout extends PageLayoutBase {
     ];
 
     return Component.fragment([
+      // The light that follows the pointer across the page, under the content (motion.js).
+      el('div', classes: 'backlight', attrs: {'aria-hidden': 'true'}),
       el('header', classes: 'nav', children: [
         // `#` alone scrolls to the top; the old `#top` pointed at this sticky bar, which is already in view.
         el('a', classes: 'logo', attrs: {'href': '$self#', 'aria-label': profile['initials'] as String}, children: [txt(profile['initials'] as String)]),
@@ -151,6 +153,7 @@ class PortfolioLayout extends PageLayoutBase {
               ]),
           ]),
           el('p', classes: 'hero-role', children: [txt(ui['headline'] as String)]),
+          el('p', classes: 'hero-line', children: [txt(ui['heroLine'] as String)]),
           el('p', classes: 'hero-base', children: [txt(ui['based'] as String)]),
           el('ul', classes: 'contacts', children: contacts),
         ]),

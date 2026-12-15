@@ -1,6 +1,6 @@
 ---
-title: "Simone Pio Caronia | Senior Mobile Engineer"
-description: "Portfolio di Simone Pio Caronia, Senior Mobile Engineer: esperienza, formazione, tecnologie e progetti personali."
+title: "Simone Pio Caronia | IT Engineer"
+description: "Portfolio di Simone Pio Caronia, Senior Mobile Engineer con laurea magistrale in Ingegneria dei Sistemi Intelligenti: esperienza, formazione, tecnologie e progetti personali."
 image: https://spioc999.github.io/images/og.jpg
 lang: it
 layout: portfolio

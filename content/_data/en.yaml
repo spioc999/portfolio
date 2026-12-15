@@ -4,12 +4,13 @@ ui:
   # One paragraph per line. {firstName} and {age} are filled in by the
   # Birthday component.
   intro: |-
-    I'm {firstName}, {age}, from Sicily, with a Master's degree in Intelligent Systems Engineering.
-    Before that I studied Computer Engineering in Milan, and I spent time in England and Dublin along the way. Outside work I play padel, train functionally, travel and build LEGO sets.
+    I'm {firstName}, {age}, from Sicily.
+    I studied Computer Engineering in Milan and Intelligent Systems Engineering in Rome, and spent time in England and Dublin along the way.
   birthdayLine: "PS: Today it's my birthday, let's celebrate!🎉"
-  headline: Senior Mobile Engineer | Intelligent Systems Engineering Alum
-  based: Based in Parma
-  rolesCount: "{n} roles"
+  headline: IT Engineer
+  heroLine: I work as a Senior Mobile Engineer and hold an MSc in Intelligent Systems Engineering.
+  hobbiesMore: I also build LEGO sets and follow any kind of sport. I used to play music, but not anymore.
+  based: "Parma · 44.8015° N, 10.3279° E"
   viewMore: See more
   present: Present
   grade: "Grade: {grade}"
@@ -53,21 +54,21 @@ softSkills:
 hobbies:
   padel: Padel
   travelling: Travelling
-  lego: LEGO
+  podcast: Podcasts
   functionaltraining: Functional training
 
 projects:
   portfolio:
-    description: Personal portfolio website built with Jaspr and jaspr_content, including pipelines for automatic deployments.
+    description: My personal portfolio site, built with Jaspr and jaspr_content and deployed automatically through pipelines.
     links:
       repo: repo link
   federatedlearning:
-    description: My master degree's thesis proposing an innovative framework for Federated Learning, with Homomorphic Encryption and SNARK.
+    description: My master's thesis, a framework for Federated Learning that combines Homomorphic Encryption and SNARKs.
     links:
       core: core project link
       snark: snark module link
   bingo:
-    description: A Bingo reproduction featuring both the user interface (in Flutter) and the application logic (in Python) to play simultaneously on different devices.
+    description: A Bingo game with a Flutter interface and a Python backend, playable on several devices at the same time.
     links:
       core: core library link
       be: BE link
@@ -77,40 +78,40 @@ experiences:
   senior:
     role: Senior Mobile Engineer
   mobilefrontend:
-    role: Mobile Frontend Engineer | AI
+    role: Mobile Frontend Engineer
     description: |-
-      - Developed cross-platform mobile applications for private digital banks using Flutter.
-      - Created AI-powered services leveraging LLMs and Python.
-      - Contributed to the evolution of mobile architectures, focusing on testability, scalability, and efficiency.
-      - Developed modular chatbot web applications using Flutter for Web, while also contributing to pipeline development for automated deployment.
-      - Followed Git Flow and Agile methodologies, actively participating in Scrum processes and ceremonies within a multicultural team.
+      - Built cross-platform mobile apps for private digital banks with Flutter.
+      - Created AI-powered services with LLMs and Python.
+      - Worked on the mobile architecture to make it more testable, scalable and efficient.
+      - Built modular chatbot web apps with Flutter for Web and helped set up the pipelines that deploy them automatically.
+      - Worked with Git Flow and Agile in a multicultural team, taking part in Scrum ceremonies.
   nttdata_digital:
     role: Digital Engineer
     description: |-
-      - Developed a cross-platform mobile application in the e-mobility field using Flutter.
-      - Assisted in defining technical solutions based on project requirements.
-      - Adhered to Git Flow and followed release processes, handling production issues.
-      - Maintained a cross-platform application using Xamarin and different native Android applications using Java/Kotlin.
-      - Pioneered in Elis & NTT Data's project *"Smart Alliance"*, aimed at discovering "new ways of working". Worked from the coworking space "Beehive - Valore Sud" in Trapani.
+      - Built a cross-platform e-mobility app with Flutter.
+      - Helped define technical solutions from the project requirements.
+      - Followed Git Flow and the release process, and handled production issues.
+      - Maintained a cross-platform Xamarin app and several native Android apps in Java and Kotlin.
+      - Took part in *"Smart Alliance"*, the Elis & NTT Data project on "new ways of working", from the coworking space "Beehive - Valore Sud" in Trapani.
   nttdata_mobile_intern:
     role: Junior Mobile Developer
     description: |-
-      - Studied and analysed the Flutter framework with the support from colleagues.
-      - Developed some functionalities for an e-mobility app using Flutter, including the initialisation of new devices leveraging WiFi.
-      - Worked collaboratively in a large team environment, complying with strict deadlines and release processes.
+      - Learned Flutter with help from colleagues.
+      - Built features for an e-mobility app in Flutter, including setting up new devices over WiFi.
+      - Worked in a large team with strict deadlines and release processes.
   nttdata_web_intern:
     role: Junior Frontend Developer
     description: |-
-      - Developed a web dashboard for monitoring sports performance using React.js.
-      - Integrated third-party and map services, conducting a complete feasibility study for the company.
+      - Built a web dashboard for monitoring sports performance with React.js.
+      - Integrated third-party and map services and wrote a full feasibility study for the company.
 
 otherExperiences:
   shopassistant:
     role: Shop Assistant
-    description: Work experience in a charity shop to improve English language skills, thanks to close contact with customers.
+    description: Worked in a charity shop to improve my English through daily contact with customers.
   referee:
     role: Basketball Referee
-    description: Refereed basketball matches in youth and regional leagues for nearly 3 years.
+    description: Refereed youth and regional basketball matches for almost three years.
 
 educations:
   ucbm:
@@ -118,29 +119,29 @@ educations:
     institute: Campus Bio-Medico University of Rome
     grade: 110L/110 with mention of academic career
     description: |-
-      The course's educational activities focus on artificial intelligence, cyber-security, statistics, mathematical optimization and distributed systems architectures, preparing students for the use of advanced information technologies in various application contexts.
+      Coursework covered artificial intelligence, cybersecurity, statistics, mathematical optimization and distributed systems architectures.
 
       Thesis: *"Securing the Federated Learning: A novel framework through Zero-Knowledge Proof and Homomorphic Encryption"*
   elis:
     degree: Digital Engineering Program
     institute: ELIS - Digital University
-    description: Three years program that focuses on the achievement of academical knowledge and work experiences with the companies included in the "ELIS consortium".
+    description: A three-year program that combines academic study with work experience at companies of the ELIS consortium.
   polimi:
     degree: Bachelor's degree in Computer Engineering
-    institute: Politecnico of Milan
+    institute: Politecnico di Milano
     grade: 110L/110
     description: |-
-      The study program is based on engineering skills and advanced computer science methodologies, enabling graduates to design software and information systems. The course starts with a solid foundation in fundamental scientific disciplines such as physics, mathematics, statistics, and logic.
+      Engineering and advanced computer science methods for designing software and information systems, on top of a foundation in physics, mathematics, statistics and logic.
 
       Final project: *"ExchangeBooks: Find, Contact, Get"*
   torquay:
     degree: Exchange Experience - Sixth Form
     institute: St Cuthbert Mayne School
     description: |-
-      I was awarded a scholarship that let me go to England and attend the Sixth Form of St. Cuthbert Mayne School in Torquay, South Devon. Thanks to this experience, I grew a lot and improved my English language skills.
+      A scholarship took me to England for the Sixth Form at St Cuthbert Mayne School in Torquay, South Devon. I improved my English and grew a lot.
       I received the "Best in Year" certificate in the UK Senior Mathematical Challenge 2016.
   itis:
     degree: High School Diploma
     institute: Technical High School "L. Da Vinci"
     grade: 100L/100
-    description: I was mentioned in the *"National Excellences Register of Italian Republic"*.
+    description: Listed in the Italian *"Albo Nazionale delle Eccellenze"* (National Register of Excellences).
