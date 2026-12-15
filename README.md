@@ -13,7 +13,7 @@ JavaScript runs for four things only:
 *   an inline script in `<head>` that applies the saved theme before the first paint (it also reads the old Flutter app's `flutter.themeMode` key),
 *   `web/theme.js`, the light/dark switch, and the language menu,
 *   `web/motion.js`, the motion layer: the portrait is a medal (it turns over once by itself, then on click, to a second photo; a light keeps orbiting it), the portrait tilts under the pointer, a soft backlight follows the pointer across the whole page, project cards, skill chips and hobby tiles light up the same way, the hobby scenes (stick figures) loop in CSS, the background deepens while you scroll, and sections fade in once. The name only animates on entrance. The motion respects `prefers-reduced-motion` (the medal still turns over, without turning), and the pointer effects only run with a mouse. Its maths is tested with `node --test test/`,
-*   the `Birthday` component (`lib/components/birthday.dart`), the only Jaspr `@client` component. It recomputes the age in the visitor's browser and, on 20 October, shows a line that starts CSS confetti.
+*   two Jaspr `@client` components. `Birthday` (`lib/components/birthday.dart`) recomputes the age in the visitor's browser; `BirthdayButton` (`birthday_button.dart`) shows, on 20 October, a button under the name that starts CSS confetti.
 
 ## Run it
 
@@ -43,7 +43,7 @@ To add the `jaspr` command to your path, run `dart pub global activate jaspr_cli
 
 *   `lib/main.server.dart`, `lib/main.client.dart`: the entrypoints (build time and browser).
 *   `lib/layout/portfolio_layout.dart`: the page head (canonical, `hreflang`, icons, theme script), navigation, hero and footer.
-*   `lib/components/`: the section components (`sections.dart`), the `Birthday` component, and shared helpers (`data.dart`).
+*   `lib/components/`: the section components (`sections.dart`), the two client components, and shared helpers (`data.dart`).
 *   `lib/content/`: pure Dart logic with tests (`format_period.dart`, `birthday_info.dart`).
 *   `web/`: files copied unchanged into the site: `styles.css`, `theme.js`, `404.html`, fonts, images, icons and the manifest.
 *   `.github/workflows/build_and_deploy.yml`: builds on every push and pull request; on `main` it also deploys to GitHub Pages. A third job creates a tag and release when `version` in `pubspec.yaml` is new.

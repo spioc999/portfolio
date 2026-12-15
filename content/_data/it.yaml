@@ -7,7 +7,7 @@ ui:
     Sono {firstName}, ho {age} anni e sono nato in Sicilia. Tecnologia, sport e musica mi appassionano fin da bambino.
     Oggi uso principalmente Flutter e Dart per realizzare app mobile, e ho una formazione accademica in AI. Ho sempre voglia di esplorare e imparare nuovi strumenti.
     Le esperienze all'estero sono state molto importanti: mi hanno arricchito culturalmente e fatto crescere.
-  birthdayLine: "PS: Oggi è il mio compleanno, festeggiamo!🎉"
+  birthdayLine: "Oggi è il mio compleanno, festeggiamo!"
   mapLink: Apri in Maps
   where:
     current: { label: Vivo a, name: Parma }

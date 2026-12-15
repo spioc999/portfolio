@@ -2,6 +2,7 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_content/jaspr_content.dart';
 
+import '../components/birthday_button.dart';
 import '../components/data.dart';
 import '../content/coordinates.dart';
 
@@ -164,6 +165,7 @@ class PortfolioLayout extends PageLayoutBase {
                 _letters(word, offset),
               ]),
           ]),
+          BirthdayButton(dob: profile['dateOfBirth'] as String, label: ui['birthdayLine'] as String),
           el('ul', classes: 'places', children: [
             for (final place in profile['locations'] as List)
               _place(place as Map, ui['where'][place['id']] as Map, ui['mapLink'] as String, comma: lang == 'it'),

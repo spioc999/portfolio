@@ -165,7 +165,15 @@ main { padding: 0 var(--pad-x); }
 .intro p + p { margin-top: .7em; color: var(--muted); }
 .quiet { color: var(--muted); }
 .birthday-line {
-  margin-top: 16px; padding: 10px 18px; border: 1.5px solid var(--mark); border-radius: 12px; background: none; color: var(--mark);
+  margin-bottom: 14px; padding: 10px 18px; border: 1.5px solid var(--mark); border-radius: 12px; background: none; color: var(--mark);
+  font: 700 var(--body)/1.4 "Manrope", system-ui, sans-serif; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s, transform .2s;
+}
+.birthday-line:hover, .birthday-line:focus-visible { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.party { display: inline-block; margin-left: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .birthday-line:hover { transform: translateY(-2px); }
+  .birthday-line:hover .party { animation: party .6s ease-in-out infinite alternate; }
+  @keyframes party { from { transform: rotate(-18deg); } to { transform: rotate(18deg) scale(1.25); } }
 }
 
 /* Backlight: cards, chips and tiles glow under the pointer (motion.js sets --lx/--ly) */

@@ -44,7 +44,6 @@ class Intro extends _Section {
       dob: c.profile['dateOfBirth'] as String,
       introTemplate: c.ui['intro'] as String,
       firstName: c.profile['firstName'] as String,
-      birthdayLine: c.ui['birthdayLine'] as String,
     ),
   ]);
 }
