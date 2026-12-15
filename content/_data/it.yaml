@@ -5,7 +5,7 @@ ui:
   # Birthday.
   intro: |-
     Sono {firstName}, ho {age} anni e sono nato in Sicilia. Amo la tecnologia fin da bambino, e da sempre anche lo sport e la musica.
-    Oggi la tecnologia che uso principalmente è Flutter, con cui realizzo app mobile. Mi piace anche esplorarne e impararne di nuove.
+    Oggi le tecnologie che uso principalmente sono Flutter e Dart, con cui realizzo app. Mi piace anche esplorare e imparare nuovi strumenti.
     Le esperienze all'estero sono state molto importanti: mi hanno arricchito culturalmente e fatto crescere.
   birthdayLine: "PS: Oggi è il mio compleanno, festeggiamo!🎉"
   tagline: Senior Mobile Engineer con un background accademico in AI.
@@ -57,13 +57,13 @@ softSkills:
 hobbies:
   padel: Giocare a padel
   travelling: Viaggiare
-  podcast: Ascoltare podcast
+  podcast: Ascoltare musica e podcast
   training: Allenarsi
 
 moreHobbies:
   lego: Costruire set LEGO
   sport: Seguire qualsiasi sport
-  music: Suonare
+  screen: Guardare film e serie TV
 
 projects:
   portfolio:

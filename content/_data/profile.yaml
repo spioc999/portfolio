@@ -49,7 +49,7 @@ hobbies:
 moreHobbies:
   - { id: lego, icon: lego }
   - { id: sport, icon: trophy }
-  - { id: music, icon: music }
+  - { id: screen, icon: tv }
 
 # Coordinates link to a map.
 locations:
