@@ -4,7 +4,7 @@ ui:
   # One paragraph per line. {firstName} and {age} are filled in by the
   # Birthday component.
   intro: |-
-    I'm {firstName}, {age}, born in Sicily. I've loved technology since I was a child, and sports and music just as long.
+    I'm {firstName}, {age}, born in Sicily. Technology, sports and music have been my passions since I was a child.
     Flutter and Dart are the technologies I mainly use today, to build apps. I also like to explore and learn new tools.
     Experiences abroad have been very important, enriching my culture and helping me grow.
   birthdayLine: "PS: Today it's my birthday, let's celebrate!🎉"

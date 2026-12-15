@@ -4,7 +4,7 @@ ui:
   # Un paragrafo per riga. {firstName} e {age} sono riempiti dal componente
   # Birthday.
   intro: |-
-    Sono {firstName}, ho {age} anni e sono nato in Sicilia. Amo la tecnologia fin da bambino, e da sempre anche lo sport e la musica.
+    Sono {firstName}, ho {age} anni e sono nato in Sicilia. Tecnologia, sport e musica mi appassionano fin da bambino.
     Oggi le tecnologie che uso principalmente sono Flutter e Dart, con cui realizzo app. Mi piace anche esplorare e imparare nuovi strumenti.
     Le esperienze all'estero sono state molto importanti: mi hanno arricchito culturalmente e fatto crescere.
   birthdayLine: "PS: Oggi è il mio compleanno, festeggiamo!🎉"
