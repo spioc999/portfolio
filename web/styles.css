@@ -196,9 +196,11 @@ main { padding: 0 var(--pad-x); }
 .more:hover { text-decoration: underline; }
 
 /* Experience and education: a timeline */
-.item { position: relative; margin-left: 5px; padding: 0 0 40px 28px; border-left: 2px solid var(--panel); }
-.item:last-child { padding-bottom: 8px; border-left-color: transparent; }
-.item::before { content: ""; position: absolute; left: -7px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 24%, transparent); transition: transform .2s; }
+.item { position: relative; margin-left: 5px; padding: 0 0 40px 28px; border-left: 2px solid transparent; }
+.item:last-child { padding-bottom: 8px; }
+/* The line runs from this dot's centre to the next one's, so nothing sticks out above the first dot. */
+.item:not(:last-child)::after { content: ""; position: absolute; left: -2px; top: 9px; bottom: -9px; width: 2px; background: color-mix(in srgb, var(--muted) 45%, transparent); }
+.item::before { content: ""; position: absolute; left: -7px; top: 3px; width: 12px; height: 12px; border-radius: 50%; z-index: 1; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 24%, transparent); transition: transform .2s; }
 @media (hover: hover) { .item:hover::before { transform: scale(1.35); } }
 .compact .item { padding-bottom: 28px; }
 .when { padding: 0 0 12px; color: var(--muted); font-size: var(--label); }
@@ -390,7 +392,7 @@ main { padding: 0 var(--pad-x); }
 @media print { .backlight { display: none; } :root { --bg: #ffffff; --fg: #141a2b; --muted: #4a5570; --mark: #2f4bff; --panel: #ebeef5; } body { background: #ffffff; } .pre { opacity: 1; transform: none; } }
 
 /* Footer */
-footer { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 48px; padding: 32px var(--pad-x); border-top: 1px solid var(--panel); color: var(--muted); font-size: var(--label); font-weight: 600; }
+footer { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 48px; padding: 32px var(--pad-x); border-top: 1px solid color-mix(in srgb, var(--muted) 45%, transparent); color: var(--muted); font-size: var(--label); font-weight: 600; }
 footer .contacts { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
