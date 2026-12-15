@@ -15,9 +15,10 @@ mise x -- dart pub global run jaspr_cli:jaspr build   # static site in build/jas
 mise x -- dart analyze
 mise x -- dart test                                   # all Dart tests
 mise x -- dart test test/css_test.dart -n "print"     # one file / one test by name
-node --test test/                                     # tests for web/motion.js maths (CI runs this too)
+node --test test/*.test.mjs                                     # tests for web/motion.js maths (CI runs this too)
 ```
 
+- Run the node tests with the glob, not the directory: `node --test test/` works on Node 20 but fails on 22 and later, which is what CI uses.
 - `jaspr build` starts a server on port 8080 and fails if `jaspr serve` (or anything else) holds that port. Stop the dev server before building.
 - To check the built site like production (compression included): `npx serve build/jaspr -l 5055`, then Lighthouse against it. Targets: mobile Performance 90+, Accessibility/Best Practices/SEO 100, CLS 0, on both `/` and `/it/`.
 - Pushing to `main` deploys; a new `version` in `pubspec.yaml` also creates a tag and release (see the workflow).
