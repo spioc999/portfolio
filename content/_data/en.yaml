@@ -4,13 +4,17 @@ ui:
   # One paragraph per line. {firstName} and {age} are filled in by the
   # Birthday component.
   intro: |-
-    I'm {firstName}, {age}, from Sicily.
-    I studied Computer Engineering in Milan and Intelligent Systems Engineering in Rome, and spent time in England and Dublin along the way.
+    I'm {firstName}, {age}. I've loved technology since I was a child, and sports and music just as long.
+    Flutter is the technology I mainly use today, to build mobile apps. I also like to explore and learn new ones.
+    Experiences abroad have been very important, enriching my culture and helping me grow.
   birthdayLine: "PS: Today it's my birthday, let's celebrate!🎉"
-  headline: IT Engineer
-  heroLine: I work as a Senior Mobile Engineer and hold an MSc in Intelligent Systems Engineering.
-  hobbiesMore: I also build LEGO sets and follow any kind of sport. I used to play music, but not anymore.
-  based: "Parma · 44.8015° N, 10.3279° E"
+  tagline: Senior Mobile Engineer with an academic background in AI.
+  mapLink: Open in Maps
+  where:
+    current: { label: Lives in, name: Parma }
+    born: { label: Born in, name: Sicily }
+  photoFlip: Flip the photo
+  photoBackAlt: At a developer conference
   viewMore: See more
   present: Present
   grade: "Grade: {grade}"
@@ -19,7 +23,7 @@ ui:
   themeTooltip: Dark mode
   languageMenu: Language
   footerBefore: "Created with "
-  footerAfter: " by me"
+  footerAfter: " by me 💙"
   sections:
     about: About me
     intro: Intro
@@ -52,10 +56,15 @@ softSkills:
   determination: Determination
 
 hobbies:
-  padel: Padel
+  padel: Playing padel
   travelling: Travelling
-  podcast: Podcasts
-  functionaltraining: Functional training
+  podcast: Listening to podcasts
+  training: Training
+
+moreHobbies:
+  lego: Building LEGO sets
+  sport: Following any sport
+  music: Playing music
 
 projects:
   portfolio:

@@ -78,8 +78,9 @@ class SoftSkills extends _Section {
     final labels = c.t['softSkills'] as Map;
     return el('div', classes: 'block', children: [
       group(c.sectionTitle('softSkills'), [
-        el('p', classes: 'quiet', children: [
-          txt([for (final skill in c.profile['softSkills'] as List) labels[(skill as Map)['id']] as String].join(', ')),
+        el('ul', classes: 'chips', children: [
+          for (final skill in c.profile['softSkills'] as List)
+            _chip(icon((skill as Map)['icon'] as String), labels[skill['id']] as String),
         ]),
       ]),
     ]);
@@ -94,7 +95,10 @@ class Hobbies extends _Section {
     return el('div', classes: 'block', children: [
       group(c.sectionTitle('hobbies'), [
         hobbyTiles(c.profile, c.t['hobbies'] as Map),
-        el('p', classes: 'quiet more-hobbies', children: [txt(c.ui['hobbiesMore'] as String)]),
+        el('ul', classes: 'chips more-hobbies', children: [
+          for (final hobby in c.profile['moreHobbies'] as List)
+            _chip(icon((hobby as Map)['icon'] as String), (c.t['moreHobbies'] as Map)[hobby['id']] as String),
+        ]),
       ]),
     ]);
   }

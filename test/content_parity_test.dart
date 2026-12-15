@@ -39,6 +39,7 @@ void main() {
         for (final list in [
           'softSkills',
           'hobbies',
+          'moreHobbies',
           'projects',
           'otherExperiences',
           'educations',

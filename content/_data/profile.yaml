@@ -8,6 +8,8 @@ dateOfBirth: "1999-10-20"
 photo:
   src: /images/me_stage.webp
   small: /images/me_stage_512.webp
+  back: /images/me_conference.webp
+  backSmall: /images/me_conference_512.webp
 projectsUrl: https://github.com/spioc999?tab=repositories
 builtWith:
   name: Jaspr
@@ -32,17 +34,27 @@ technologies:
   - { name: SQL, icon: databricks }
 
 softSkills:
-  - { id: problemsolving }
-  - { id: teamworking }
-  - { id: publicspeaking }
-  - { id: determination }
-  - { id: creativity }
+  - { id: problemsolving, icon: lightbulb }
+  - { id: teamworking, icon: people }
+  - { id: publicspeaking, icon: mic }
+  - { id: determination, icon: flag }
+  - { id: creativity, icon: sparkle }
 
 hobbies:
   - { id: padel }
   - { id: travelling }
   - { id: podcast }
-  - { id: functionaltraining }
+  - { id: training }
+
+moreHobbies:
+  - { id: lego, icon: lego }
+  - { id: sport, icon: trophy }
+  - { id: music, icon: music }
+
+# Coordinates link to a map. `born` is Sicily, pinned at Trapani.
+locations:
+  - { id: current, icon: place, lat: 44.8015, lon: 10.3279 }
+  - { id: born, icon: home, lat: 38.0176, lon: 12.5365 }
 
 projects:
   - id: portfolio

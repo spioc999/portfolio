@@ -2,21 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 
-const { ripple, tilt, dive, spot } = createRequire(import.meta.url)('../web/motion.js');
-
-test('ripple is flat at and beyond the radius', () => {
-  assert.deepEqual(ripple(120, 0, 120), { y: 0, s: 1 });
-  assert.deepEqual(ripple(500, 0, 120), { y: 0, s: 1 });
-});
-
-test('ripple peaks under the cursor', () => {
-  assert.deepEqual(ripple(0, 0, 120), { y: -14, s: 1.12 });
-});
-
-test('ripple falls off smoothly', () => {
-  const { y } = ripple(60, 0, 120);
-  assert.ok(Math.abs(y) < 14 && Math.abs(y) > 0);
-});
+const { tilt, dive, spot } = createRequire(import.meta.url)('../web/motion.js');
 
 test('tilt follows the pointer', () => {
   assert.deepEqual(tilt(1, 1), { rx: -6, ry: 6 });

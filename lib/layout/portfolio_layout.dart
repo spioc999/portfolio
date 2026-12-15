@@ -3,6 +3,7 @@ import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_content/jaspr_content.dart';
 
 import '../components/data.dart';
+import '../content/coordinates.dart';
 
 const siteUrl = 'https://spioc999.github.io';
 
@@ -46,6 +47,17 @@ Component _languageMenu(String lang, String label) {
           }, children: [txt(name)]),
         ]),
     ]),
+  ]);
+}
+
+/// One line of the hero: icon, "Lives in" (read by screen readers only), the place and its coordinates as a map link.
+Component _place(Map place, Map text, String mapLabel, {required bool comma}) {
+  final (lat, lon) = ((place['lat'] as num).toDouble(), (place['lon'] as num).toDouble());
+  return el('li', children: [
+    icon(place['icon'] as String),
+    el('span', classes: 'sr', children: [txt('${text['label']}: ')]),
+    txt('${text['name']} · '),
+    el('a', attrs: {'href': mapsUrl(lat, lon), 'target': '_blank', 'rel': 'noopener', 'title': mapLabel}, children: [txt(formatCoordinates(lat, lon, comma: comma))]),
   ]);
 }
 
@@ -152,25 +164,37 @@ class PortfolioLayout extends PageLayoutBase {
                 _letters(word, offset),
               ]),
           ]),
-          el('p', classes: 'hero-role', children: [txt(ui['headline'] as String)]),
-          el('p', classes: 'hero-line', children: [txt(ui['heroLine'] as String)]),
-          el('p', classes: 'hero-base', children: [txt(ui['based'] as String)]),
+          el('p', classes: 'tagline', children: [txt(ui['tagline'] as String)]),
+          el('ul', classes: 'places', children: [
+            for (final place in profile['locations'] as List)
+              _place(place as Map, ui['where'][place['id']] as Map, ui['mapLink'] as String, comma: lang == 'it'),
+          ]),
           el('ul', classes: 'contacts', children: contacts),
         ]),
+        // A medal: click turns it over. The light orbits it and follows the pointer while it is over the photo.
         el('div', classes: 'portrait', children: [
-          image(
-            photo['src'] as String,
-            '${profile['firstName']} ${profile['lastName']}',
-            260,
-            lazy: false,
-            priority: 'high',
-            srcset: '${photo['small']} 512w, ${photo['src']} 1024w',
-            sizes: '(min-width: 760px) 260px, 240px',
-          ),
-          // Decorative: the light follows the pointer; the rings leave the microphone on click.
-          el('span', classes: 'spot', attrs: {'aria-hidden': 'true'}),
-          el('span', classes: 'rings', attrs: {'aria-hidden': 'true'}, children: [
-            for (var i = 0; i < 3; i++) el('i', classes: 'ring', attrs: {'style': '--d:${i * 180}ms'}),
+          el('button', classes: 'medal', attrs: {'type': 'button', 'aria-pressed': 'false', 'aria-label': ui['photoFlip'] as String}, children: [
+            el('span', classes: 'face front', children: [
+              image(
+                photo['src'] as String,
+                '${profile['firstName']} ${profile['lastName']}',
+                260,
+                lazy: false,
+                priority: 'high',
+                srcset: '${photo['small']} 512w, ${photo['src']} 1024w',
+                sizes: '(min-width: 760px) 260px, 240px',
+              ),
+            ]),
+            el('span', classes: 'face back', children: [
+              image(
+                photo['back'] as String,
+                ui['photoBackAlt'] as String,
+                260,
+                lazy: false,
+                srcset: '${photo['backSmall']} 512w, ${photo['back']} 1024w',
+                sizes: '(min-width: 760px) 260px, 240px',
+              ),
+            ]),
           ]),
         ]),
       ]),

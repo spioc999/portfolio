@@ -63,8 +63,8 @@ Component icon(String name) {
   return RawText(svg);
 }
 
-/// One tile per hobby: a small inline SVG scene (`web/icons/hobbies/<id>.svg`) that
-/// `motion.js` plays when it scrolls into view, and the label. Static without JavaScript.
+/// One tile per hobby: a small inline SVG scene (`web/icons/hobbies/<id>.svg`) that the CSS
+/// loops (frozen under reduced motion), and the label.
 Component hobbyTiles(Map profile, Map labels) => el('ul', classes: 'tiles', children: [
   for (final hobby in profile['hobbies'] as List)
     el('li', classes: 'tile', children: [

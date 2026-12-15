@@ -13,10 +13,9 @@ void main() {
     expect(css, isNot(contains('.strip')));
   });
 
-  test('hobby tile animations only exist where motion is allowed', () {
-    expect(css, contains('.tile.play'));
+  test('hobby scene animations only exist where motion is allowed', () {
     final outside = css.replaceAll(RegExp(r'@media \(prefers-reduced-motion: no-preference\) \{\n(?:  [^\n]*\n)*\}'), '');
-    expect(outside, isNot(contains('.tile.play')));
+    expect(outside, isNot(matches(RegExp(r'\.(ball|arm|jumper|road|leg|bob|carry|nod|wave|dl-[a-z]+)[\w.-]*\s*\{[^}]*animation:'))));
   });
 
   test('the theme switch stays out of sight until the script marks it ready', () {
