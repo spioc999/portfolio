@@ -1,0 +1,1 @@
+<svg class="scene" viewBox="0 0 120 80" aria-hidden="true" focusable="false"><path class="route" pathLength="1" d="M16 64C40 8 72 84 102 30"/><circle class="from" cx="16" cy="64" r="4"/><path class="pin" d="M102 30c-8-8-8-20 0-20s8 12 0 20z"/><circle class="pin-dot" cx="102" cy="20" r="2.5"/></svg>

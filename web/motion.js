@@ -20,6 +20,15 @@
     return scrollable > 0 ? clamp(scrollY / scrollable, 0, 1) : 0;
   }
 
+  // Pointer position inside a box as percentages (0 to 100), for the light that follows it.
+  function spot(clientX, clientY, box) {
+    if (!box.width || !box.height) return { x: 50, y: 50 };
+    return {
+      x: clamp(((clientX - box.left) / box.width) * 100, 0, 100),
+      y: clamp(((clientY - box.top) / box.height) * 100, 0, 100),
+    };
+  }
+
   // ---- DOM layer: runs only in a browser that allows motion ----
 
   function enhanceHero(doc) {
@@ -78,12 +87,54 @@
         const t = tilt(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1);
         portrait.style.setProperty('--rx', t.rx.toFixed(2) + 'deg');
         portrait.style.setProperty('--ryt', t.ry.toFixed(2) + 'deg');
+        light(portrait, e);
+        portrait.style.setProperty('--lo', '1');
       });
       portrait.addEventListener('pointerleave', () => {
         portrait.style.removeProperty('--rx');
         portrait.style.removeProperty('--ryt');
+        portrait.style.removeProperty('--lo');
       });
     }
+  }
+
+  // Sets --lx/--ly (percent) on `el` from a pointer event, for the CSS light.
+  function light(el, e) {
+    const p = spot(e.clientX, e.clientY, el.getBoundingClientRect());
+    el.style.setProperty('--lx', p.x.toFixed(1) + '%');
+    el.style.setProperty('--ly', p.y.toFixed(1) + '%');
+  }
+
+  // Project cards: the light follows the pointer (CSS shows it only on hover).
+  function enhanceCards(doc) {
+    for (const card of doc.querySelectorAll('.card')) card.addEventListener('pointermove', (e) => light(card, e));
+  }
+
+  // Voice rings from the microphone on click or tap.
+  function enhanceRings(doc) {
+    const portrait = doc.querySelector('.portrait');
+    if (!portrait) return;
+    portrait.addEventListener('click', () => {
+      portrait.classList.remove('speak');
+      void portrait.offsetWidth; // restart the animation
+      portrait.classList.add('speak');
+    });
+  }
+
+  // Hobby tiles: play each scene when it scrolls into view (also when already on screen),
+  // and again on hover or tap. Without this, the scenes stay in their finished frame.
+  function enhanceTiles(doc) {
+    const tiles = [...doc.querySelectorAll('.tile')];
+    const play = (t) => { t.classList.remove('play'); void t.getBoundingClientRect(); t.classList.add('play'); };
+    for (const t of tiles) {
+      t.addEventListener('pointerenter', () => play(t));
+      t.addEventListener('click', () => play(t));
+    }
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { play(e.target); io.unobserve(e.target); }
+    }, { threshold: 0.6 });
+    for (const t of tiles) io.observe(t);
   }
 
   function enhanceScroll(doc) {
@@ -109,9 +160,9 @@
   if (typeof document !== 'undefined' && typeof matchMedia === 'function') {
     const calm = matchMedia('(prefers-reduced-motion: no-preference)').matches;
     const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (calm) enhanceScroll(document);
-    if (calm && fine) enhanceHero(document);
+    if (calm) { enhanceScroll(document); enhanceRings(document); enhanceTiles(document); }
+    if (calm && fine) { enhanceHero(document); enhanceCards(document); }
   }
 
-  if (typeof module !== 'undefined') module.exports = { ripple, tilt, dive };
+  if (typeof module !== 'undefined') module.exports = { ripple, tilt, dive, spot };
 })();

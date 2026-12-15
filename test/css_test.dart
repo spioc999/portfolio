@@ -9,9 +9,22 @@ void main() {
     expect(css, matches(RegExp(r'@media print[^\n]*\.pre\s*\{[^}]*opacity:\s*1')));
   });
 
-  test('hobby labels are never hidden off the tile', () {
-    final strip = RegExp(r'\.strip span[^{]*\{[^}]*\}').allMatches(css).map((m) => m[0]!).join('\n');
-    expect(strip, isNot(contains('translateY(100%)')));
+  test('the photo strip is gone', () {
+    expect(css, isNot(contains('.strip')));
+  });
+
+  test('hobby tile animations only exist where motion is allowed', () {
+    expect(css, contains('.tile.play'));
+    final outside = css.replaceAll(RegExp(r'@media \(prefers-reduced-motion: no-preference\) \{\n(?:  [^\n]*\n)*\}'), '');
+    expect(outside, isNot(contains('.tile.play')));
+  });
+
+  test('printing opens the collapsed company groups even without JavaScript', () {
+    expect(css, matches(RegExp(r'@media print[^\n]*\.co::details-content[^}]*content-visibility:\s*visible')));
+  });
+
+  test('the theme switch stays out of sight until the script marks it ready', () {
+    expect(css, matches(RegExp(r'\.switch\[data-pending\]\s*\{[^}]*visibility:\s*hidden')));
   });
 
   test('print uses light ink on white, not the dark theme', () {
@@ -27,9 +40,5 @@ void main() {
 
   test('the nav row fades at the edge on phones so a hidden link is hinted', () {
     expect(css, matches(RegExp(r'@media \(max-width: 879px\)\s*\{[^}]*\.links\s*\{[^}]*mask-image')));
-  });
-
-  test('the compact CV button padding for small screens beats the base rule', () {
-    expect(css, contains('.nav .button.compact { min-width: 0; padding: 8px 10px; }'));
   });
 }

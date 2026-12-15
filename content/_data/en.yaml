@@ -4,19 +4,18 @@ ui:
   # One paragraph per line. {firstName} and {age} are filled in by the
   # Birthday component.
   intro: |-
-    I'm {firstName}, {age}, from Sicily. I build Flutter apps and AI services at Alpian Technologies, after three roles at NTT Data.
-    I studied Computer Engineering in Milan and Intelligent Systems Engineering in Rome, and spent time in England and Dublin along the way. Outside work I play racket sports and basketball, and I play the trumpet.
+    I'm {firstName}, {age}, from Sicily. I build Flutter apps and AI services.
+    I studied Computer Engineering in Milan and Intelligent Systems Engineering in Rome, and spent time in England and Dublin along the way. Outside work I play padel, train functionally, travel and build LEGO sets.
   birthdayLine: "PS: Today it's my birthday, let's celebrate!🎉"
-  heroLine: I build Flutter apps for private digital banks and AI services with LLMs and Python.
-  downloadCv: Download my CV
+  headline: Senior Mobile Engineer | Intelligent Systems Engineering Alum
+  rolesCount: "{n} roles"
   viewMore: See more
   present: Present
   grade: "Grade: {grade}"
   repoLink: repo link
   otherExperiences: Other experiences
-  themeTooltip: Switch theme
-  languageLabel: IT
-  languageTooltip: "Switch language: Italian"
+  themeTooltip: Dark mode
+  languageMenu: Language
   footerBefore: "Created with "
   footerAfter: " by me"
   sections:
@@ -51,13 +50,10 @@ softSkills:
   determination: Determination
 
 hobbies:
-  racket: Sports with racket🎾
-  basketball: Basket🏀
-  gdmi: GDMI🔰
-  sea: Breathing sea air🌊
-  trumpet: Strumming with the trumpet🎺
-  travelling: Travelling🧭
-  lego: Building LEGO sets🔧
+  padel: Padel
+  travelling: Travelling
+  lego: LEGO
+  functionaltraining: Functional training
 
 projects:
   portfolio:
@@ -77,7 +73,9 @@ projects:
       fe: FE link
 
 experiences:
-  alpiantech:
+  senior:
+    role: Senior Mobile Engineer
+  mobilefrontend:
     role: Mobile Frontend Engineer | AI
     description: |-
       - Developed cross-platform mobile applications for private digital banks using Flutter.

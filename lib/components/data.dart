@@ -63,22 +63,35 @@ Component icon(String name) {
   return RawText(svg);
 }
 
-/// The first four hobbies as photo tiles, shown under the hero.
-Component hobbyStrip(Map profile, Map labels) => el('ul', classes: 'strip', children: [
-  for (final hobby in (profile['hobbies'] as List).take(4))
-    el('li', children: [
-      image((hobby as Map)['image'] as String, '', 160),
+/// One tile per hobby: a small inline SVG scene (`web/icons/hobbies/<id>.svg`) that
+/// `motion.js` plays when it scrolls into view, and the label. Static without JavaScript.
+Component hobbyTiles(Map profile, Map labels) => el('ul', classes: 'tiles', children: [
+  for (final hobby in profile['hobbies'] as List)
+    el('li', classes: 'tile', children: [
+      RawText(File('web/icons/hobbies/${(hobby as Map)['id']}.svg').readAsStringSync().trim()),
       el('span', children: [txt(labels[hobby['id']] as String)]),
     ]),
 ]);
 
 /// `<img>` with a fixed square size, so the layout does not shift while it loads.
-Component image(String src, String alt, int size, {bool lazy = true, String? priority, String? classes}) => el(
+/// [srcset] and [sizes] let small screens fetch a smaller file.
+Component image(
+  String src,
+  String alt,
+  int size, {
+  bool lazy = true,
+  String? priority,
+  String? classes,
+  String? srcset,
+  String? sizes,
+}) => el(
   'img',
   classes: classes,
   attrs: {
     'src': src,
     'alt': alt,
+    if (srcset != null) 'srcset': srcset,
+    if (sizes != null) 'sizes': sizes,
     'width': '$size',
     'height': '$size',
     if (lazy) 'loading': 'lazy',

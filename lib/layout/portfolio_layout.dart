@@ -29,6 +29,26 @@ Component _letters(String word, int offset) => el('span', classes: 'letters', at
     if (word[i] == ' ') txt(' ') else el('i', classes: 'ch', attrs: {'style': '--i:${offset + i}'}, children: [txt(word[i])]),
 ]);
 
+/// The language menu: a `<details>` with two real links, so it works without JavaScript.
+/// `theme.js` closes it on Escape and on a click outside. The page language is the one shown.
+Component _languageMenu(String lang, String label) {
+  const languages = [('en', 'English', '/'), ('it', 'Italiano', '/it/')];
+  return el('details', classes: 'lang-menu', children: [
+    el('summary', attrs: {'aria-label': '$label: ${lang.toUpperCase()}'}, children: [txt(lang.toUpperCase())]),
+    el('ul', children: [
+      for (final (code, name, href) in languages)
+        el('li', children: [
+          el('a', attrs: {
+            'href': href,
+            'hreflang': code,
+            'lang': code,
+            if (code == lang) 'aria-current': 'true',
+          }, children: [txt(name)]),
+        ]),
+    ]),
+  ]);
+}
+
 class PortfolioLayout extends PageLayoutBase {
   const PortfolioLayout();
 
@@ -73,15 +93,14 @@ class PortfolioLayout extends PageLayoutBase {
 
   @override
   Component buildBody(Page page, Component child) {
-    final alternate = page.data.page['alternate'] as String;
     final lang = page.data.page['lang'] as String;
     final profile = page.data['profile'] as Map;
     final t = page.data[lang] as Map;
     final ui = t['ui'] as Map;
     final sections = ui['sections'] as Map;
     final builtWith = profile['builtWith'] as Map;
+    final photo = profile['photo'] as Map;
 
-    final cv = profile['cv'] as String;
     final contacts = [
       for (final contact in profile['contacts'] as List)
         el('li', children: [
@@ -95,28 +114,29 @@ class PortfolioLayout extends PageLayoutBase {
     ];
 
     return Component.fragment([
-      el('header', classes: 'nav', attrs: {'id': 'top'}, children: [
-        el('a', classes: 'logo', attrs: {'href': '#top', 'aria-label': profile['initials'] as String}, children: [txt(profile['initials'] as String)]),
+      el('header', classes: 'nav', children: [
+        // `#` alone scrolls to the top; the old `#top` pointed at this sticky bar, which is already in view.
+        el('a', classes: 'logo', attrs: {'href': '#', 'aria-label': profile['initials'] as String}, children: [txt(profile['initials'] as String)]),
         el('nav', classes: 'links', attrs: {'aria-label': 'Sections'}, children: [
-          for (final id in ['experience', 'projects', 'skills', 'about'])
+          for (final id in ['about', 'experience', 'projects', 'skills'])
             el('a', attrs: {'href': '#$id'}, children: [txt(sections[id] as String)]),
         ]),
         el('div', classes: 'tools', children: [
-          el('a', classes: 'lang', attrs: {
-            'href': alternate,
-            'hreflang': lang == 'it' ? 'en' : 'it',
-            'title': ui['languageTooltip'] as String,
-          }, children: [txt(ui['languageLabel'] as String)]),
-          el('button', classes: 'theme', attrs: {
+          _languageMenu(lang, ui['languageMenu'] as String),
+          // A switch: checked means dark. Hidden (but keeping its space) until theme.js sets the state.
+          el('button', classes: 'switch', attrs: {
             'id': 'theme-toggle',
             'type': 'button',
-            'title': ui['themeTooltip'] as String,
+            'role': 'switch',
+            'aria-checked': 'true',
             'aria-label': ui['themeTooltip'] as String,
+            'data-pending': '',
           }, children: [
-            el('span', classes: 'icon-dark', children: [icon('dark_mode')]),
-            el('span', classes: 'icon-light', children: [icon('light_mode')]),
+            el('span', classes: 'knob', children: [
+              el('span', classes: 'icon-dark', children: [icon('dark_mode')]),
+              el('span', classes: 'icon-light', children: [icon('light_mode')]),
+            ]),
           ]),
-          extLink(cv, [icon('download'), el('span', classes: 'label', children: [txt(ui['downloadCv'] as String)])], classes: 'button compact'),
         ]),
       ]),
       el('section', classes: 'hero', children: [
@@ -128,25 +148,29 @@ class PortfolioLayout extends PageLayoutBase {
                 _letters(word, offset),
               ]),
           ]),
-          el('p', classes: 'hero-role', children: [txt(profile['role'] as String)]),
-          el('p', classes: 'hero-line', children: [txt(ui['heroLine'] as String)]),
+          el('p', classes: 'hero-role', children: [txt(ui['headline'] as String)]),
           el('ul', classes: 'contacts', children: contacts),
         ]),
         el('div', classes: 'portrait', children: [
-          for (var i = 0; i < (profile['photos'] as List).length; i++)
-            image(
-              (profile['photos'] as List)[i] as String,
-              i == 0 ? '${profile['firstName']} ${profile['lastName']}' : '',
-              264,
-              lazy: i != 0,
-              priority: i == 0 ? 'high' : 'low',
-            ),
+          image(
+            photo['src'] as String,
+            '${profile['firstName']} ${profile['lastName']}',
+            260,
+            lazy: false,
+            priority: 'high',
+            srcset: '${photo['small']} 512w, ${photo['src']} 1024w',
+            sizes: '(min-width: 760px) 260px, 240px',
+          ),
+          // Decorative: the light follows the pointer; the rings leave the microphone on click.
+          el('span', classes: 'spot', attrs: {'aria-hidden': 'true'}),
+          el('span', classes: 'rings', attrs: {'aria-hidden': 'true'}, children: [
+            for (var i = 0; i < 3; i++) el('i', classes: 'ring', attrs: {'style': '--d:${i * 180}ms'}),
+          ]),
         ]),
       ]),
       el('main', children: [child]),
       el('footer', children: [
         el('ul', classes: 'contacts', children: contacts),
-        extLink(cv, [icon('download'), el('span', children: [txt(ui['downloadCv'] as String)])], classes: 'footer-cv'),
         el('p', children: [
           txt(ui['footerBefore'] as String),
           extLink(builtWith['url'] as String, [txt(builtWith['name'] as String)]),

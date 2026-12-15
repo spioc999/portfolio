@@ -20,6 +20,10 @@ void main() {
   final en = load('en') as Map;
   final it = load('it') as Map;
   final profile = load('profile') as Map;
+  final roles = [
+    for (final company in profile['experiences'] as List)
+      for (final role in (company as Map)['roles'] as List) {...(role as Map), 'company': company['id']},
+  ];
 
   test('en and it have the same key paths', () {
     final e = keyPaths(en), i = keyPaths(it);
@@ -36,7 +40,6 @@ void main() {
           'softSkills',
           'hobbies',
           'projects',
-          'experiences',
           'otherExperiences',
           'educations',
         ]) {
@@ -45,15 +48,26 @@ void main() {
         }
       });
 
+      test('experiences have text for every role of every company', () {
+        final ids = {for (final c in roles) c['id']};
+        expect(section('experiences').keys.toSet(), ids);
+        // Only roles may leave out a description (the newest role has none yet).
+        for (final id in ids) {
+          expect((section('experiences')[id] as Map)['role'], isA<String>(), reason: '$id.role');
+        }
+      });
+
       test('localities, working types and project links exist', () {
         final places = section('places').keys.toSet();
         final types = section('workingType').keys.toSet();
-        for (final list in ['experiences', 'otherExperiences']) {
-          for (final item in profile[list] as List) {
-            final m = item as Map;
-            expect(places, contains(m['locality']), reason: '${m['id']}.locality');
-            if (m['workingType'] != null) {
-              expect(types, contains(m['workingType']), reason: '${m['id']}.workingType');
+        for (final items in [roles, profile['otherExperiences'] as List]) {
+          {
+            for (final item in items) {
+              final m = item as Map;
+              expect(places, contains(m['locality']), reason: '${m['id']}.locality');
+              if (m['workingType'] != null) {
+                expect(types, contains(m['workingType']), reason: '${m['id']}.workingType');
+              }
             }
           }
         }
