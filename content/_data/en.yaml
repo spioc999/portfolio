@@ -5,10 +5,9 @@ ui:
   # Birthday component.
   intro: |-
     I'm {firstName}, {age}, born in Sicily. Technology, sports and music have been my passions since I was a child.
-    Flutter and Dart are the technologies I mainly use today, to build apps. I also like to explore and learn new tools.
+    Today I mainly use Flutter and Dart to build mobile apps, and I have an academic background in AI. I'm always keen to explore and learn new tools.
     Experiences abroad have been very important, enriching my culture and helping me grow.
   birthdayLine: "PS: Today it's my birthday, let's celebrate!🎉"
-  tagline: Senior Mobile Engineer with an academic background in AI.
   mapLink: Open in Maps
   where:
     current: { label: Lives in, name: Parma }

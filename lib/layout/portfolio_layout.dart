@@ -164,7 +164,6 @@ class PortfolioLayout extends PageLayoutBase {
                 _letters(word, offset),
               ]),
           ]),
-          el('p', classes: 'tagline', children: [txt(ui['tagline'] as String)]),
           el('ul', classes: 'places', children: [
             for (final place in profile['locations'] as List)
               _place(place as Map, ui['where'][place['id']] as Map, ui['mapLink'] as String, comma: lang == 'it'),
