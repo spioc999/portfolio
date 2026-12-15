@@ -166,54 +166,49 @@ class Experiences extends _Section {
   Component render(Ctx c) {
     final companies = c.profile['experiences'] as List;
     return el('div', classes: 'entries block', children: [
-      // The newest company starts open; the others open on click (and all open for print).
-      for (var i = 0; i < companies.length; i++) _company(c, companies[i] as Map, open: i == 0),
+      for (final company in companies) _company(c, company as Map),
       el('h3', classes: 'group-title other', children: [txt(c.ui['otherExperiences'] as String)]),
       ..._otherItems(c),
     ]);
   }
 
-  Component _company(Ctx c, Map company, {required bool open}) {
+  Component _company(Ctx c, Map company) {
     final texts = c.t['experiences'] as Map;
-    final places = c.t['places'] as Map;
-    final types = c.t['workingType'] as Map;
     final roles = company['roles'] as List;
     // Roles are newest first: the span runs from the oldest start to the newest end.
     final start = (roles.last as Map)['start'] as String;
     final end = (roles.first as Map)['end'] as String?;
-    return el('details', classes: 'co', attrs: {if (open) 'open': ''}, children: [
-      el('summary', children: [
+    return el('div', classes: 'co', children: [
+      el('div', classes: 'co-top', children: [
         image(company['logo'] as String, '', 54, classes: 'org-logo'),
-        el('span', classes: 'co-head', children: [
-          el('span', classes: 'co-name', children: [txt(company['company'] as String)]),
-          el('span', classes: 'co-span', children: [
+        el('div', classes: 'co-head', children: [
+          el('h3', classes: 'co-name', children: [extLink(company['companyUrl'] as String, [txt(company['company'] as String)])]),
+          el('p', classes: 'co-span', children: [
             _period(c, start, end),
             if (roles.length > 1) txt(' · ${(c.ui['rolesCount'] as String).replaceAll('{n}', '${roles.length}')}'),
           ]),
         ]),
       ]),
       el('div', classes: 'co-roles', children: [
-        el('p', classes: 'company', children: [
-          extLink(company['companyUrl'] as String, [txt('${Uri.parse(company['companyUrl'] as String).host} ↗')]),
-        ]),
         for (final role in roles)
           _entry(
             period: _period(c, (role as Map)['start'] as String, role['end'] as String?),
             title: (texts[role['id']] as Map)['role'] as String,
-            meta: [
-              places[role['locality']] as String,
-              if (role['workingType'] != null) types[role['workingType']] as String,
-            ],
+            meta: _meta(c, role),
             description: (texts[role['id']] as Map)['description'] as String?,
           ),
       ]),
     ]);
   }
 
+  /// Place (when given) and working type, as `Rome - Hybrid`.
+  List<String> _meta(Ctx c, Map e) => [
+    if (e['locality'] != null) (c.t['places'] as Map)[e['locality']] as String,
+    if (e['workingType'] != null) (c.t['workingType'] as Map)[e['workingType']] as String,
+  ];
+
   List<Component> _otherItems(Ctx c) {
     final texts = c.t['otherExperiences'] as Map;
-    final places = c.t['places'] as Map;
-    final types = c.t['workingType'] as Map;
     return [
       for (final e in c.profile['otherExperiences'] as List)
         _entry(
@@ -221,10 +216,7 @@ class Experiences extends _Section {
           logo: e['logo'] as String,
           title: (texts[e['id']] as Map)['role'] as String,
           subtitle: companyLine(e['companyUrl'] as String, e['company'] as String),
-          meta: [
-            places[e['locality']] as String,
-            if (e['workingType'] != null) types[e['workingType']] as String,
-          ],
+          meta: _meta(c, e),
           description: (texts[e['id']] as Map)['description'] as String?,
         ),
     ];

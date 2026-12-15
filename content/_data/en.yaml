@@ -4,10 +4,11 @@ ui:
   # One paragraph per line. {firstName} and {age} are filled in by the
   # Birthday component.
   intro: |-
-    I'm {firstName}, {age}, from Sicily. I build Flutter apps and AI services.
-    I studied Computer Engineering in Milan and Intelligent Systems Engineering in Rome, and spent time in England and Dublin along the way. Outside work I play padel, train functionally, travel and build LEGO sets.
+    I'm {firstName}, {age}, from Sicily, with a Master's degree in Intelligent Systems Engineering.
+    Before that I studied Computer Engineering in Milan, and I spent time in England and Dublin along the way. Outside work I play padel, train functionally, travel and build LEGO sets.
   birthdayLine: "PS: Today it's my birthday, let's celebrate!🎉"
   headline: Senior Mobile Engineer | Intelligent Systems Engineering Alum
+  based: Based in Parma
   rolesCount: "{n} roles"
   viewMore: See more
   present: Present

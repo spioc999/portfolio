@@ -24,12 +24,3 @@ if (menu) {
   });
   document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
 }
-
-// Printing: open every company group, and put back the ones that were closed afterwards.
-// (print CSS also shows them where the browser supports ::details-content.)
-let closed = [];
-window.addEventListener('beforeprint', () => {
-  closed = [...document.querySelectorAll('details.co:not([open])')];
-  for (const d of closed) d.open = true;
-});
-window.addEventListener('afterprint', () => { for (const d of closed) d.open = false; closed = []; });

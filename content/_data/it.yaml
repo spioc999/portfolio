@@ -4,10 +4,11 @@ ui:
   # Un paragrafo per riga. {firstName} e {age} sono riempiti dal componente
   # Birthday.
   intro: |-
-    Sono {firstName}, ho {age} anni e vengo dalla Sicilia. Sviluppo app Flutter e servizi AI.
-    Ho studiato Ingegneria Informatica a Milano e Ingegneria dei Sistemi Intelligenti a Roma, con periodi in Inghilterra e a Dublino. Fuori dal lavoro gioco a padel, faccio allenamento funzionale, viaggio e costruisco set LEGO.
+    Sono {firstName}, ho {age} anni e vengo dalla Sicilia, con una laurea magistrale in Ingegneria dei Sistemi Intelligenti.
+    Prima ho studiato Ingegneria Informatica a Milano e ho trascorso periodi in Inghilterra e a Dublino. Fuori dal lavoro gioco a padel, faccio allenamento funzionale, viaggio e costruisco set LEGO.
   birthdayLine: "PS: Oggi è il mio compleanno, festeggiamo!🎉"
   headline: Senior Mobile Engineer | Laureato in Ingegneria dei Sistemi Intelligenti
+  based: Di base a Parma
   rolesCount: "{n} ruoli"
   viewMore: Vedi di più
   present: Presente

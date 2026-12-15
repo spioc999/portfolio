@@ -64,7 +64,7 @@ void main() {
           {
             for (final item in items) {
               final m = item as Map;
-              expect(places, contains(m['locality']), reason: '${m['id']}.locality');
+              if (m['locality'] != null) expect(places, contains(m['locality']), reason: '${m['id']}.locality');
               if (m['workingType'] != null) {
                 expect(types, contains(m['workingType']), reason: '${m['id']}.workingType');
               }

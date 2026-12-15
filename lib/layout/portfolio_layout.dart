@@ -94,6 +94,8 @@ class PortfolioLayout extends PageLayoutBase {
   @override
   Component buildBody(Page page, Component child) {
     final lang = page.data.page['lang'] as String;
+    // The page has <base href="/">, so a bare #id would resolve against the English page.
+    final self = page.url.endsWith('/') ? page.url : '${page.url}/';
     final profile = page.data['profile'] as Map;
     final t = page.data[lang] as Map;
     final ui = t['ui'] as Map;
@@ -116,10 +118,10 @@ class PortfolioLayout extends PageLayoutBase {
     return Component.fragment([
       el('header', classes: 'nav', children: [
         // `#` alone scrolls to the top; the old `#top` pointed at this sticky bar, which is already in view.
-        el('a', classes: 'logo', attrs: {'href': '#', 'aria-label': profile['initials'] as String}, children: [txt(profile['initials'] as String)]),
+        el('a', classes: 'logo', attrs: {'href': '$self#', 'aria-label': profile['initials'] as String}, children: [txt(profile['initials'] as String)]),
         el('nav', classes: 'links', attrs: {'aria-label': 'Sections'}, children: [
-          for (final id in ['about', 'experience', 'projects', 'skills'])
-            el('a', attrs: {'href': '#$id'}, children: [txt(sections[id] as String)]),
+          for (final id in ['about', 'experience', 'projects', 'skills', 'education'])
+            el('a', attrs: {'href': '$self#$id'}, children: [txt(sections[id] as String)]),
         ]),
         el('div', classes: 'tools', children: [
           _languageMenu(lang, ui['languageMenu'] as String),
@@ -149,6 +151,7 @@ class PortfolioLayout extends PageLayoutBase {
               ]),
           ]),
           el('p', classes: 'hero-role', children: [txt(ui['headline'] as String)]),
+          el('p', classes: 'hero-base', children: [txt(ui['based'] as String)]),
           el('ul', classes: 'contacts', children: contacts),
         ]),
         el('div', classes: 'portrait', children: [

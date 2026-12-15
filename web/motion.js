@@ -105,9 +105,9 @@
     el.style.setProperty('--ly', p.y.toFixed(1) + '%');
   }
 
-  // Project cards: the light follows the pointer (CSS shows it only on hover).
+  // Cards, chips and hobby tiles: the light follows the pointer (CSS shows it only on hover).
   function enhanceCards(doc) {
-    for (const card of doc.querySelectorAll('.card')) card.addEventListener('pointermove', (e) => light(card, e));
+    for (const card of doc.querySelectorAll('.card, .chip, .tile')) card.addEventListener('pointermove', (e) => light(card, e));
   }
 
   // Voice rings from the microphone on click or tap.

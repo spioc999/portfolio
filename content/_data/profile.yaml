@@ -73,16 +73,16 @@ certifications:
   - { label: "TOEFL iBT (88/120 - B2)", icon: language }
   - { label: "ITN CCNA1 - Cisco", icon: cisco }
 
-# Companies, newest first; roles newest first. `locality` is a key of `places` in the
+# Companies, newest first; roles newest first. `locality` (optional) is a key of `places` in the
 # locale files. Role text is keyed by the role `id`.
 experiences:
-  - id: alpiantech
-    company: Alpian Technologies
-    companyUrl: https://www.alpiantech.com/
-    logo: /images/experience_alpiantech.webp
+  - id: alpian
+    company: Alpian
+    companyUrl: https://www.alpian.com/
+    logo: /images/experience_alpian.webp
     roles:
-      - { id: senior, start: "2026-05", end: null, workingType: remote, locality: rome }
-      - { id: mobilefrontend, start: "2022-11", end: "2026-05", workingType: remote, locality: rome }
+      - { id: senior, start: "2026-05", end: null, workingType: remote }
+      - { id: mobilefrontend, start: "2022-11", end: "2026-05", workingType: remote }
   - id: nttdata
     company: NTT Data
     companyUrl: https://it.nttdata.com/

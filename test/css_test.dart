@@ -19,10 +19,6 @@ void main() {
     expect(outside, isNot(contains('.tile.play')));
   });
 
-  test('printing opens the collapsed company groups even without JavaScript', () {
-    expect(css, matches(RegExp(r'@media print[^\n]*\.co::details-content[^}]*content-visibility:\s*visible')));
-  });
-
   test('the theme switch stays out of sight until the script marks it ready', () {
     expect(css, matches(RegExp(r'\.switch\[data-pending\]\s*\{[^}]*visibility:\s*hidden')));
   });
