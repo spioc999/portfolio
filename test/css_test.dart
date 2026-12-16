@@ -9,6 +9,16 @@ void main() {
     expect(css, matches(RegExp(r'@media print[^\n]*\.pre\s*\{[^}]*opacity:\s*1')));
   });
 
+  // A stray brace makes the browser silently drop the rule after it.
+  test('braces are balanced', () {
+    var depth = 0;
+    for (final brace in RegExp('[{}]').allMatches(css)) {
+      depth += brace[0] == '{' ? 1 : -1;
+      expect(depth, isNonNegative, reason: 'extra } at offset ${brace.start}');
+    }
+    expect(depth, 0);
+  });
+
   test('the photo strip is gone', () {
     expect(css, isNot(contains('.strip')));
   });

@@ -1,7 +1,7 @@
 name: spioc_portfolio
 description: "Simone Pio's portfolio website"
 publish_to: 'none'
-version: 3.2.0
+version: 3.3.0
 
 environment:
   # Stable Jaspr 0.23 does not resolve on Dart 3.14 or later (its `jaspr_builder`
