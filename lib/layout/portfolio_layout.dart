@@ -111,7 +111,7 @@ class PortfolioLayout extends PageLayoutBase {
             'href': (contact as Map)['url'] as String,
             'target': '_blank',
             'rel': 'me noopener',
-            'aria-label': contact['id'] as String,
+            'aria-label': contact['name'] as String,
           }, children: [icon(contact['icon'] as String)]),
         ]),
     ];
@@ -121,8 +121,8 @@ class PortfolioLayout extends PageLayoutBase {
       el('div', classes: 'backlight', attrs: {'aria-hidden': 'true'}),
       el('header', classes: 'nav', children: [
         // `#` alone scrolls to the top; the old `#top` pointed at this sticky bar, which is already in view.
-        el('a', classes: 'logo', attrs: {'href': '$self#', 'aria-label': profile['initials'] as String}, children: [txt(profile['initials'] as String)]),
-        el('nav', classes: 'links', attrs: {'aria-label': 'Sections'}, children: [
+        el('a', classes: 'logo', attrs: {'href': '$self#', 'aria-label': '${profile['initials']} - ${profile['firstName']} ${profile['lastName']}'}, children: [txt(profile['initials'] as String)]),
+        el('nav', classes: 'links', attrs: {'aria-label': ui['navLabel'] as String}, children: [
           for (final id in ['about', 'experience', 'projects', 'skills', 'education'])
             el('a', attrs: {'href': '$self#$id'}, children: [txt(sections[id] as String)]),
         ]),

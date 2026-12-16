@@ -20,7 +20,7 @@
 
 /* Type scale and spacing (mobile first; values from the Flutter theme) */
 :root {
-  --headline: 30px; --title: 21px; --body: 15px; --label: 11px;
+  --headline: 30px; --title: 21px; --body: 15px; --label: 12px;
   --pad-x: 24px; --gap: 32px;
   --card: color-mix(in srgb, var(--panel) 88%, transparent);
 }
@@ -76,13 +76,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .links a { padding: 4px 6px; border-radius: 4px; color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .links a:focus-visible { outline-offset: -2px; }
 /* The section being read (motion.js). Inset, so the scrolling row cannot clip it. */
-.links a[aria-current] { color: var(--fg); box-shadow: inset 0 -3px 0 var(--accent); }
+.links a[aria-current] { color: var(--fg); box-shadow: inset 0 -3px 0 var(--mark); }
+/* Square corners: rounded ones smear the inset bar up the sides on 1x screens. */
+.links a[aria-current]:not(:hover) { border-radius: 0; }
 .tools { margin-left: auto; display: flex; align-items: center; gap: 12px; }
 /* Language: one link to the other one */
-.lang-link { display: flex; align-items: center; height: 32px; padding: 0 10px; border: 1px solid var(--panel); border-radius: 8px; color: var(--muted); font-size: 13px; font-weight: 700; text-decoration: none; }
+.lang-link { display: flex; align-items: center; height: 32px; padding: 0 10px; border: 1px solid color-mix(in srgb, var(--muted) 45%, transparent); border-radius: 8px; color: var(--muted); font-size: 13px; font-weight: 700; text-decoration: none; }
 
 /* Theme switch: checked (knob on the right, moon) is dark */
-.switch { position: relative; width: 52px; height: 30px; padding: 0; border: 1px solid var(--panel); border-radius: 15px; background: var(--panel); color: var(--on-mark); }
+.switch { position: relative; width: 52px; height: 30px; padding: 0; border: 1px solid color-mix(in srgb, var(--muted) 45%, transparent); border-radius: 15px; background: var(--panel); color: var(--on-mark); }
 .switch[data-pending] { visibility: hidden; }
 .switch:hover { border-color: var(--mark); }
 .knob { position: absolute; top: 2px; left: 2px; line-height: 0; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--mark); transform: translateX(22px); transition: transform .25s cubic-bezier(.2, .8, .2, 1); }

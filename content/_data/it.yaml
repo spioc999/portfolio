@@ -6,7 +6,7 @@ ui:
   intro: |-
     Ciao 👋, sono {firstName}, ho {age} anni e sono nato in Sicilia. Tecnologia, sport e musica mi appassionano fin da bambino.
     Oggi uso principalmente Flutter e Dart per realizzare app mobile, e ho una laurea magistrale in Ingegneria dei Sistemi Intelligenti, con un focus sull'AI. Mi piace provare nuovi strumenti e continuare a imparare.
-    Vivere all'estero mi ha fatto crescere e migliorare il mio inglese.
+    Vivere all'estero mi ha fatto crescere e mi ha permesso di migliorare l'inglese.
   tagline: Senior Mobile Engineer
   birthdayLine: "Oggi è il mio compleanno, festeggiamo!"
   mapLink: Apri in Maps
@@ -19,6 +19,7 @@ ui:
   grade: "Voto: {grade}"
   repoLink: link della repo
   otherExperiences: Altre esperienze
+  navLabel: Sezioni
   themeTooltip: Tema scuro
   footerBefore: "Realizzato con "
   footerAfter: " da me 💙"
@@ -86,21 +87,21 @@ experiences:
   senior:
     role: Senior Mobile Software Engineer
     description: |-
-      - Sviluppo ed estendo app Flutter per banche digitali private, integrando funzionalità regolamentate.
+      - Sviluppo e amplio app Flutter per banche digitali private, integrando funzionalità regolamentate.
       - Contribuisco a un'architettura mobile testabile e scalabile e all'adozione dell'AI nel nostro ciclo di sviluppo.
-      - Gestisco il flusso di rilascio e automatizzo le integrazioni di terze parti.
+      - Gestisco il flusso di rilascio e automatizzo alcune delle nostre integrazioni con servizi esterni.
   mobilefrontend:
     role: Mobile Software Engineer
     description: |-
       - Ho sviluppato app mobile in Flutter per banche digitali private, da quelle di solo onboarding alle app bancarie complete.
       - Ho contribuito alla definizione di una nuova architettura mobile modulare.
-      - Ho realizzato un chatbot RAG end-to-end, integrato con un servizio LLM di prima generazione.
+      - Ho realizzato end-to-end un chatbot RAG sui primi servizi di GenAI, dal chunking alla context window.
   nttdata_digital:
     role: Digital Engineer
     description: |-
       - Ho sviluppato in Flutter un'app multipiattaforma per l'e-mobility, seguendone i rilasci e i problemi in produzione.
       - Ho mantenuto un'app di smart city in Xamarin e app Android native per i servizi postali.
-      - Ho partecipato a *"Smart Alliance"*, progetto di ELIS e NTT Data sui nuovi modi di lavorare, lavorando da Trapani.
+      - Ho partecipato a *"Smart Alliance"*, progetto di ELIS e NTT Data sui nuovi modi di lavorare, con base a Trapani.
   nttdata_mobile_intern:
     role: Junior Mobile Developer
     description: |-
@@ -125,13 +126,13 @@ educations:
     institute: Università Campus Bio-Medico di Roma
     grade: 110/110 e lode, con menzione alla carriera accademica
     description: |-
-      Il corso copre intelligenza artificiale, cybersecurity, statistica, ottimizzazione matematica e architetture di sistemi distribuiti.
+      Il corso ha coperto intelligenza artificiale, cybersecurity, statistica, ottimizzazione matematica e architetture di sistemi distribuiti.
 
       Tesi: *"Securing the Federated Learning: A novel framework through Zero-Knowledge Proof and Homomorphic Encryption"*
   elis:
     degree: Digital Engineering Program
     institute: ELIS - Digital University
-    description: Programma triennale che unisce studio accademico ed esperienza lavorativa nelle aziende del consorzio ELIS.
+    description: Programma triennale che ha unito la laurea al Politecnico di Milano e l'esperienza lavorativa nelle aziende del consorzio ELIS.
   polimi:
     degree: Laurea Triennale in Ingegneria Informatica
     institute: Politecnico di Milano

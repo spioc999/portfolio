@@ -18,7 +18,8 @@ ui:
   present: Present
   grade: "Grade: {grade}"
   repoLink: repo link
-  otherExperiences: Other experiences
+  otherExperiences: Other experience
+  navLabel: Sections
   themeTooltip: Dark mode
   footerBefore: "Created with "
   footerAfter: " by me 💙"
@@ -88,19 +89,19 @@ experiences:
     description: |-
       - Build and expand Flutter apps for private digital banks, integrating regulated features.
       - Contribute to a testable, scalable mobile architecture and to the adoption of AI in our development lifecycle.
-      - Manage the release flow and automate third-party integrations.
+      - Manage the release flow and automate some of our integrations with external services.
   mobilefrontend:
     role: Mobile Software Engineer
     description: |-
-      - Built mobile apps for private digital banks with Flutter, from onboarding only to full banking apps.
+      - Built mobile apps for private digital banks with Flutter, from onboarding-only apps to full banking apps.
       - Contributed to the definition of a new modular mobile architecture.
-      - Built a RAG chatbot end to end, integrated with an early LLM service.
+      - Built a RAG chatbot end to end on early GenAI services, from chunking to context window.
   nttdata_digital:
     role: Digital Engineer
     description: |-
       - Built a cross-platform e-mobility app with Flutter and handled its releases and production issues.
       - Maintained a Xamarin smart city app and native Android postal service apps.
-      - Joined *"Smart Alliance"*, an ELIS and NTT Data project on new ways of working, working from Trapani.
+      - Joined *"Smart Alliance"*, an ELIS and NTT Data project on new ways of working, based in Trapani.
   nttdata_mobile_intern:
     role: Junior Mobile Developer
     description: |-
@@ -131,7 +132,7 @@ educations:
   elis:
     degree: Digital Engineering Program
     institute: ELIS - Digital University
-    description: A three-year program that combines academic study with work experience at companies of the ELIS consortium.
+    description: A three-year program that combined the Politecnico di Milano degree with work experience at companies of the ELIS consortium.
   polimi:
     degree: Bachelor's degree in Computer Engineering
     institute: Politecnico di Milano
@@ -150,4 +151,4 @@ educations:
     degree: High School Diploma
     institute: Technical High School "L. Da Vinci"
     grade: 100/100 cum laude
-    description: Listed in the Italian *"Albo Nazionale delle Eccellenze"* (National Register of Excellences).
+    description: Listed in the Italian *"Albo Nazionale delle Eccellenze"* (National Register of Excellence).
