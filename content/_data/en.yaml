@@ -88,18 +88,18 @@ experiences:
     role: Senior Mobile Software Engineer
     description: |-
       - Build and expand Flutter apps for private digital banks, integrating regulated features.
-      - Contribute to evolving our testable, scalable mobile architecture and to the adoption of AI in our development lifecycle.
+      - Contribute to evolving the modular mobile architecture and to the adoption of AI in the development lifecycle.
       - Manage the release flow and take part in automating integrations with external services.
   mobilefrontend:
     role: Mobile Software Engineer
     description: |-
-      - Built mobile apps for private digital banks with Flutter, from onboarding-only apps to full banking apps.
+      - Built Flutter apps for private digital banks, from onboarding-only apps to full banking apps.
       - Contributed to the definition of a new modular mobile architecture.
       - Built a RAG chatbot end to end on early GenAI services, from chunking to the context window.
   nttdata_digital:
     role: Digital Engineer
     description: |-
-      - Built a cross-platform e-mobility app with Flutter and handled its releases and production issues.
+      - Built a cross-platform Flutter app for e-mobility, handling its releases and production issues.
       - Maintained a Xamarin smart city app and native Android postal service apps.
       - Joined *"Smart Alliance"*, an ELIS and NTT Data project on new ways of working, based in Trapani.
   nttdata_mobile_intern:

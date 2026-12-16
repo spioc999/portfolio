@@ -32,7 +32,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html, .links { scroll-behavior: smooth; }
 body {
   margin: 0; color: var(--fg);
   /* --dive (0 to 1) is set by motion.js while scrolling; unset means no dive. */
@@ -97,7 +97,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .icon-light { display: none !important; }
 :root[data-theme="light"] .icon-dark { display: none !important; }
 :root[data-theme="light"] .icon-light { display: grid !important; }
-@media (max-width: 879px) { .links { order: 3; width: 100%; gap: 6px; mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); } }
+@media (max-width: 879px) { .links { order: 3; width: 100%; gap: 6px; padding-right: 28px; mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); } }
 
 /* Hero */
 .hero { display: grid; gap: 32px; align-items: center; padding: clamp(40px, 9vh, 88px) var(--pad-x) clamp(24px, 4vh, 40px); }
@@ -405,6 +405,6 @@ footer { display: flex; flex-direction: column; align-items: flex-start; gap: 14
 footer .contacts { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html, .links { scroll-behavior: auto; }
   .ch { animation: none; }
 }
