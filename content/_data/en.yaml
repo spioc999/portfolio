@@ -87,8 +87,8 @@ experiences:
   senior:
     role: Senior Mobile Software Engineer
     description: |-
-      - Keep building mobile apps for private digital banks with Flutter, integrating investments and other regulated features.
-      - Help shape how the architecture evolves, with AI integrated into our development lifecycle.
+      - Build and expand Flutter apps for private digital banks, integrating regulated features.
+      - Contribute to the evolution of a testable, scalable mobile architecture and to the adoption of AI in our development lifecycle.
       - Manage the release flow and automate third-party integrations.
   mobilefrontend:
     role: Mobile Software Engineer

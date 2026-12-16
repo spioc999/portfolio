@@ -3,9 +3,8 @@
 
 /* Themes. Dark is the default. The inline script in <head> sets data-theme from the saved
    choice; light is reached only through the toggle. --mark is the primary colour (cobalt) and is
-   safe as text; --accent is bright amber with dark
-   text on it in the dark theme, and a burnt amber that is safe as text (white on it) in the light theme. --deep is where the
-   scroll dive ends. */
+   safe as text; --accent is the same bright amber with dark text on it in both themes. --accent-ink is
+   the amber that is safe as text: burnt in the light theme. --deep is where the scroll dive ends. */
 :root {
   --bg: #0a0d14; --panel: #121826; --fg: #e8ecf5; --muted: #a9b3c9;
   --accent: #ffb020; --accent-ink: #ffb020; --on-accent: #141a2b; --mark: #6c86ff; --on-mark: #0a0d14; --deep: #05070c;
@@ -13,8 +12,8 @@
   color-scheme: dark;
 }
 :root[data-theme="light"] {
-  --bg: #f8f9fb; --panel: #e3e8f2; --fg: #141a2b; --muted: #4a5570;
-  --accent: #a04f00; --accent-ink: #a04f00; --on-accent: #ffffff; --mark: #2f4bff; --on-mark: #ffffff; --deep: #e3e8f3;
+  --bg: #d8dee9; --panel: #e6eaf2; --fg: #141a2b; --muted: #4a5570;
+  --accent: #ffb020; --accent-ink: #8a4400; --on-accent: #141a2b; --mark: #2038d8; --on-mark: #ffffff; --deep: #ced5e3;
   --line: rgb(20 26 43 / .16);
   color-scheme: light;
 }
@@ -55,7 +54,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Backlight: a soft light that follows the pointer across the page, under the content */
 .backlight { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .5s; background: radial-gradient(460px circle at var(--px, 50%) var(--py, 50%), rgb(108 134 255 / .17), transparent 70%); }
-:root[data-theme="light"] .backlight { background: radial-gradient(460px circle at var(--px, 50%) var(--py, 50%), rgb(47 75 255 / .13), transparent 70%); }
+:root[data-theme="light"] .backlight { background: radial-gradient(460px circle at var(--px, 50%) var(--py, 50%), rgb(32 56 216 / .13), transparent 70%); }
 .backlight.on { opacity: 1; }
 .hero, main, footer { position: relative; z-index: 1; }
 

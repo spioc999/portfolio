@@ -43,13 +43,13 @@ softSkills:
 
 hobbies:
   - { id: padel }
-  - { id: travelling }
   - { id: podcast }
   - { id: training }
+  - { id: travelling }
 
 moreHobbies:
-  - { id: lego, icon: lego }
   - { id: sport, icon: trophy }
+  - { id: lego, icon: lego }
   - { id: screen, icon: tv }
 
 # Coordinates link to a map.
