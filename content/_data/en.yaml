@@ -26,8 +26,8 @@ ui:
   sections:
     about: About me
     intro: Intro
-    techStack: Tech Stack
-    softSkills: Soft Skills
+    techStack: Tech stack
+    softSkills: Soft skills
     hobbies: Hobbies
     projects: Projects
     certifications: Certifications
@@ -131,7 +131,7 @@ educations:
   elis:
     degree: Digital Engineering Program
     institute: ELIS - Digital University
-    description: A three-year program that combined the Politecnico di Milano degree with work experience at companies of the ELIS consortium.
+    description: A three-year program that combined the Politecnico di Milano degree with work experience at companies in the ELIS consortium.
   polimi:
     degree: Bachelor's degree in Computer Engineering
     institute: Politecnico di Milano
