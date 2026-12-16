@@ -8,7 +8,7 @@ ui:
     Today I mainly use Flutter and Dart to build mobile apps, and I have a Master's degree in Intelligent Systems Engineering, focused on AI. I like to try out new tools and keep learning.
     Living abroad helped me grow and improve my English.
   tagline: Senior Mobile Engineer
-  birthdayLine: "Today it's my birthday, let's celebrate!"
+  birthdayLine: "It's my birthday today, let's celebrate!"
   mapLink: Open in Maps
   where:
     current: { label: Lives in, name: "Parma, Italy" }
@@ -44,7 +44,7 @@ places:
 workingType:
   remote: Remote
   hybrid: Hybrid
-  inPresence: In presence
+  inPresence: On-site
   internship: Internship
   summerWorkExperience: Summer work experience
 
@@ -77,7 +77,7 @@ projects:
       core: Core
       snark: SNARK module
   bingo:
-    description: A Bingo game with a Flutter interface and a Python backend, playable on several devices at the same time.
+    description: A bingo game with a Flutter interface and a Python backend, playable on several devices at the same time.
     links:
       core: Core library
       be: Backend
@@ -88,14 +88,14 @@ experiences:
     role: Senior Mobile Software Engineer
     description: |-
       - Build and expand Flutter apps for private digital banks, integrating regulated features.
-      - Contribute to a testable, scalable mobile architecture and to the adoption of AI in our development lifecycle.
-      - Manage the release flow and automate some of our integrations with external services.
+      - Contribute to evolving our testable, scalable mobile architecture and to the adoption of AI in our development lifecycle.
+      - Manage the release flow and take part in automating integrations with external services.
   mobilefrontend:
     role: Mobile Software Engineer
     description: |-
       - Built mobile apps for private digital banks with Flutter, from onboarding-only apps to full banking apps.
       - Contributed to the definition of a new modular mobile architecture.
-      - Built a RAG chatbot end to end on early GenAI services, from chunking to context window.
+      - Built a RAG chatbot end to end on early GenAI services, from chunking to the context window.
   nttdata_digital:
     role: Digital Engineer
     description: |-
@@ -105,12 +105,11 @@ experiences:
   nttdata_mobile_intern:
     role: Junior Mobile Developer
     description: |-
-      - Built Flutter features for an e-mobility app, including the setup of new devices over Wi-Fi.
+      Built Flutter features for an e-mobility app, including the setup of new devices over Wi-Fi.
   nttdata_web_intern:
     role: Junior Frontend Developer
     description: |-
-      - Built a React.js dashboard to monitor sports performance.
-      - Integrated third-party and map services and wrote a full feasibility study for the company.
+      Built a React.js dashboard to monitor sports performance, with third-party and map integrations.
 
 otherExperiences:
   shopassistant:
@@ -126,7 +125,7 @@ educations:
     institute: Campus Bio-Medico University of Rome
     grade: 110/110 cum laude, with a special mention for academic achievement
     description: |-
-      Coursework covered artificial intelligence, cybersecurity, statistics, mathematical optimization and distributed systems architectures.
+      Coursework covered artificial intelligence, cybersecurity, statistics, mathematical optimization and distributed system architectures.
 
       Thesis: *"Securing the Federated Learning: A novel framework through Zero-Knowledge Proof and Homomorphic Encryption"*
   elis:
