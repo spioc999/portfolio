@@ -114,7 +114,7 @@ class Projects extends _Section {
         for (final project in c.profile['projects'] as List)
           _projectCard(c, project as Map, texts[project['id']] as Map),
       ]),
-      extLink(c.profile['projectsUrl'] as String, [txt('${c.ui['viewMore']} ↗')], classes: 'more'),
+      extLink(c.profile['projectsUrl'] as String, [icon('github'), txt(c.ui['viewMore'] as String)], classes: 'more'),
     ]);
   }
 

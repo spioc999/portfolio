@@ -14,7 +14,7 @@ ui:
     current: { label: Vivo a, name: "Parma, Italia" }
   photoFlip: Gira la foto
   photoBackAlt: A una conferenza per sviluppatori
-  viewMore: Vedi di più
+  viewMore: Vedi di più su GitHub
   present: Presente
   grade: "Voto: {grade}"
   repoLink: link della repo

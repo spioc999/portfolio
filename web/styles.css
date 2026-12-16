@@ -44,7 +44,7 @@ body {
 a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 a:hover { text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
 /* Controls (nav, language, social icons) get the amber behind dark text instead. */
-.links a:any-link:hover, .lang-link:any-link:hover, .contacts a:any-link:hover { background: var(--accent); color: var(--on-accent); }
+.links a:any-link:hover, .contacts a:any-link:hover { background: var(--accent); color: var(--on-accent); }
 img { display: block; max-width: 100%; }
 .icon { width: 1.15em; height: 1.15em; flex: none; vertical-align: middle; }
 /* A wordmark keeps its own proportions instead of the square slot. */
@@ -81,7 +81,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .links a[aria-current]:not(:hover) { border-radius: 0; }
 .tools { margin-left: auto; display: flex; align-items: center; gap: 12px; }
 /* Language: one link to the other one */
-.lang-link { display: flex; align-items: center; height: 32px; padding: 0 10px; border: 1px solid color-mix(in srgb, var(--muted) 45%, transparent); border-radius: 8px; color: var(--muted); font-size: 13px; font-weight: 700; text-decoration: none; }
+.lang { display: flex; height: 30px; padding: 2px; border: 1px solid color-mix(in srgb, var(--muted) 45%, transparent); border-radius: 15px; background: var(--panel); color: var(--muted); font-size: 12px; font-weight: 700; text-decoration: none; }
+.lang:hover { border-color: var(--mark); }
+.lang span { display: grid; place-items: center; width: 30px; border-radius: 12px; }
+.lang .on { background: var(--mark); color: var(--on-mark); }
 
 /* Theme switch: checked (knob on the right, moon) is dark */
 .switch { position: relative; width: 52px; height: 30px; padding: 0; border: 1px solid color-mix(in srgb, var(--muted) 45%, transparent); border-radius: 15px; background: var(--panel); color: var(--on-mark); }
@@ -193,7 +196,8 @@ main { padding: 0 var(--pad-x); }
 .card-links { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: var(--label); }
 .card-foot { margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: var(--label); }
 .card-foot .icon { color: var(--mark); width: 1.5em; height: 1.5em; }
-.more { display: inline-block; margin-top: 20px; font-size: var(--label); font-weight: 600; }
+.more .icon { width: 16px; height: 16px; }
+.more { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font-size: var(--label); font-weight: 600; }
 
 /* Experience and education: a timeline. Logos and dots share one 48px column, all text starts 64px in. */
 .item { position: relative; padding: 0 0 40px 64px; }

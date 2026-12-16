@@ -31,12 +31,14 @@ Component _letters(String word, int offset) => el('span', classes: 'letters', at
     if (word[i] == ' ') txt(' ') else el('i', classes: 'ch', attrs: {'style': '--i:${offset + i}'}, children: [txt(word[i])]),
 ]);
 
-/// One link to the other language.
-Component _languageLink(String lang) {
+/// A two-position switch: both codes, the knob on the page's own. All of it is one link,
+/// so a click anywhere goes to the other language.
+Component _languageSwitch(String lang) {
   final (code, name, href) = lang == 'it' ? ('en', 'English', '/') : ('it', 'Italiano', '/it/');
-  final label = '${code.toUpperCase()} - $name';
-  return el('a', classes: 'lang-link', attrs: {'href': href, 'hreflang': code, 'lang': code, 'aria-label': label, 'title': name}, children: [
-    txt(code.toUpperCase()),
+  final label = 'EN / IT - $name';
+  return el('a', classes: 'lang', attrs: {'href': href, 'hreflang': code, 'aria-label': label, 'title': name}, children: [
+    for (final option in const ['en', 'it'])
+      el('span', classes: option == lang ? 'on' : null, children: [txt(option.toUpperCase())]),
   ]);
 }
 
@@ -127,7 +129,7 @@ class PortfolioLayout extends PageLayoutBase {
             el('a', attrs: {'href': '$self#$id'}, children: [txt(sections[id] as String)]),
         ]),
         el('div', classes: 'tools', children: [
-          _languageLink(lang),
+          _languageSwitch(lang),
           // A switch: checked means dark. Hidden (but keeping its space) until theme.js sets the state.
           el('button', classes: 'switch', attrs: {
             'id': 'theme-toggle',
