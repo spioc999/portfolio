@@ -6,13 +6,13 @@ The source of [spioc999.github.io](https://spioc999.github.io/): a static site b
 
 ## What it is
 
-The build writes two finished HTML pages, `/` (English) and `/it/` (Italian), linked with `hreflang`. Each is a single page: a short hero, then `#about`, `#experience`, `#projects`, `#skills` and `#education` in that order. The theme is dark unless the visitor picks light with the switch; the language is chosen from a menu. The text is in the HTML, so it works without JavaScript and search engines can index both languages.
+The build writes two finished HTML pages, `/` (English) and `/it/` (Italian), linked with `hreflang`. Each is a single page: a short hero, then `#about`, `#experience`, `#projects`, `#skills` and `#education` in that order. The theme is dark unless the visitor picks light with the switch; a link in the bar switches language. The text is in the HTML, so it works without JavaScript and search engines can index both languages.
 
 JavaScript runs for four things only:
 
 *   an inline script in `<head>` that applies the saved theme before the first paint (it also reads the old Flutter app's `flutter.themeMode` key),
-*   `web/theme.js`, the light/dark switch, and the language menu,
-*   `web/motion.js`, the motion layer: the portrait is a medal (it turns over once by itself, then on click, to a second photo; a light keeps orbiting it), the portrait tilts under the pointer, a soft backlight follows the pointer across the whole page, project cards, skill chips and hobby tiles light up the same way, the hobby scenes (stick figures) loop in CSS, the background deepens while you scroll, and sections fade in once. The name only animates on entrance. The motion respects `prefers-reduced-motion` (the medal still turns over, without turning), and the pointer effects only run with a mouse. Its maths is tested with `node --test test/`,
+*   `web/theme.js`, the light/dark switch,
+*   `web/motion.js`, the motion layer (it also marks the current section in the nav): the portrait is a medal (it turns over once by itself, then on click, to a second photo; a light keeps orbiting it), the portrait tilts under the pointer, a soft backlight follows the pointer across the whole page, project cards, skill chips and hobby tiles light up the same way, the hobby scenes (stick figures) loop in CSS, the background deepens while you scroll, and sections fade in once. The name only animates on entrance. The motion respects `prefers-reduced-motion` (the medal still turns over, without turning), and the pointer effects only run with a mouse. Its maths is tested with `node --test test/`,
 *   two Jaspr `@client` components. `Birthday` (`lib/components/birthday.dart`) recomputes the age in the visitor's browser; `BirthdayButton` (`birthday_button.dart`) shows, on 20 October, a button under the name that starts CSS confetti.
 
 ## Run it

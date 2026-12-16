@@ -114,12 +114,16 @@ class Projects extends _Section {
         for (final project in c.profile['projects'] as List)
           _projectCard(c, project as Map, texts[project['id']] as Map),
       ]),
-      extLink(c.profile['projectsUrl'] as String, [txt('${c.ui['viewMore']} ↗')], classes: 'more'),
+      extLink(c.profile['projectsUrl'] as String, [icon('github'), txt(c.ui['viewMore'] as String)], classes: 'more'),
     ]);
   }
 
   Component _projectCard(Ctx c, Map project, Map text) {
     final labels = text['links'] as Map;
+    final techNames = {
+      for (final tech in c.profile['technologies'] as List) (tech as Map)['icon']: tech['name'],
+      'githubactions': 'GitHub Actions',
+    };
     return el('article', classes: 'card', children: [
       el('h3', children: [txt(project['title'] as String)]),
       el('p', classes: 'card-links', children: [
@@ -128,7 +132,11 @@ class Projects extends _Section {
       ]),
       el('p', children: [txt(text['description'] as String)]),
       el('div', classes: 'card-foot', children: [
-        for (final name in project['techIcons'] as List) icon(name as String),
+        for (final name in project['techIcons'] as List)
+          el('span', attrs: {'title': techNames[name] as String}, children: [
+            icon(name as String),
+            el('span', classes: 'sr', children: [txt(techNames[name] as String)]),
+          ]),
         for (final tag in project['hashtags'] as List) el('span', children: [txt('#$tag')]),
       ]),
     ]);
@@ -141,6 +149,7 @@ Component _entry({
   required Component period,
   String? logo,
   required String title,
+  String heading = 'h3',
   Component? subtitle,
   List<String> meta = const [],
   String? description,
@@ -149,7 +158,7 @@ Component _entry({
   el('div', classes: 'what', children: [
     if (logo != null) image(logo, '', 48, classes: 'org-logo'),
     el('div', children: [
-      el('h3', classes: 'role', children: [txt(title)]),
+      el(heading, classes: 'role', children: [txt(title)]),
       if (subtitle != null) el('p', classes: 'company', children: [subtitle]),
       if (meta.isNotEmpty) el('p', classes: 'meta', children: [txt(meta.join(' - '))]),
       if (description != null) el('div', classes: 'desc', children: [markdown(description)]),
@@ -191,6 +200,7 @@ class Experiences extends _Section {
           _entry(
             period: _period(c, (role as Map)['start'] as String, role['end'] as String?),
             title: (texts[role['id']] as Map)['role'] as String,
+            heading: 'h4',
             meta: _meta(c, role, company['entity'] as String?),
             description: (texts[role['id']] as Map)['description'] as String?,
           ),
@@ -216,6 +226,7 @@ class Experiences extends _Section {
           period: _period(c, (e as Map)['start'] as String, e['end'] as String?),
           logo: e['logo'] as String,
           title: (texts[e['id']] as Map)['role'] as String,
+          heading: 'h4',
           subtitle: companyLine(e['companyUrl'] as String, e['company'] as String),
           meta: _meta(c, e),
           description: (texts[e['id']] as Map)['description'] as String?,

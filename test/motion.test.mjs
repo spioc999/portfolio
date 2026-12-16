@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 
-const { tilt, dive, spot } = createRequire(import.meta.url)('../web/motion.js');
+const { tilt, dive, spot, current } = createRequire(import.meta.url)('../web/motion.js');
 
 test('tilt follows the pointer', () => {
   assert.deepEqual(tilt(1, 1), { rx: -6, ry: 6 });
@@ -31,4 +31,10 @@ test('spot stays within the box when the pointer is outside it', () => {
 
 test('spot has no position for an empty box', () => {
   assert.deepEqual(spot(5, 5, { left: 0, top: 0, width: 0, height: 0 }), { x: 50, y: 50 });
+});
+
+test('current picks the section being read', () => {
+  assert.equal(current([500, 900], 140, false), -1);
+  assert.equal(current([-300, 96, 700], 140, false), 1);
+  assert.equal(current([-900, -500, 300], 140, true), 2);
 });

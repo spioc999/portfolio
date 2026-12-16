@@ -5,29 +5,29 @@ ui:
   # Birthday component.
   intro: |-
     Hello 👋, I'm {firstName}, {age}, born in Sicily. Technology, sports and music have been my passions since I was a child.
-    Today I mainly use Flutter and Dart to build mobile apps, and I have a Master's degree in Intelligent Systems Engineering, focused on AI. I'm always keen to explore and learn new tools and technologies.
-    Experiences abroad have been very important, enriching my culture and helping me grow.
+    Today I mainly use Flutter and Dart to build mobile apps, and I have a Master's degree in Intelligent Systems Engineering, focused on AI. I like to try out new tools and keep learning.
+    Experiences abroad enriched my background and helped me grow.
   tagline: Senior Mobile Engineer
-  birthdayLine: "Today it's my birthday, let's celebrate!"
+  birthdayLine: "It's my birthday today, let's celebrate!"
   mapLink: Open in Maps
   where:
     current: { label: Lives in, name: "Parma, Italy" }
   photoFlip: Flip the photo
   photoBackAlt: At a developer conference
-  viewMore: See more
+  viewMore: See more on GitHub
   present: Present
   grade: "Grade: {grade}"
   repoLink: repo link
-  otherExperiences: Other experiences
+  otherExperiences: Other experience
+  navLabel: Sections
   themeTooltip: Dark mode
-  languageMenu: Language
   footerBefore: "Created with "
   footerAfter: " by me 💙"
   sections:
     about: About me
     intro: Intro
-    techStack: Tech Stack
-    softSkills: Soft Skills
+    techStack: Tech stack
+    softSkills: Soft skills
     hobbies: Hobbies
     projects: Projects
     certifications: Certifications
@@ -44,14 +44,14 @@ places:
 workingType:
   remote: Remote
   hybrid: Hybrid
-  inPresence: In presence
+  inPresence: On-site
   internship: Internship
   summerWorkExperience: Summer work experience
 
 softSkills:
-  problemsolving: Problem Solving
-  teamworking: Team Working
-  publicspeaking: Public Speaking
+  problemsolving: Problem solving
+  teamworking: Teamwork
+  publicspeaking: Public speaking
   creativity: Creativity
   determination: Determination
 
@@ -68,87 +68,86 @@ moreHobbies:
 
 projects:
   portfolio:
-    description: My personal portfolio site, built with Jaspr and jaspr_content and deployed automatically through pipelines.
+    description: My personal portfolio site, built with Jaspr and jaspr_content and deployed automatically with GitHub Actions.
     links:
-      repo: repo link
+      repo: Repository
   federatedlearning:
     description: My master's thesis, a framework for Federated Learning that combines Homomorphic Encryption and SNARKs.
     links:
-      core: core project link
-      snark: snark module link
+      core: Core
+      snark: SNARK module
   bingo:
-    description: A Bingo game with a Flutter interface and a Python backend, playable on several devices at the same time.
+    description: A bingo game with a Flutter interface and a Python backend, playable on several devices at the same time.
     links:
-      core: core library link
-      be: BE link
-      fe: FE link
+      core: Core library
+      be: Backend
+      fe: Frontend
 
 experiences:
   senior:
     role: Senior Mobile Software Engineer
     description: |-
-      - Keep building mobile apps for private digital banks with Flutter, integrating investments and other regulated features.
-      - Help shape how the architecture evolves, with AI integrated into our development lifecycle.
-      - Manage the release flow and automate third-party integrations.
+      - Build and expand Flutter apps for private digital banks, integrating regulated features.
+      - Contribute to evolving the modular mobile architecture and to the adoption of AI in the development lifecycle.
+      - Manage the release flow and take part in automating integrations with external services.
   mobilefrontend:
     role: Mobile Software Engineer
     description: |-
-      - Built mobile apps for private digital banks with Flutter, from onboarding only to full banking apps.
+      - Built Flutter apps for private digital banks, from onboarding-only apps to full banking apps.
       - Contributed to the definition of a new modular mobile architecture.
-      - Built a RAG chatbot end to end, integrated with an early LLM service.
+      - Built a RAG chatbot end to end on early GenAI services, from chunking to the context window.
   nttdata_digital:
     role: Digital Engineer
     description: |-
-      - Built a cross-platform e-mobility app with Flutter and handled its releases and production issues.
+      - Built a cross-platform Flutter app for e-mobility, handling its releases and production issues.
       - Maintained a Xamarin smart city app and native Android postal service apps.
-      - Joined *"Smart Alliance"*, an ELIS and NTT Data project on new ways of working, from Trapani.
+      - Joined *"Smart Alliance"*, an ELIS and NTT Data project on new ways of working, based in Trapani.
   nttdata_mobile_intern:
     role: Junior Mobile Developer
     description: |-
-      - Built Flutter features for an e-mobility app, including the setup of new devices over Wi-Fi.
+      Built Flutter features for an e-mobility app, including the setup of new devices over Wi-Fi.
   nttdata_web_intern:
     role: Junior Frontend Developer
     description: |-
-      - Built a React.js dashboard to monitor sports performance.
-      - Integrated third-party and map services and wrote a full feasibility study for the company.
+      Built a React.js dashboard to monitor sports performance, with third-party and map integrations.
 
 otherExperiences:
   shopassistant:
-    role: Shop Assistant
+    role: Shop assistant
     description: Worked in a charity shop to improve my English through daily contact with customers.
   referee:
-    role: Basketball Referee
+    role: Basketball referee
     description: Refereed youth and regional basketball matches for almost three years.
 
 educations:
   ucbm:
     degree: Master's degree in Intelligent Systems Engineering
     institute: Campus Bio-Medico University of Rome
-    grade: 110L/110 with mention of academic career
+    grade: 110/110 cum laude, with a special mention for academic achievement
     description: |-
-      Coursework covered artificial intelligence, cybersecurity, statistics, mathematical optimization and distributed systems architectures.
+      Coursework covered artificial intelligence, cybersecurity, statistics, mathematical optimization and distributed system architectures.
 
       Thesis: *"Securing the Federated Learning: A novel framework through Zero-Knowledge Proof and Homomorphic Encryption"*
   elis:
     degree: Digital Engineering Program
     institute: ELIS - Digital University
-    description: A three-year program that combines academic study with work experience at companies of the ELIS consortium.
+    description: A three-year program that combined the Politecnico di Milano degree with work experience at companies in the ELIS consortium.
   polimi:
     degree: Bachelor's degree in Computer Engineering
     institute: Politecnico di Milano
-    grade: 110L/110
+    grade: 110/110 cum laude
     description: |-
       Engineering and advanced computer science methods for designing software and information systems, on top of a foundation in physics, mathematics, statistics and logic.
 
       Final project: *"ExchangeBooks: Find, Contact, Get"*
   torquay:
-    degree: Exchange Experience - Sixth Form
+    degree: Exchange experience - Sixth Form
     institute: St Cuthbert Mayne School
     description: |-
-      A scholarship took me to England for the Sixth Form at St Cuthbert Mayne School in Torquay, South Devon. I improved my English and grew a lot.
+      A scholarship took me to England for the Sixth Form in Torquay, South Devon. I improved my English and grew a lot.
       I received the "Best in Year" certificate in the UK Senior Mathematical Challenge 2016.
   itis:
-    degree: High School Diploma
+    degree: High school diploma
     institute: Technical High School "L. Da Vinci"
-    grade: 100L/100
-    description: Listed in the Italian *"Albo Nazionale delle Eccellenze"* (National Register of Excellences).
+    grade: 100/100 cum laude
+    description: Listed in the Italian *"Albo Nazionale delle Eccellenze"* (National Register of Excellence).

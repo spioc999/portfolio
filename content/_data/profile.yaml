@@ -17,9 +17,9 @@ builtWith:
   url: https://jaspr.site/
 
 contacts:
-  - { id: github, url: "https://github.com/spioc999/", icon: github }
-  - { id: linkedin, url: "https://www.linkedin.com/in/simone-pio-caronia-8b959916b/", icon: linkedin }
-  - { id: instagram, url: "https://www.instagram.com/spioc_999/", icon: instagram }
+  - { id: github, name: GitHub, url: "https://github.com/spioc999/", icon: github }
+  - { id: linkedin, name: LinkedIn, url: "https://www.linkedin.com/in/simone-pio-caronia-8b959916b/", icon: linkedin }
+  - { id: instagram, name: Instagram, url: "https://www.instagram.com/spioc_999/", icon: instagram }
 
 technologies:
   - { name: Flutter, icon: flutter }
@@ -43,13 +43,13 @@ softSkills:
 
 hobbies:
   - { id: padel }
-  - { id: travelling }
   - { id: podcast }
   - { id: training }
+  - { id: travelling }
 
 moreHobbies:
-  - { id: lego, icon: lego }
   - { id: sport, icon: trophy }
+  - { id: lego, icon: lego }
   - { id: screen, icon: tv }
 
 # Coordinates link to a map.

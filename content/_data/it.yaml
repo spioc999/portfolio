@@ -5,8 +5,8 @@ ui:
   # Birthday.
   intro: |-
     Ciao 👋, sono {firstName}, ho {age} anni e sono nato in Sicilia. Tecnologia, sport e musica mi appassionano fin da bambino.
-    Oggi uso principalmente Flutter e Dart per realizzare app mobile, e ho una laurea magistrale in Ingegneria dei Sistemi Intelligenti, con un focus sull'AI. Ho sempre voglia di esplorare e imparare nuovi strumenti e tecnologie.
-    Le esperienze all'estero sono state molto importanti: mi hanno arricchito culturalmente e fatto crescere.
+    Oggi uso principalmente Flutter e Dart per realizzare app mobile, e ho una laurea magistrale in Ingegneria dei Sistemi Intelligenti, con un focus sull'AI. Mi piace provare nuovi strumenti e continuare a imparare.
+    Le esperienze all'estero hanno arricchito il mio bagaglio e mi hanno fatto crescere.
   tagline: Senior Mobile Engineer
   birthdayLine: "Oggi è il mio compleanno, festeggiamo!"
   mapLink: Apri in Maps
@@ -14,20 +14,20 @@ ui:
     current: { label: Vivo a, name: "Parma, Italia" }
   photoFlip: Gira la foto
   photoBackAlt: A una conferenza per sviluppatori
-  viewMore: Vedi di più
+  viewMore: Vedi di più su GitHub
   present: Presente
   grade: "Voto: {grade}"
   repoLink: link della repo
   otherExperiences: Altre esperienze
+  navLabel: Sezioni
   themeTooltip: Tema scuro
-  languageMenu: Lingua
   footerBefore: "Realizzato con "
   footerAfter: " da me 💙"
   sections:
     about: Chi sono
     intro: Intro
     techStack: Tecnologie
-    softSkills: Soft Skill
+    softSkills: Soft skill
     hobbies: Hobby
     projects: Progetti
     certifications: Certificazioni
@@ -49,9 +49,9 @@ workingType:
   summerWorkExperience: Esperienza estiva
 
 softSkills:
-  problemsolving: Problem Solving
-  teamworking: Team Working
-  publicspeaking: Public Speaking
+  problemsolving: Problem solving
+  teamworking: Teamwork
+  publicspeaking: Public speaking
   creativity: Creatività
   determination: Determinazione
 
@@ -68,49 +68,48 @@ moreHobbies:
 
 projects:
   portfolio:
-    description: Il mio sito portfolio personale, sviluppato con Jaspr e jaspr_content e pubblicato in automatico tramite pipeline.
+    description: Il mio sito portfolio personale, sviluppato con Jaspr e jaspr_content e pubblicato in automatico con GitHub Actions.
     links:
-      repo: link della repo
+      repo: Repository
   federatedlearning:
     description: La mia tesi magistrale, un framework per il Federated Learning che combina Homomorphic Encryption e SNARK.
     links:
-      core: link del progetto
-      snark: link del modulo snark
+      core: Core
+      snark: Modulo SNARK
   bingo:
-    description: Un Bingo con interfaccia in Flutter e logica in Python, giocabile in contemporanea su più dispositivi.
+    description: Un bingo con interfaccia in Flutter e logica in Python, giocabile in contemporanea su più dispositivi.
     links:
-      core: link della libreria
-      be: link del BE
-      fe: link del FE
+      core: Libreria core
+      be: Backend
+      fe: Frontend
 
 experiences:
   senior:
     role: Senior Mobile Software Engineer
     description: |-
-      - Continuo a sviluppare app mobile in Flutter per banche digitali private, integrando gli investimenti e altre funzionalità regolamentate.
-      - Contribuisco a definire l'evoluzione dell'architettura, con l'AI integrata nel nostro ciclo di sviluppo.
-      - Gestisco il flusso di rilascio e automatizzo le integrazioni di terze parti.
+      - Sviluppo e amplio app Flutter per banche digitali private, integrando funzionalità regolamentate.
+      - Contribuisco all'evoluzione dell'architettura mobile modulare e all'adozione dell'AI nel ciclo di sviluppo.
+      - Gestisco il flusso di rilascio e partecipo all'automazione delle integrazioni con servizi esterni.
   mobilefrontend:
     role: Mobile Software Engineer
     description: |-
-      - Ho sviluppato app mobile in Flutter per banche digitali private, da quelle di solo onboarding alle app bancarie complete.
+      - Ho sviluppato app Flutter per banche digitali private, da quelle di solo onboarding alle app bancarie complete.
       - Ho contribuito alla definizione di una nuova architettura mobile modulare.
-      - Ho realizzato un chatbot RAG end-to-end, integrato con un servizio LLM di prima generazione.
+      - Ho realizzato end-to-end un chatbot RAG sui primi servizi di GenAI, dal chunking alla context window.
   nttdata_digital:
     role: Digital Engineer
     description: |-
-      - Ho sviluppato in Flutter un'app multipiattaforma per l'e-mobility, seguendone i rilasci e i problemi in produzione.
-      - Ho mantenuto un'app di smart city in Xamarin e app Android native per i servizi postali.
-      - Ho partecipato a *"Smart Alliance"*, progetto di ELIS e NTT Data sui nuovi modi di lavorare, da Trapani.
+      - Ho sviluppato un'app Flutter multipiattaforma per l'e-mobility, seguendone i rilasci e i problemi in produzione.
+      - Ho curato la manutenzione di un'app di smart city in Xamarin e di app Android native per i servizi postali.
+      - Ho partecipato a *"Smart Alliance"*, progetto di ELIS e NTT Data sui nuovi modi di lavorare, con base a Trapani.
   nttdata_mobile_intern:
     role: Junior Mobile Developer
     description: |-
-      - Ho sviluppato in Flutter funzionalità per un'app di e-mobility, tra cui la configurazione di nuovi dispositivi via Wi-Fi.
+      Ho sviluppato in Flutter funzionalità per un'app di e-mobility, tra cui la configurazione di nuovi dispositivi via Wi-Fi.
   nttdata_web_intern:
     role: Junior Frontend Developer
     description: |-
-      - Ho sviluppato con React.js una dashboard per monitorare le prestazioni sportive.
-      - Ho integrato servizi di terze parti e di mappe e scritto uno studio di fattibilità completo per l'azienda.
+      Ho sviluppato con React.js una dashboard per monitorare le prestazioni sportive, con integrazioni di mappe e servizi terzi.
 
 otherExperiences:
   shopassistant:
@@ -122,33 +121,33 @@ otherExperiences:
 
 educations:
   ucbm:
-    degree: Laurea Magistrale in Ingegneria dei Sistemi Intelligenti
+    degree: Laurea magistrale in Ingegneria dei Sistemi Intelligenti
     institute: Università Campus Bio-Medico di Roma
-    grade: 110L/110 con menzione alla carriera accademica
+    grade: 110/110 e lode, con menzione alla carriera accademica
     description: |-
-      Il corso copre intelligenza artificiale, cybersecurity, statistica, ottimizzazione matematica e architetture di sistemi distribuiti.
+      Il corso ha trattato intelligenza artificiale, cybersecurity, statistica, ottimizzazione matematica e architetture di sistemi distribuiti.
 
       Tesi: *"Securing the Federated Learning: A novel framework through Zero-Knowledge Proof and Homomorphic Encryption"*
   elis:
     degree: Digital Engineering Program
     institute: ELIS - Digital University
-    description: Programma triennale che unisce studio accademico ed esperienza lavorativa nelle aziende del consorzio ELIS.
+    description: Programma triennale che ha unito la laurea al Politecnico di Milano e l'esperienza lavorativa nelle aziende del consorzio ELIS.
   polimi:
-    degree: Laurea Triennale in Ingegneria Informatica
+    degree: Laurea triennale in Ingegneria Informatica
     institute: Politecnico di Milano
-    grade: 110L/110
+    grade: 110/110 e lode
     description: |-
       Metodi dell'ingegneria e dell'informatica avanzata per progettare software e sistemi informativi, su una base di fisica, matematica, statistica e logica.
 
       Progetto finale: *"ExchangeBooks: Find, Contact, Get"*
   torquay:
-    degree: Exchange Experience - Sixth Form
+    degree: Exchange experience - Sixth Form
     institute: St Cuthbert Mayne School
     description: |-
-      Una borsa di studio mi ha portato in Inghilterra a frequentare il Sixth Form della St Cuthbert Mayne School a Torquay, nel South Devon. Ho migliorato il mio inglese e sono cresciuto molto.
+      Una borsa di studio mi ha portato in Inghilterra a frequentare il Sixth Form a Torquay, nel South Devon. Ho migliorato il mio inglese e sono cresciuto molto.
       Ho ricevuto il certificato "Best in Year" alla UK Senior Mathematical Challenge del 2016.
   itis:
-    degree: Diploma di Scuola Superiore
+    degree: Diploma di scuola superiore
     institute: Istituto Tecnico Industriale "L. Da Vinci"
-    grade: 100L/100
+    grade: 100/100 e lode
     description: Sono stato inserito nell'*"Albo Nazionale delle Eccellenze"*.
