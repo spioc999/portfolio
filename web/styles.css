@@ -176,7 +176,7 @@ main { padding: 0 var(--pad-x); }
 /* Backlight: cards, chips and tiles glow under the pointer (motion.js sets --lx/--ly) */
 .card, .chip, .tile { position: relative; overflow: hidden; border: 1px solid var(--line); }
 :root[data-theme="light"] .card, :root[data-theme="light"] .chip, :root[data-theme="light"] .tile { box-shadow: 0 1px 2px rgb(20 26 43 / .08); }
-.card::after, .chip::after, .tile::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(var(--glow, 220px) circle at var(--lx, 50%) var(--ly, 0%), rgb(108 134 255 / .2), transparent 70%); }
+.card::after, .chip::after, .tile::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(var(--glow, 220px) circle at var(--lx, 50%) var(--ly, 0%), color-mix(in srgb, var(--mark) 20%, transparent), transparent 70%); }
 .chip { --glow: 110px; }
 @media (hover: hover) and (pointer: fine) { .card:hover::after, .chip:hover::after, .tile:hover::after { opacity: 1; } }
 
