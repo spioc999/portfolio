@@ -21,7 +21,43 @@
     };
   }
 
-  // ---- DOM layer: runs only in a browser that allows motion ----
+  // Index of the section being read: the last heading at or above `line`; the last one at the page end; -1 above them all.
+  function current(tops, line, atEnd) {
+    if (atEnd) return tops.length - 1;
+    let found = -1;
+    tops.forEach((top, i) => { if (top <= line) found = i; });
+    return found;
+  }
+
+  // ---- DOM layer: runs only in a browser; only enhanceNav and the medal also run under reduced motion ----
+
+  // Marks the nav link of the section being read, and keeps it visible in the narrow scrolling row.
+  function enhanceNav(doc) {
+    const nav = doc.querySelector('.links');
+    if (!nav) return;
+    const links = [...nav.querySelectorAll('a')];
+    const heads = links.map((a) => doc.getElementById(a.hash.slice(1)));
+    if (heads.some((h) => !h)) return;
+    const root = doc.documentElement;
+    let active = -1, queued = false;
+    function update() {
+      queued = false;
+      const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+      const next = current(heads.map((h) => h.getBoundingClientRect().top), 140, atEnd);
+      if (next === active) return;
+      links[active]?.removeAttribute('aria-current');
+      active = next;
+      const a = links[active];
+      if (!a) { nav.scrollLeft = 0; return; }
+      a.setAttribute('aria-current', 'location');
+      const box = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
+      nav.scrollLeft += r.left - box.left - (box.width - r.width) / 2;
+    }
+    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
 
   // The portrait tilts under the pointer.
   function enhancePortrait(doc) {
@@ -109,9 +145,10 @@
     const calm = matchMedia('(prefers-reduced-motion: no-preference)').matches;
     const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
     enhanceMedal(document, calm);
+    enhanceNav(document);
     if (calm) { enhanceScroll(document); }
     if (calm && fine) { enhancePortrait(document); enhanceCards(document); enhanceBacklight(document); }
   }
 
-  if (typeof module !== 'undefined') module.exports = { tilt, dive, spot };
+  if (typeof module !== 'undefined') module.exports = { tilt, dive, spot, current };
 })();

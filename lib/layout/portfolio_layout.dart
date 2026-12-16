@@ -31,23 +31,12 @@ Component _letters(String word, int offset) => el('span', classes: 'letters', at
     if (word[i] == ' ') txt(' ') else el('i', classes: 'ch', attrs: {'style': '--i:${offset + i}'}, children: [txt(word[i])]),
 ]);
 
-/// The language menu: a `<details>` with two real links, so it works without JavaScript.
-/// `theme.js` closes it on Escape and on a click outside. The page language is the one shown.
-Component _languageMenu(String lang, String label) {
-  const languages = [('en', 'English', '/'), ('it', 'Italiano', '/it/')];
-  return el('details', classes: 'lang-menu', children: [
-    el('summary', attrs: {'aria-label': '$label: ${lang.toUpperCase()}'}, children: [txt(lang.toUpperCase())]),
-    el('ul', children: [
-      for (final (code, name, href) in languages)
-        el('li', children: [
-          el('a', attrs: {
-            'href': href,
-            'hreflang': code,
-            'lang': code,
-            if (code == lang) 'aria-current': 'true',
-          }, children: [txt(name)]),
-        ]),
-    ]),
+/// One link to the other language.
+Component _languageLink(String lang) {
+  final (code, name, href) = lang == 'it' ? ('en', 'English', '/') : ('it', 'Italiano', '/it/');
+  final label = '${code.toUpperCase()} - $name';
+  return el('a', classes: 'lang-link', attrs: {'href': href, 'hreflang': code, 'lang': code, 'aria-label': label, 'title': name}, children: [
+    txt(code.toUpperCase()),
   ]);
 }
 
@@ -138,7 +127,7 @@ class PortfolioLayout extends PageLayoutBase {
             el('a', attrs: {'href': '$self#$id'}, children: [txt(sections[id] as String)]),
         ]),
         el('div', classes: 'tools', children: [
-          _languageMenu(lang, ui['languageMenu'] as String),
+          _languageLink(lang),
           // A switch: checked means dark. Hidden (but keeping its space) until theme.js sets the state.
           el('button', classes: 'switch', attrs: {
             'id': 'theme-toggle',

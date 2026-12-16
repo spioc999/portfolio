@@ -5,8 +5,8 @@ ui:
   # Birthday.
   intro: |-
     Ciao 👋, sono {firstName}, ho {age} anni e sono nato in Sicilia. Tecnologia, sport e musica mi appassionano fin da bambino.
-    Oggi uso principalmente Flutter e Dart per realizzare app mobile, e ho una laurea magistrale in Ingegneria dei Sistemi Intelligenti, con un focus sull'AI. Mi piace provare nuovi strumenti.
-    Vivere in Inghilterra e in Irlanda mi ha fatto crescere e migliorare il mio inglese.
+    Oggi uso principalmente Flutter e Dart per realizzare app mobile, e ho una laurea magistrale in Ingegneria dei Sistemi Intelligenti, con un focus sull'AI. Mi piace provare nuovi strumenti e continuare a imparare.
+    Vivere all'estero mi ha fatto crescere e migliorare il mio inglese.
   tagline: Senior Mobile Engineer
   birthdayLine: "Oggi è il mio compleanno, festeggiamo!"
   mapLink: Apri in Maps
@@ -20,7 +20,6 @@ ui:
   repoLink: link della repo
   otherExperiences: Altre esperienze
   themeTooltip: Tema scuro
-  languageMenu: Lingua
   footerBefore: "Realizzato con "
   footerAfter: " da me 💙"
   sections:

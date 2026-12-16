@@ -5,8 +5,8 @@ ui:
   # Birthday component.
   intro: |-
     Hello 👋, I'm {firstName}, {age}, born in Sicily. Technology, sports and music have been my passions since I was a child.
-    Today I mainly use Flutter and Dart to build mobile apps, and I have a Master's degree in Intelligent Systems Engineering, focused on AI. I like trying out new tools.
-    Living in England and Ireland helped me grow and improve my English.
+    Today I mainly use Flutter and Dart to build mobile apps, and I have a Master's degree in Intelligent Systems Engineering, focused on AI. I like to try out new tools and keep learning.
+    Living abroad helped me grow and improve my English.
   tagline: Senior Mobile Engineer
   birthdayLine: "Today it's my birthday, let's celebrate!"
   mapLink: Open in Maps
@@ -20,7 +20,6 @@ ui:
   repoLink: repo link
   otherExperiences: Other experiences
   themeTooltip: Dark mode
-  languageMenu: Language
   footerBefore: "Created with "
   footerAfter: " by me 💙"
   sections:

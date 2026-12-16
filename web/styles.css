@@ -40,9 +40,11 @@ body {
   font: 400 var(--body)/1.6 "Manrope", system-ui, sans-serif;
   -webkit-text-size-adjust: 100%;
 }
-a { color: inherit; }
-/* Hovered links get the amber behind dark text, the same in both themes. */
-a:any-link:not(.logo):hover { background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 3px var(--accent); border-radius: 4px; text-decoration: none; }
+/* Text links are underlined at rest; on hover the underline turns thick and amber. */
+a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+a:hover { text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+/* Controls (nav, language, social icons) get the amber behind dark text instead. */
+.links a:any-link:hover, .lang-link:any-link:hover, .contacts a:any-link:hover { background: var(--accent); color: var(--on-accent); }
 img { display: block; max-width: 100%; }
 .icon { width: 1.15em; height: 1.15em; flex: none; vertical-align: middle; }
 /* A wordmark keeps its own proportions instead of the square slot. */
@@ -73,22 +75,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .links::-webkit-scrollbar { display: none; }
 .links a { padding: 4px 6px; border-radius: 4px; color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .links a:focus-visible { outline-offset: -2px; }
-.links a:any-link:hover { box-shadow: none; } /* the scrolling row would clip it */
+/* The section being read (motion.js). Inset, so the scrolling row cannot clip it. */
+.links a[aria-current] { color: var(--fg); box-shadow: inset 0 -3px 0 var(--accent); }
 .tools { margin-left: auto; display: flex; align-items: center; gap: 12px; }
-/* Language menu: a details with two links */
-.lang-menu { position: relative; }
-.lang-menu summary {
-  display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid var(--panel); border-radius: 8px;
-  color: var(--muted); font-size: 13px; font-weight: 700; list-style: none; cursor: pointer; user-select: none;
-}
-.lang-menu summary::-webkit-details-marker { display: none; }
-.lang-menu summary::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .2s; }
-.lang-menu[open] summary::after { margin-top: 3px; transform: rotate(-135deg); }
-.lang-menu summary:hover, .lang-menu[open] summary { color: var(--fg); border-color: var(--mark); }
-.lang-menu ul { position: absolute; right: 0; top: calc(100% + 8px); min-width: 140px; padding: 6px; border: 1px solid var(--panel); border-radius: 12px; background: var(--panel); box-shadow: 0 12px 32px rgb(0 0 0 / .28); }
-.lang-menu a { display: block; padding: 8px 12px; border-radius: 8px; color: var(--fg); font-size: 14px; font-weight: 600; text-decoration: none; }
-.lang-menu a[aria-current] { color: var(--mark); }
-.lang-menu a[aria-current]::after { content: " ✓"; }
+/* Language: one link to the other one */
+.lang-link { display: flex; align-items: center; height: 32px; padding: 0 10px; border: 1px solid var(--panel); border-radius: 8px; color: var(--muted); font-size: 13px; font-weight: 700; text-decoration: none; }
 
 /* Theme switch: checked (knob on the right, moon) is dark */
 .switch { position: relative; width: 52px; height: 30px; padding: 0; border: 1px solid var(--panel); border-radius: 15px; background: var(--panel); color: var(--on-mark); }
@@ -116,8 +107,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .places li { display: flex; align-items: center; gap: 8px; }
 .places .icon { color: var(--mark); }
 .contacts { display: flex; gap: 22px; margin-top: 6px; color: var(--mark); font-size: 24px; }
-.contacts a { display: flex; transition: color .15s, transform .2s; }
-.contacts a:hover { transform: translateY(-3px); }
+.contacts a { display: flex; border-radius: 4px; transition: color .15s, transform .2s; }
+.contacts a:hover { transform: translateY(-3px); box-shadow: 0 0 0 3px var(--accent); }
 /* Portrait: a medal. One light orbits it for good (--a, an angle); click turns the medal over (class .flipped, set by motion.js). */
 @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .portrait { position: relative; aspect-ratio: 1; width: min(240px, 60%); perspective: 800px; }
@@ -200,7 +191,7 @@ main { padding: 0 var(--pad-x); }
 .card-links { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: var(--label); }
 .card-foot { margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: var(--label); }
 .card-foot .icon { color: var(--mark); width: 1.5em; height: 1.5em; }
-.more { display: inline-block; margin-top: 20px; font-size: var(--label); font-weight: 600; text-decoration: none; }
+.more { display: inline-block; margin-top: 20px; font-size: var(--label); font-weight: 600; }
 
 /* Experience and education: a timeline. Logos and dots share one 48px column, all text starts 64px in. */
 .item { position: relative; padding: 0 0 40px 64px; }
@@ -219,7 +210,6 @@ main { padding: 0 var(--pad-x); }
 .org-logo { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; flex: none; border: 1px solid var(--panel); }
 .role { font: 700 var(--title)/1.2 "Manrope", system-ui, sans-serif; letter-spacing: -.01em; }
 .company { font-size: calc(var(--title) * .8); font-weight: 600; line-height: 1.3; }
-.company a { text-decoration: none; }
 .meta { margin-top: 2px; font-size: var(--label); }
 .desc { margin-top: 10px; }
 .desc p + p { margin-top: 12px; }
@@ -232,7 +222,6 @@ main { padding: 0 var(--pad-x); }
 @media (min-width: 560px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
 .tile { padding: 14px 12px 10px; border-radius: 12px; background: var(--card); text-align: center; }
 .more-hobbies { margin-top: 16px; }
-.places a { text-decoration-color: var(--line); text-underline-offset: 3px; }
 .tile span { display: block; margin-top: 6px; font-size: var(--label); font-weight: 600; }
 .scene { display: block; width: 100%; max-width: 168px; height: auto; margin: 0 auto; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .scene .floor, .scene .chair { stroke: var(--muted); }
@@ -388,7 +377,16 @@ main { padding: 0 var(--pad-x); }
 /* From under the company logo to the first role's dot. */
 .co-top::after { content: ""; position: absolute; left: 23px; top: 54px; bottom: -9px; width: 2px; background: color-mix(in srgb, var(--muted) 45%, transparent); }
 .co-name { font: 800 var(--title)/1.2 "Manrope", system-ui, sans-serif; letter-spacing: -.01em; }
-.co-name a { text-decoration: none; }
+
+/* Touch screens: small links get a 44px tap area without looking any different. */
+@media (pointer: coarse) {
+  .card-links a, .more, .places a, .contacts a, .company a, .co-name a, footer p a { position: relative; }
+  .card-links a::before, .more::before, .places a::before, .contacts a::before, .company a::before, .co-name a::before, footer p a::before { content: ""; position: absolute; inset: -13px -4px; }
+  /* Rows of links sit close together here: each area stops halfway to the next one. */
+  .places { row-gap: 20px; }
+  .places a::before, .contacts a::before { inset: -10px -4px; }
+  footer .contacts a::before, footer p a::before { inset: -7px -4px; }
+}
 
 /* Reveals: motion.js marks only blocks that start below the fold, so without it nothing is hidden. */
 .pre { opacity: 0; transform: translateY(16px); }
