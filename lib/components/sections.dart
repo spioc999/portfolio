@@ -147,7 +147,7 @@ Component _entry({
 }) => el('article', classes: 'item', children: [
   el('div', classes: 'when', children: [period]),
   el('div', classes: 'what', children: [
-    if (logo != null) image(logo, '', 54, classes: 'org-logo'),
+    if (logo != null) image(logo, '', 48, classes: 'org-logo'),
     el('div', children: [
       el('h3', classes: 'role', children: [txt(title)]),
       if (subtitle != null) el('p', classes: 'company', children: [subtitle]),
@@ -183,7 +183,7 @@ class Experiences extends _Section {
     final roles = company['roles'] as List;
     return el('div', classes: 'co', children: [
       el('div', classes: 'co-top', children: [
-        image(company['logo'] as String, '', 54, classes: 'org-logo'),
+        image(company['logo'] as String, '', 48, classes: 'org-logo'),
         el('h3', classes: 'co-name', children: [extLink(company['companyUrl'] as String, [txt(company['company'] as String)])]),
       ]),
       el('div', classes: 'co-roles', children: [
