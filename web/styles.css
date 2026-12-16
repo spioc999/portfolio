@@ -4,7 +4,7 @@
 /* Themes. Dark is the default. The inline script in <head> sets data-theme from the saved
    choice; light is reached only through the toggle. --mark is the primary colour (cobalt) and is
    safe as text; --accent is the same bright amber with dark text on it in both themes. --accent-ink is
-   the amber that is safe as text: burnt in the light theme. --deep is where the scroll dive ends. */
+   the hover text colour: amber in the dark theme, ink in the light theme, where amber is not readable. --deep is where the scroll dive ends. */
 :root {
   --bg: #0a0d14; --panel: #121826; --fg: #e8ecf5; --muted: #a9b3c9;
   --accent: #ffb020; --accent-ink: #ffb020; --on-accent: #141a2b; --mark: #6c86ff; --on-mark: #0a0d14; --deep: #05070c;
@@ -13,7 +13,7 @@
 }
 :root[data-theme="light"] {
   --bg: #d8dee9; --panel: #e6eaf2; --fg: #141a2b; --muted: #4a5570;
-  --accent: #ffb020; --accent-ink: #8a4400; --on-accent: #141a2b; --mark: #2038d8; --on-mark: #ffffff; --deep: #ced5e3;
+  --accent: #ffb020; --accent-ink: #141a2b; --on-accent: #141a2b; --mark: #2038d8; --on-mark: #ffffff; --deep: #ced5e3;
   --line: rgb(20 26 43 / .16);
   color-scheme: light;
 }
@@ -54,7 +54,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Backlight: a soft light that follows the pointer across the page, under the content */
 .backlight { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .5s; background: radial-gradient(460px circle at var(--px, 50%) var(--py, 50%), rgb(108 134 255 / .17), transparent 70%); }
-:root[data-theme="light"] .backlight { background: radial-gradient(460px circle at var(--px, 50%) var(--py, 50%), rgb(32 56 216 / .13), transparent 70%); }
+/* The blue pointer glow reads as a stain on light surfaces, so it is dark theme only. */
+:root[data-theme="light"] .backlight, :root[data-theme="light"] .card::after, :root[data-theme="light"] .chip::after, :root[data-theme="light"] .tile::after { display: none; }
 .backlight.on { opacity: 1; }
 .hero, main, footer { position: relative; z-index: 1; }
 
@@ -71,9 +72,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .logo:hover { color: var(--on-accent); }
 .links { display: flex; align-items: center; gap: 22px; overflow-x: auto; scrollbar-width: none; }
 .links::-webkit-scrollbar { display: none; }
-.links a { color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.links a { padding-block: 4px; color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .links a:focus-visible { outline-offset: -2px; border-radius: 4px; }
-.links a:hover { text-decoration: underline; }
+.links a:hover { text-decoration: underline var(--accent) 3px; }
 .tools { margin-left: auto; display: flex; align-items: center; gap: 12px; }
 /* Language menu: a details with two links */
 .lang-menu { position: relative; }
@@ -105,7 +106,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 879px) { .links { order: 3; width: 100%; gap: 18px; mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); } }
 
 /* Hero */
-.hero { display: grid; gap: 32px; align-items: center; padding: clamp(40px, 9vh, 88px) var(--pad-x) clamp(48px, 9vh, 96px); }
+.hero { display: grid; gap: 32px; align-items: center; padding: clamp(40px, 9vh, 88px) var(--pad-x) clamp(24px, 4vh, 40px); }
 .hero-text { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .name { font: 800 clamp(44px, 7.5vw, 88px)/1 "Manrope", system-ui, sans-serif; letter-spacing: -.035em; color: var(--mark); overflow-wrap: anywhere; }
 .name .word { display: block; }
@@ -128,7 +129,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .medal { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; border-radius: 50%; transform-style: preserve-3d; cursor: pointer; }
 .medal:focus-visible { outline-offset: 6px; border-radius: 50%; }
-.face { position: absolute; inset: 0; display: block; padding: 5px; border-radius: 50%; backface-visibility: hidden; background: conic-gradient(from 200deg, #ffe08a, #ffb020, #a86800, #ffd36a, #ffe08a); box-shadow: 0 6px 22px rgb(0 0 0 / .35); }
+.face { position: absolute; inset: 0; display: block; padding: 5px; border-radius: 50%; backface-visibility: hidden; background: conic-gradient(from 200deg, #ffe08a, #ffb020, #e09400, #ffd36a, #ffe08a); box-shadow: 0 6px 22px rgb(0 0 0 / .35); }
 .face img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .face.back { transform: rotateY(180deg); }
 .portrait.flipped .medal { transform: rotateY(180deg); }
@@ -248,6 +249,8 @@ main { padding: 0 var(--pad-x); }
 .scene .case, .scene .ball, .scene .hub, .scene .cup, .scene .dot { fill: var(--accent); stroke: none; }
 .scene .plate { fill: none; stroke: var(--accent); stroke-width: 3.5; }
 .scene .band, .scene .wave { stroke: var(--accent); stroke-width: 2.5; }
+/* Thin amber lines vanish on the light background. */
+:root[data-theme="light"] .scene .arm .head, :root[data-theme="light"] .scene .band, :root[data-theme="light"] .scene .wave { stroke: var(--fg); }
 .ball { translate: 34px 0; transform: translateY(6px); }
 .arm { transform-box: view-box; transform-origin: 26px 45px; }
 .leg { transform-box: view-box; transform-origin: 60px 56px; }

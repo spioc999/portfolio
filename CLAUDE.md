@@ -43,6 +43,6 @@ node --test test/*.test.mjs                                     # tests for web/
 
 - `test/contrast_test.dart` and `test/css_test.dart` read `web/styles.css` as text. The contrast test finds theme blocks by selector (`:root {` must be the first block and hold the dark tokens) and requires 4.5:1 for the text/background pairs it lists, including `--deep`. `css_test.dart` uses regexes on specific rules (print block, nav focus ring, mask fade, tile animations inside the reduced-motion media block); reformatting those rules can break the tests.
 - The `dl-*` keyframes in `styles.css` (deadlift scene) and `web/icons/hobbies/training.svg` were generated from a small two-bone leg model, not written by hand; change the pose by regenerating both, not by editing single numbers.
-- `--mark` (cobalt) is the primary colour and is text-safe; `--accent` is bright amber (`#ffb020`, dark text on it) in both themes; for amber text use `--accent-ink`, which is burnt (`#8a4400`) in light. Use the token, not the hex.
+- `--mark` (cobalt) is the primary colour and is text-safe; `--accent` is bright amber (`#ffb020`, dark text on it) in both themes; link hover text is `--accent-ink` (amber in dark, ink in light, where amber is not readable). Use the token, not the hex.
 - Fonts are a single Latin-subset Manrope variable file; Italian accents are covered, other scripts are not.
 - `.superpowers/` and `.playwright-mcp/` are git-ignored scratch; do not commit them.
