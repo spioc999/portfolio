@@ -25,14 +25,14 @@ technologies:
   - { name: Flutter, icon: flutter }
   - { name: Dart, icon: dart }
   - { name: Python, icon: python }
-  - { name: Java, icon: oracle }
+  - { name: Java, icon: java }
   - { name: Kotlin, icon: kotlin }
   - { name: Git, icon: git }
   - { name: Swift, icon: swift }
   - { name: Node.js, icon: nodedotjs }
   - { name: Docker, icon: docker }
   - { name: Firebase, icon: firebase }
-  - { name: SQL, icon: databricks }
+  - { name: SQL, icon: database }
 
 softSkills:
   - { id: problemsolving, icon: lightbulb }
