@@ -158,7 +158,7 @@ Component _entry({
 ]);
 
 Component _period(Ctx c, String start, String? end) => el('time', children: [
-  txt('${periodStart(start, end, c.lang)} - '),
+  txt('${periodStart(start, c.lang)} - '),
   if (end == null)
     el('span', classes: 'accent', children: [txt(periodEnd(null, c.lang, c.ui['present'] as String))])
   else

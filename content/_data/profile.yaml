@@ -88,12 +88,12 @@ certifications:
 # locale files. Role text is keyed by the role `id`.
 experiences:
   - id: alpian
-    company: Alpian
+    company: Alpian Bank
     companyUrl: https://www.alpian.com/
     logo: /images/experience_alpian.webp
     roles:
-      - { id: senior, start: "2026-05", end: null, workingType: remote }
-      - { id: mobilefrontend, start: "2022-11", end: "2026-05", workingType: remote }
+      - { id: senior, start: "2026-05", end: null, workingType: remote, locality: italy }
+      - { id: mobilefrontend, start: "2022-11", end: "2026-05", workingType: remote, locality: italy }
   - id: nttdata
     company: NTT Data
     companyUrl: https://it.nttdata.com/

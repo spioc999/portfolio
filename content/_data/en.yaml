@@ -37,6 +37,7 @@ ui:
 places:
   rome: Rome
   dublin: Dublin
+  italy: Italy
   sicily: Sicily
 
 workingType:
@@ -83,33 +84,31 @@ projects:
 
 experiences:
   senior:
-    role: Senior Mobile Engineer
-  mobilefrontend:
-    role: Mobile Frontend Engineer
+    role: Senior Mobile Software Engineer
     description: |-
-      - Built cross-platform mobile apps for private digital banks with Flutter.
-      - Created AI-powered services with LLMs and Python.
-      - Worked on the mobile architecture to make it more testable, scalable and efficient.
-      - Built modular chatbot web apps with Flutter for Web and helped set up the pipelines that deploy them automatically.
-      - Worked with Git Flow and Agile in a multicultural team, taking part in Scrum ceremonies.
+      - Keep building mobile apps for private digital banks with Flutter.
+      - Help shape how the architecture evolves, with AI integrated into our development lifecycle.
+      - Manage the release flow and automate third-party integrations.
+  mobilefrontend:
+    role: Mobile Software Engineer
+    description: |-
+      - Built mobile apps for private digital banks with Flutter.
+      - Contributed to the definition of a new modular mobile architecture.
+      - Built a chatbot end to end, integrated with an early LLM service.
   nttdata_digital:
     role: Digital Engineer
     description: |-
-      - Built a cross-platform e-mobility app with Flutter.
-      - Helped define technical solutions from the project requirements.
-      - Followed Git Flow and the release process, and handled production issues.
-      - Maintained a cross-platform Xamarin app and several native Android apps in Java and Kotlin.
-      - Took part in *"Smart Alliance"*, the Elis & NTT Data project on "new ways of working", from the coworking space "Beehive - Valore Sud" in Trapani.
+      - Built a cross-platform e-mobility app with Flutter and handled its releases and production issues.
+      - Maintained Xamarin and native Android apps.
+      - Joined *"Smart Alliance"*, an ELIS and NTT Data project on new ways of working, from Trapani.
   nttdata_mobile_intern:
     role: Junior Mobile Developer
     description: |-
-      - Learned Flutter with help from colleagues.
-      - Built features for an e-mobility app in Flutter, including setting up new devices over WiFi.
-      - Worked in a large team with strict deadlines and release processes.
+      - Built Flutter features for an e-mobility app, including the setup of new devices over Wi-Fi.
   nttdata_web_intern:
     role: Junior Frontend Developer
     description: |-
-      - Built a web dashboard for monitoring sports performance with React.js.
+      - Built a React.js dashboard to monitor sports performance.
       - Integrated third-party and map services and wrote a full feasibility study for the company.
 
 otherExperiences:

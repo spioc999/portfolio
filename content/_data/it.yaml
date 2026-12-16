@@ -37,6 +37,7 @@ ui:
 places:
   rome: Roma
   dublin: Dublino
+  italy: Italia
   sicily: Sicilia
 
 workingType:
@@ -83,41 +84,39 @@ projects:
 
 experiences:
   senior:
-    role: Senior Mobile Engineer
-  mobilefrontend:
-    role: Mobile Frontend Engineer
+    role: Senior Mobile Software Engineer
     description: |-
-      - Ho sviluppato app mobile multipiattaforma in Flutter per banche digitali private.
-      - Ho creato servizi basati su LLM e Python.
-      - Ho lavorato sull'architettura mobile per renderla più testabile, scalabile ed efficiente.
-      - Ho sviluppato web app modulari per chatbot con Flutter for Web e contribuito alle pipeline di deployment automatico.
-      - Ho lavorato con Git Flow e metodologie Agile in un team multiculturale, partecipando alle cerimonie Scrum.
+      - Continuo a sviluppare app mobile in Flutter per banche digitali private.
+      - Contribuisco a definire l'evoluzione dell'architettura, con l'AI integrata nel nostro ciclo di sviluppo.
+      - Gestisco il flusso di rilascio e automatizzo le integrazioni di terze parti.
+  mobilefrontend:
+    role: Mobile Software Engineer
+    description: |-
+      - Ho sviluppato app mobile in Flutter per banche digitali private.
+      - Ho contribuito alla definizione di una nuova architettura mobile modulare.
+      - Ho realizzato un chatbot end-to-end, integrato con un servizio LLM di prima generazione.
   nttdata_digital:
     role: Digital Engineer
     description: |-
-      - Ho sviluppato in Flutter un'app multipiattaforma per l'e-mobility.
-      - Ho contribuito a definire le soluzioni tecniche a partire dai requisiti di progetto.
-      - Ho seguito il Git Flow e i processi di rilascio, gestendo i problemi in produzione.
-      - Ho mantenuto un'app multipiattaforma in Xamarin e diverse app Android native in Java e Kotlin.
-      - Ho partecipato a *"Smart Alliance"*, il progetto di Elis e NTT Data sui "new ways of working", lavorando dal coworking "Beehive - Valore Sud" di Trapani.
+      - Ho sviluppato in Flutter un'app multipiattaforma per l'e-mobility, seguendone i rilasci e i problemi in produzione.
+      - Ho mantenuto app Xamarin e app Android native.
+      - Ho partecipato a *"Smart Alliance"*, progetto di ELIS e NTT Data sui nuovi modi di lavorare, da Trapani.
   nttdata_mobile_intern:
     role: Junior Mobile Developer
     description: |-
-      - Ho studiato Flutter con l'aiuto dei colleghi.
-      - Ho sviluppato funzionalità di un'app di e-mobility in Flutter, tra cui l'inizializzazione di nuovi dispositivi via WiFi.
-      - Ho lavorato in un grande team, rispettando scadenze rigide e processi di rilascio.
+      - Ho sviluppato in Flutter funzionalità per un'app di e-mobility, tra cui la configurazione di nuovi dispositivi via Wi-Fi.
   nttdata_web_intern:
     role: Junior Frontend Developer
     description: |-
-      - Ho sviluppato con React.js una dashboard web per monitorare le prestazioni sportive.
+      - Ho sviluppato con React.js una dashboard per monitorare le prestazioni sportive.
       - Ho integrato servizi di terze parti e di mappe e scritto uno studio di fattibilità completo per l'azienda.
 
 otherExperiences:
   shopassistant:
-    role: Assistente di Negozio
+    role: Assistente di negozio
     description: Ho lavorato in un charity shop per migliorare il mio inglese a contatto con i clienti.
   referee:
-    role: Arbitro di Pallacanestro
+    role: Arbitro di pallacanestro
     description: Ho arbitrato partite di pallacanestro nei campionati giovanili e regionali per quasi tre anni.
 
 educations:
