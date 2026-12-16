@@ -84,16 +84,18 @@ certifications:
   - { label: "TOEFL iBT (88/120 - B2)", icon: language }
   - { label: "ITN CCNA1 - Cisco", icon: cisco }
 
-# Companies, newest first; roles newest first. `locality` (optional) is a key of `places` in the
-# locale files. Role text is keyed by the role `id`.
+# Companies, newest first; roles newest first. `entity` (optional) is the employing company when
+# it differs from the brand. `locality` (optional) is a key of `places` in the locale files.
+# Role text is keyed by the role `id`.
 experiences:
   - id: alpian
-    company: Alpian
+    company: Alpian Bank
+    entity: Alpian Technologies
     companyUrl: https://www.alpian.com/
     logo: /images/experience_alpian.webp
     roles:
-      - { id: senior, start: "2026-05", end: null, workingType: remote }
-      - { id: mobilefrontend, start: "2022-11", end: "2026-05", workingType: remote }
+      - { id: senior, start: "2026-05", end: null, workingType: remote, locality: italy }
+      - { id: mobilefrontend, start: "2022-11", end: "2026-05", workingType: remote, locality: italy }
   - id: nttdata
     company: NTT Data
     companyUrl: https://it.nttdata.com/

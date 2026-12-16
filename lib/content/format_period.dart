@@ -11,11 +11,9 @@ const _months = {
 
 String _month(String lang, int month) => _months[lang]![month - 1].toUpperCase();
 
-/// Start of a period (`YYYY-MM`). The year is left out when [end] is in the
-/// same year, as on the Flutter site: `MAR` for Mar-Sep 2021, `NOV 2022` otherwise.
-String periodStart(String start, String? end, String lang) {
+/// Start of a period (`YYYY-MM`): `NOV 2022`.
+String periodStart(String start, String lang) {
   final s = _ym(start);
-  if (end != null && _ym(end).year == s.year) return _month(lang, s.month);
   return '${_month(lang, s.month)} ${s.year}';
 }
 
@@ -27,4 +25,4 @@ String periodEnd(String? end, String lang, String present) {
 }
 
 String formatPeriod(String start, String? end, String lang, String present) =>
-    '${periodStart(start, end, lang)} - ${periodEnd(end, lang, present)}';
+    '${periodStart(start, lang)} - ${periodEnd(end, lang, present)}';
