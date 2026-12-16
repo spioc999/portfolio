@@ -6,7 +6,7 @@ ui:
   intro: |-
     Hello 👋, I'm {firstName}, {age}, born in Sicily. Technology, sports and music have been my passions since I was a child.
     Today I mainly use Flutter and Dart to build mobile apps, and I have a Master's degree in Intelligent Systems Engineering, focused on AI. I like to try out new tools and keep learning.
-    Living abroad helped me grow and improve my English.
+    Experiences abroad enriched my background and helped me grow.
   tagline: Senior Mobile Engineer
   birthdayLine: "It's my birthday today, let's celebrate!"
   mapLink: Open in Maps
@@ -144,7 +144,7 @@ educations:
     degree: Exchange Experience - Sixth Form
     institute: St Cuthbert Mayne School
     description: |-
-      A scholarship took me to England for the Sixth Form at St Cuthbert Mayne School in Torquay, South Devon. I improved my English and grew a lot.
+      A scholarship took me to England for the Sixth Form in Torquay, South Devon. I improved my English and grew a lot.
       I received the "Best in Year" certificate in the UK Senior Mathematical Challenge 2016.
   itis:
     degree: High School Diploma
