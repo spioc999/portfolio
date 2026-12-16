@@ -16,7 +16,7 @@ layout: portfolio
 
 <Experiences/>
 
-<h2 id="projects">Personal Projects</h2>
+<h2 id="projects">Projects</h2>
 
 <Projects/>
 

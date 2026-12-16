@@ -45,6 +45,8 @@ a { color: inherit; }
 a:hover { color: var(--accent-ink); text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 img { display: block; max-width: 100%; }
 .icon { width: 1.15em; height: 1.15em; flex: none; vertical-align: middle; }
+/* A wordmark keeps its own proportions instead of the square slot. */
+.icon[data-wide] { width: auto; height: .85em; }
 h1, h2, h3, h4, p, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -161,7 +163,7 @@ main { padding: 0 var(--pad-x); }
 .block + .block { padding-top: 40px; }
 .group + .group { margin-top: 40px; }
 .group-title { margin-bottom: 14px; color: var(--muted); font-size: var(--body); font-weight: 600; }
-.group-title.other { margin: 48px 0 20px; }
+.group-title.other { margin: 64px 0 16px; }
 .intro p { max-width: 38ch; font-size: clamp(20px, 2.6vw, 28px); line-height: 1.45; letter-spacing: -.01em; }
 .intro p + p { margin-top: .7em; color: var(--muted); }
 .quiet { color: var(--muted); }
@@ -205,7 +207,7 @@ main { padding: 0 var(--pad-x); }
 
 /* Experience and education: a timeline. Logos and dots share one 48px column, all text starts 64px in. */
 .item { position: relative; padding: 0 0 40px 64px; }
-.item:last-child { padding-bottom: 8px; }
+.item:last-child { padding-bottom: 0; }
 /* The line runs from this dot's centre to the next one's, so nothing sticks out above the first dot. */
 .item:not(:last-child)::after { content: ""; position: absolute; left: 23px; top: 9px; bottom: -9px; width: 2px; background: color-mix(in srgb, var(--muted) 45%, transparent); }
 .item::before { content: ""; position: absolute; left: 18px; top: 3px; width: 12px; height: 12px; border-radius: 50%; z-index: 1; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 24%, transparent); transition: transform .2s; }
@@ -215,7 +217,6 @@ main { padding: 0 var(--pad-x); }
 .item:has(.org-logo)::before { content: none; }
 .item:has(.org-logo):not(:last-child)::after { top: 54px; bottom: 6px; }
 .what > .org-logo { position: absolute; left: 0; top: 0; }
-.compact .item { padding-bottom: 28px; }
 .when { padding: 0 0 12px; color: var(--muted); font-size: var(--label); }
 .accent { color: var(--mark); }
 .org-logo { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; flex: none; border: 1px solid var(--panel); }
@@ -387,7 +388,7 @@ main { padding: 0 var(--pad-x); }
 }
 
 /* Company groups in the experience timeline */
-.co + .co { margin-top: 56px; }
+.co + .co { margin-top: 64px; }
 .co-top { position: relative; display: flex; align-items: center; gap: 16px; padding-bottom: 16px; }
 /* From under the company logo to the first role's dot. */
 .co-top::after { content: ""; position: absolute; left: 23px; top: 54px; bottom: -9px; width: 2px; background: color-mix(in srgb, var(--muted) 45%, transparent); }

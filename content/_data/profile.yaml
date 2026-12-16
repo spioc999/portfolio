@@ -82,7 +82,8 @@ projects:
 # No translated text: shown as written.
 certifications:
   - { label: "Oracle Certified Associate - Java SE 8", icon: oracle }
-  - { label: "TOEFL iBT (88/120 - B2)", icon: language }
+  - { label: "English B2 - TOEFL iBT (88/120)", icon: toefl }
+  - { label: "Claude Code in Action - Anthropic", icon: claude }
   - { label: "ITN CCNA1 - Cisco", icon: cisco }
 
 # Companies, newest first; roles newest first. `entity` (optional) is the employing company when
