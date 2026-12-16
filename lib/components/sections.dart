@@ -191,18 +191,22 @@ class Experiences extends _Section {
           _entry(
             period: _period(c, (role as Map)['start'] as String, role['end'] as String?),
             title: (texts[role['id']] as Map)['role'] as String,
-            meta: _meta(c, role),
+            meta: _meta(c, role, company['entity'] as String?),
             description: (texts[role['id']] as Map)['description'] as String?,
           ),
       ]),
     ]);
   }
 
-  /// Place (when given) and working type, as `Rome - Hybrid`.
-  List<String> _meta(Ctx c, Map e) => [
-    if (e['locality'] != null) (c.t['places'] as Map)[e['locality']] as String,
-    if (e['workingType'] != null) (c.t['workingType'] as Map)[e['workingType']] as String,
-  ];
+  /// Place (when given) and working type, as `Rome - Hybrid`, after the employing [entity] if any.
+  List<String> _meta(Ctx c, Map e, [String? entity]) {
+    final place = [
+      if (e['locality'] != null) (c.t['places'] as Map)[e['locality']] as String,
+      if (e['workingType'] != null) (c.t['workingType'] as Map)[e['workingType']] as String,
+    ].join(' - ');
+    final line = [?entity, if (place.isNotEmpty) place].join(', ');
+    return [if (line.isNotEmpty) line];
+  }
 
   List<Component> _otherItems(Ctx c) {
     final texts = c.t['otherExperiences'] as Map;
