@@ -51,14 +51,13 @@ Component _languageMenu(String lang, String label) {
   ]);
 }
 
-/// One line of the hero: icon, "Lives in" (read by screen readers only), the place and its coordinates as a map link.
-Component _place(Map place, Map text, String mapLabel, {required bool comma}) {
+/// A hero line: icon, "Lives in" (read by screen readers only) and the place as a map link.
+Component _place(Map place, Map text, String mapLabel) {
   final (lat, lon) = ((place['lat'] as num).toDouble(), (place['lon'] as num).toDouble());
   return el('li', children: [
     icon(place['icon'] as String),
     el('span', classes: 'sr', children: [txt('${text['label']}: ')]),
-    txt('${text['name']} · '),
-    el('a', attrs: {'href': mapsUrl(lat, lon), 'target': '_blank', 'rel': 'noopener', 'title': mapLabel}, children: [txt(formatCoordinates(lat, lon, comma: comma))]),
+    el('a', attrs: {'href': mapsUrl(lat, lon), 'target': '_blank', 'rel': 'noopener', 'title': mapLabel}, children: [txt(text['name'] as String)]),
   ]);
 }
 
@@ -165,10 +164,15 @@ class PortfolioLayout extends PageLayoutBase {
                 _letters(word, offset),
               ]),
           ]),
+          el('p', classes: 'tagline', children: [txt(ui['tagline'] as String)]),
           BirthdayButton(dob: profile['dateOfBirth'] as String, label: ui['birthdayLine'] as String),
           el('ul', classes: 'places', children: [
             for (final place in profile['locations'] as List)
-              _place(place as Map, ui['where'][place['id']] as Map, ui['mapLink'] as String, comma: lang == 'it'),
+              _place(place as Map, ui['where'][place['id']] as Map, ui['mapLink'] as String),
+            el('li', children: [
+              icon('mail'),
+              el('a', attrs: {'href': 'mailto:${profile['email']}'}, children: [txt(profile['email'] as String)]),
+            ]),
           ]),
           el('ul', classes: 'contacts', children: contacts),
         ]),

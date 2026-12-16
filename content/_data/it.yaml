@@ -4,13 +4,14 @@ ui:
   # Un paragrafo per riga. {firstName} e {age} sono riempiti dal componente
   # Birthday.
   intro: |-
-    Sono {firstName}, ho {age} anni e sono nato in Sicilia. Tecnologia, sport e musica mi appassionano fin da bambino.
-    Oggi uso principalmente Flutter e Dart per realizzare app mobile, e ho una formazione accademica in AI. Ho sempre voglia di esplorare e imparare nuovi strumenti.
+    Ciao 👋, sono {firstName}, ho {age} anni e sono nato in Sicilia. Tecnologia, sport e musica mi appassionano fin da bambino.
+    Oggi uso principalmente Flutter e Dart per realizzare app mobile, e ho una laurea magistrale in Ingegneria dei Sistemi Intelligenti, con un focus sull'AI. Ho sempre voglia di esplorare e imparare nuovi strumenti e tecnologie.
     Le esperienze all'estero sono state molto importanti: mi hanno arricchito culturalmente e fatto crescere.
+  tagline: Senior Mobile Engineer
   birthdayLine: "Oggi è il mio compleanno, festeggiamo!"
   mapLink: Apri in Maps
   where:
-    current: { label: Vivo a, name: Parma }
+    current: { label: Vivo a, name: "Parma, Italia" }
   photoFlip: Gira la foto
   photoBackAlt: A una conferenza per sviluppatori
   viewMore: Vedi di più
