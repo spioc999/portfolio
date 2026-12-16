@@ -49,9 +49,9 @@ workingType:
   summerWorkExperience: Summer work experience
 
 softSkills:
-  problemsolving: Problem Solving
+  problemsolving: Problem solving
   teamworking: Teamwork
-  publicspeaking: Public Speaking
+  publicspeaking: Public speaking
   creativity: Creativity
   determination: Determination
 
@@ -113,10 +113,10 @@ experiences:
 
 otherExperiences:
   shopassistant:
-    role: Shop Assistant
+    role: Shop assistant
     description: Worked in a charity shop to improve my English through daily contact with customers.
   referee:
-    role: Basketball Referee
+    role: Basketball referee
     description: Refereed youth and regional basketball matches for almost three years.
 
 educations:
@@ -141,13 +141,13 @@ educations:
 
       Final project: *"ExchangeBooks: Find, Contact, Get"*
   torquay:
-    degree: Exchange Experience - Sixth Form
+    degree: Exchange experience - Sixth Form
     institute: St Cuthbert Mayne School
     description: |-
       A scholarship took me to England for the Sixth Form in Torquay, South Devon. I improved my English and grew a lot.
       I received the "Best in Year" certificate in the UK Senior Mathematical Challenge 2016.
   itis:
-    degree: High School Diploma
+    degree: High school diploma
     institute: Technical High School "L. Da Vinci"
     grade: 100/100 cum laude
     description: Listed in the Italian *"Albo Nazionale delle Eccellenze"* (National Register of Excellence).

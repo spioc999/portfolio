@@ -49,9 +49,9 @@ workingType:
   summerWorkExperience: Esperienza estiva
 
 softSkills:
-  problemsolving: Problem Solving
+  problemsolving: Problem solving
   teamworking: Teamwork
-  publicspeaking: Public Speaking
+  publicspeaking: Public speaking
   creativity: Creatività
   determination: Determinazione
 
@@ -121,7 +121,7 @@ otherExperiences:
 
 educations:
   ucbm:
-    degree: Laurea Magistrale in Ingegneria dei Sistemi Intelligenti
+    degree: Laurea magistrale in Ingegneria dei Sistemi Intelligenti
     institute: Università Campus Bio-Medico di Roma
     grade: 110/110 e lode, con menzione alla carriera accademica
     description: |-
@@ -133,7 +133,7 @@ educations:
     institute: ELIS - Digital University
     description: Programma triennale che ha unito la laurea al Politecnico di Milano e l'esperienza lavorativa nelle aziende del consorzio ELIS.
   polimi:
-    degree: Laurea Triennale in Ingegneria Informatica
+    degree: Laurea triennale in Ingegneria Informatica
     institute: Politecnico di Milano
     grade: 110/110 e lode
     description: |-
@@ -141,13 +141,13 @@ educations:
 
       Progetto finale: *"ExchangeBooks: Find, Contact, Get"*
   torquay:
-    degree: Exchange Experience - Sixth Form
+    degree: Exchange experience - Sixth Form
     institute: St Cuthbert Mayne School
     description: |-
       Una borsa di studio mi ha portato in Inghilterra a frequentare il Sixth Form a Torquay, nel South Devon. Ho migliorato il mio inglese e sono cresciuto molto.
       Ho ricevuto il certificato "Best in Year" alla UK Senior Mathematical Challenge del 2016.
   itis:
-    degree: Diploma di Scuola Superiore
+    degree: Diploma di scuola superiore
     institute: Istituto Tecnico Industriale "L. Da Vinci"
     grade: 100/100 e lode
     description: Sono stato inserito nell'*"Albo Nazionale delle Eccellenze"*.
