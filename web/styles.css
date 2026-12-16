@@ -3,17 +3,17 @@
 
 /* Themes. Dark is the default. The inline script in <head> sets data-theme from the saved
    choice; light is reached only through the toggle. --mark is the primary colour (cobalt) and is
-   safe as text; --accent is the same bright amber with dark text on it in both themes. --accent-ink is
-   the hover text colour: amber in the dark theme, ink in the light theme, where amber is not readable. --deep is where the scroll dive ends. */
+   safe as text; --accent is the same bright amber with dark text on it in both themes, never used as
+   text colour. --deep is where the scroll dive ends. */
 :root {
   --bg: #0a0d14; --panel: #121826; --fg: #e8ecf5; --muted: #a9b3c9;
-  --accent: #ffb020; --accent-ink: #ffb020; --on-accent: #141a2b; --mark: #6c86ff; --on-mark: #0a0d14; --deep: #05070c;
+  --accent: #ffb020; --on-accent: #141a2b; --mark: #6c86ff; --on-mark: #0a0d14; --deep: #05070c;
   --line: rgb(255 255 255 / .08);
   color-scheme: dark;
 }
 :root[data-theme="light"] {
   --bg: #d8dee9; --panel: #e6eaf2; --fg: #141a2b; --muted: #4a5570;
-  --accent: #ffb020; --accent-ink: #141a2b; --on-accent: #141a2b; --mark: #2038d8; --on-mark: #ffffff; --deep: #ced5e3;
+  --accent: #ffb020; --on-accent: #141a2b; --mark: #2038d8; --on-mark: #ffffff; --deep: #ced5e3;
   --line: rgb(20 26 43 / .16);
   color-scheme: light;
 }
@@ -41,7 +41,8 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 a { color: inherit; }
-a:hover { color: var(--accent-ink); text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+/* Hovered links get the amber behind dark text, the same in both themes. */
+a:any-link:not(.logo):hover { background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 3px var(--accent); border-radius: 4px; text-decoration: none; }
 img { display: block; max-width: 100%; }
 .icon { width: 1.15em; height: 1.15em; flex: none; vertical-align: middle; }
 /* A wordmark keeps its own proportions instead of the square slot. */
@@ -54,8 +55,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Backlight: a soft light that follows the pointer across the page, under the content */
 .backlight { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .5s; background: radial-gradient(460px circle at var(--px, 50%) var(--py, 50%), rgb(108 134 255 / .17), transparent 70%); }
-/* The blue pointer glow reads as a stain on light surfaces, so it is dark theme only. */
-:root[data-theme="light"] .backlight, :root[data-theme="light"] .card::after, :root[data-theme="light"] .chip::after, :root[data-theme="light"] .tile::after { display: none; }
+:root[data-theme="light"] .backlight { background: radial-gradient(460px circle at var(--px, 50%) var(--py, 50%), rgb(32 56 216 / .13), transparent 70%); }
 .backlight.on { opacity: 1; }
 .hero, main, footer { position: relative; z-index: 1; }
 
@@ -69,12 +69,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: flex; align-items: center; justify-content: center; min-width: 40px; height: 32px; padding: 0 10px; border-radius: 8px;
   background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 13px; text-decoration: none;
 }
-.logo:hover { color: var(--on-accent); }
-.links { display: flex; align-items: center; gap: 22px; overflow-x: auto; scrollbar-width: none; }
+.links { display: flex; align-items: center; gap: 10px; margin-inline: -6px; overflow-x: auto; scrollbar-width: none; }
 .links::-webkit-scrollbar { display: none; }
-.links a { padding-block: 4px; color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.links a:focus-visible { outline-offset: -2px; border-radius: 4px; }
-.links a:hover { text-decoration: underline var(--accent) 3px; }
+.links a { padding: 4px 6px; border-radius: 4px; color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.links a:focus-visible { outline-offset: -2px; }
+.links a:any-link:hover { box-shadow: none; } /* the scrolling row would clip it */
 .tools { margin-left: auto; display: flex; align-items: center; gap: 12px; }
 /* Language menu: a details with two links */
 .lang-menu { position: relative; }
@@ -88,7 +87,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lang-menu summary:hover, .lang-menu[open] summary { color: var(--fg); border-color: var(--mark); }
 .lang-menu ul { position: absolute; right: 0; top: calc(100% + 8px); min-width: 140px; padding: 6px; border: 1px solid var(--panel); border-radius: 12px; background: var(--panel); box-shadow: 0 12px 32px rgb(0 0 0 / .28); }
 .lang-menu a { display: block; padding: 8px 12px; border-radius: 8px; color: var(--fg); font-size: 14px; font-weight: 600; text-decoration: none; }
-.lang-menu a:hover { background: var(--bg); color: var(--accent-ink); text-decoration: none; }
 .lang-menu a[aria-current] { color: var(--mark); }
 .lang-menu a[aria-current]::after { content: " ✓"; }
 
@@ -103,7 +101,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .icon-light { display: none !important; }
 :root[data-theme="light"] .icon-dark { display: none !important; }
 :root[data-theme="light"] .icon-light { display: grid !important; }
-@media (max-width: 879px) { .links { order: 3; width: 100%; gap: 18px; mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); } }
+@media (max-width: 879px) { .links { order: 3; width: 100%; gap: 6px; mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); } }
 
 /* Hero */
 .hero { display: grid; gap: 32px; align-items: center; padding: clamp(40px, 9vh, 88px) var(--pad-x) clamp(24px, 4vh, 40px); }
@@ -118,7 +116,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .places li { display: flex; align-items: center; gap: 8px; }
 .places .icon { color: var(--mark); }
 .contacts { display: flex; gap: 22px; margin-top: 6px; color: var(--mark); font-size: 24px; }
-.contacts a { display: block; transition: color .15s, transform .2s; }
+.contacts a { display: flex; transition: color .15s, transform .2s; }
 .contacts a:hover { transform: translateY(-3px); }
 /* Portrait: a medal. One light orbits it for good (--a, an angle); click turns the medal over (class .flipped, set by motion.js). */
 @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
@@ -203,7 +201,6 @@ main { padding: 0 var(--pad-x); }
 .card-foot { margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: var(--label); }
 .card-foot .icon { color: var(--mark); width: 1.5em; height: 1.5em; }
 .more { display: inline-block; margin-top: 20px; font-size: var(--label); font-weight: 600; text-decoration: none; }
-.more:hover { text-decoration: underline; }
 
 /* Experience and education: a timeline. Logos and dots share one 48px column, all text starts 64px in. */
 .item { position: relative; padding: 0 0 40px 64px; }
@@ -223,7 +220,6 @@ main { padding: 0 var(--pad-x); }
 .role { font: 700 var(--title)/1.2 "Manrope", system-ui, sans-serif; letter-spacing: -.01em; }
 .company { font-size: calc(var(--title) * .8); font-weight: 600; line-height: 1.3; }
 .company a { text-decoration: none; }
-.company a:hover { text-decoration: underline; }
 .meta { margin-top: 2px; font-size: var(--label); }
 .desc { margin-top: 10px; }
 .desc p + p { margin-top: 12px; }
@@ -237,7 +233,6 @@ main { padding: 0 var(--pad-x); }
 .tile { padding: 14px 12px 10px; border-radius: 12px; background: var(--card); text-align: center; }
 .more-hobbies { margin-top: 16px; }
 .places a { text-decoration-color: var(--line); text-underline-offset: 3px; }
-.places a:hover { text-decoration-color: var(--accent); }
 .tile span { display: block; margin-top: 6px; font-size: var(--label); font-weight: 600; }
 .scene { display: block; width: 100%; max-width: 168px; height: auto; margin: 0 auto; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .scene .floor, .scene .chair { stroke: var(--muted); }
@@ -249,8 +244,6 @@ main { padding: 0 var(--pad-x); }
 .scene .case, .scene .ball, .scene .hub, .scene .cup, .scene .dot { fill: var(--accent); stroke: none; }
 .scene .plate { fill: none; stroke: var(--accent); stroke-width: 3.5; }
 .scene .band, .scene .wave { stroke: var(--accent); stroke-width: 2.5; }
-/* Thin amber lines vanish on the light background. */
-:root[data-theme="light"] .scene .arm .head, :root[data-theme="light"] .scene .band, :root[data-theme="light"] .scene .wave { stroke: var(--fg); }
 .ball { translate: 34px 0; transform: translateY(6px); }
 .arm { transform-box: view-box; transform-origin: 26px 45px; }
 .leg { transform-box: view-box; transform-origin: 60px 56px; }
@@ -396,7 +389,6 @@ main { padding: 0 var(--pad-x); }
 .co-top::after { content: ""; position: absolute; left: 23px; top: 54px; bottom: -9px; width: 2px; background: color-mix(in srgb, var(--muted) 45%, transparent); }
 .co-name { font: 800 var(--title)/1.2 "Manrope", system-ui, sans-serif; letter-spacing: -.01em; }
 .co-name a { text-decoration: none; }
-.co-name a:hover { text-decoration: underline; }
 
 /* Reveals: motion.js marks only blocks that start below the fold, so without it nothing is hidden. */
 .pre { opacity: 0; transform: translateY(16px); }
