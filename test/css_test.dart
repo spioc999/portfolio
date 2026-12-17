@@ -28,6 +28,15 @@ void main() {
     expect(outside, isNot(matches(RegExp(r'\.(ball|arm|jumper|road|leg|bob|carry|nod|wave|dl-[a-z]+)[\w.-]*\s*\{[^}]*animation:'))));
   });
 
+  // Touch browsers keep :hover on the last tapped element until a tap elsewhere.
+  test('hover styles only exist where the pointer can hover', () {
+    final outside = css
+        .replaceAll(RegExp(r'@media \(hover: hover\)[^\n]*\{[^\n]*\}\s*$', multiLine: true), '')
+        .replaceAll(RegExp(r'@media \(hover: hover\)[^\n]*\{\n(?:  [^\n]*\n)*\}'), '')
+        .replaceAll(':not(:hover)', '');
+    expect(RegExp(r'[^\n]*:hover[^\n{]*\{').allMatches(outside).map((m) => m[0]).toList(), isEmpty);
+  });
+
   test('the theme switch stays out of sight until the script marks it ready', () {
     expect(css, matches(RegExp(r'\.switch\[data-pending\]\s*\{[^}]*visibility:\s*hidden')));
   });
