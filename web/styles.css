@@ -42,9 +42,9 @@ body {
 }
 /* Text links are underlined at rest; on hover the underline turns thick and amber. */
 a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
-a:hover { text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+@media (hover: hover) { a:hover { text-decoration-color: var(--accent); text-decoration-thickness: 3px; } }
 /* Controls (nav, language, social icons) get the amber behind dark text instead. */
-.links a:any-link:hover, .contacts a:any-link:hover { background: var(--accent); color: var(--on-accent); }
+@media (hover: hover) { .links a:any-link:hover, .contacts a:any-link:hover { background: var(--accent); color: var(--on-accent); } }
 img { display: block; max-width: 100%; }
 .icon { width: 1.15em; height: 1.15em; flex: none; vertical-align: middle; }
 /* A wordmark keeps its own proportions instead of the square slot. */
@@ -82,14 +82,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tools { margin-left: auto; display: flex; align-items: center; gap: 12px; }
 /* Language: one link to the other one */
 .lang { display: flex; height: 30px; padding: 2px; border: 1px solid color-mix(in srgb, var(--muted) 45%, transparent); border-radius: 15px; background: var(--panel); color: var(--muted); font-size: 12px; font-weight: 700; text-decoration: none; }
-.lang:hover { border-color: var(--mark); }
+@media (hover: hover) { .lang:hover { border-color: var(--mark); } }
 .lang span { display: grid; place-items: center; width: 30px; border-radius: 12px; }
 .lang .on { background: var(--mark); color: var(--on-mark); }
 
 /* Theme switch: checked (knob on the right, moon) is dark */
 .switch { position: relative; width: 52px; height: 30px; padding: 0; border: 1px solid color-mix(in srgb, var(--muted) 45%, transparent); border-radius: 15px; background: var(--panel); color: var(--on-mark); }
 .switch[data-pending] { visibility: hidden; }
-.switch:hover { border-color: var(--mark); }
+@media (hover: hover) { .switch:hover { border-color: var(--mark); } }
 .knob { position: absolute; top: 2px; left: 2px; line-height: 0; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--mark); transform: translateX(22px); transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
 :root[data-theme="light"] .knob { transform: none; }
 .knob span { display: grid; place-items: center; }
@@ -113,7 +113,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .places .icon { color: var(--mark); }
 .contacts { display: flex; gap: 22px; margin-top: 6px; color: var(--mark); font-size: 24px; }
 .contacts a { display: flex; border-radius: 4px; transition: color .15s, transform .2s; }
-.contacts a:hover { transform: translateY(-3px); box-shadow: 0 0 0 3px var(--accent); }
+@media (hover: hover) { .contacts a:hover { transform: translateY(-3px); box-shadow: 0 0 0 3px var(--accent); } }
 /* Portrait: a medal. One light orbits it for good (--a, an angle); click turns the medal over (class .flipped, set by motion.js). */
 @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .portrait { position: relative; aspect-ratio: 1; width: min(240px, 60%); perspective: 800px; }
@@ -165,9 +165,10 @@ main { padding: 0 var(--pad-x); }
   margin-bottom: 14px; padding: 10px 18px; border: 1.5px solid var(--mark); border-radius: 12px; background: none; color: var(--mark);
   font: 700 var(--body)/1.4 "Manrope", system-ui, sans-serif; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s, transform .2s;
 }
-.birthday-line:hover, .birthday-line:focus-visible { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.birthday-line:focus-visible { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+@media (hover: hover) { .birthday-line:hover { border-color: var(--accent); background: var(--accent); color: var(--on-accent); } }
 .party { display: inline-block; margin-left: 8px; }
-@media (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .birthday-line:hover { transform: translateY(-2px); }
   .birthday-line:hover .party { animation: party .6s ease-in-out infinite alternate; }
   @keyframes party { from { transform: rotate(-18deg); } to { transform: rotate(18deg) scale(1.25); } }
